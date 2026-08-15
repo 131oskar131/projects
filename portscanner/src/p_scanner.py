@@ -81,5 +81,5 @@ def run():
 
     print("-" * 40)
     print("Scan finished.")
-    print(f"in {end - start:.4f} seconds")
+    print(f"in {end - start:.2f} seconds")
     print("=" * 40)
