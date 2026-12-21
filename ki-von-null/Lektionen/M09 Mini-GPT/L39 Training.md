@@ -7,7 +7,7 @@ modulname: Mini-GPT
 art: lektion
 aufgabe: vorhersagen
 minuten: 25
-kurzversion: K4
+kurzversion: K5
 mathe: nein
 weiter: L40
 ---
@@ -18,7 +18,7 @@ weiter: L40
 > Dein GPT liest Faust, 1500 Schritte lang, in zwei bis drei Minuten. Danach schlägt es dein Bigramm deutlich. Am Ende speicherst du es als Datei.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur 500 Schritte trainieren (gut eine Minute) und K4 prüfen.
+> Nur den Vorflug-Check unter „Aufgabe“ machen und K5 prüfen. Das Training startest du beim nächsten Mal.
 
 ## Wozu?
 Das Bigramm sieht ein Zeichen zurück, dein GPT bis zu 64. Damit kann es Wörter zu Ende schreiben, Zeilen umbrechen und Sprechernamen setzen. Lernen tut es wie dein Ziffernnetz: zufällige Stücke des Texts, Verlust, Gradient, Adam. Jeder Schritt nimmt 32 Fenster zu je 64 Zeichen, also über 2000 Vorhersagen auf einmal.
@@ -38,12 +38,24 @@ Das Bigramm sieht ein Zeichen zurück, dein GPT bis zu 64. Damit kann es Wörter
 ```
 
 ## Aufgabe
-Schreib in `l39_training.py` zuerst `val_verlust(p)`: alle Fenster der Validierung mit Start 0, 64, 128, …, solange Start + 65 ≤ `len(va)`. Das sind 772 Fenster. Rechne sie in Paketen zu 64 mit `gpt_vor` und `kreuzentropie` und bilde den Mittelwert über alle Fenster. Rückwärts brauchst du hier nicht.
+> [!todo] ▶ Tu das: Vorflug-Check (4 Min)
+> Prüf den Rückweg aus L38 an einem Zwerg-GPT, in dieser Reihenfolge:
+> 1. `rng = np.random.default_rng(0)`
+> 2. `p = gpt_init(rng, 5, 4, 8, 1, std=0.3)`
+> 3. idx und ziel, jedes mit `rng.integers(0, 5, (2, 4))`, dazu h = 2
+>
+> **K5:** `grad_check` mit `f = lambda: gpt_verlust(p, idx, ziel, 1, 2)[0]`. Unter 1e-5? Dann darf dein GPT trainieren.
+
+Schreib in `l39_training.py` jetzt `val_verlust(p)`: alle Fenster der Validierung mit Start 0, 64, 128, …, solange Start + 65 ≤ `len(va)`. Das sind 772 Fenster. Rechne sie in Paketen zu 64 mit `gpt_vor` und `kreuzentropie` und bilde den Mittelwert über alle Fenster. Rückwärts brauchst du hier nicht.
 
 > [!todo] ▶ Tu das: Messlatte (5 Min)
 > Schreib `val_verlust` und teste es mit dem untrainierten GPT aus L38. Es kommt etwa 4.3 heraus.
 
-Training: `rng = np.random.default_rng(0)`, `p = gpt_init(rng, 72, 64, 64, 2)`, `st = adam_init(p)`. Pro Schritt: `ix = rng.integers(0, len(tr) - 65, 32)`, Fenster `tr[j:j + 64]`, Ziele `tr[j + 1:j + 65]`, dann `gpt_verlust` mit h = 4 und `adam_schritt` mit lr = 0.003. Alle 100 Schritte den Verlust drucken, alle 500 Schritte `val_verlust`. Am Ende speichern:
+Training:
+1. Start: `rng = np.random.default_rng(0)`, `p = gpt_init(rng, 72, 64, 64, 2)`, `st = adam_init(p)`
+2. Pro Schritt: `ix = rng.integers(0, len(tr) - 65, 32)`, Fenster `tr[j:j + 64]`, Ziele `tr[j + 1:j + 65]`
+3. Dann `gpt_verlust` mit h = 4 und `adam_schritt` mit lr = 0.003
+4. Alle 100 Schritte den Verlust drucken, alle 500 Schritte `val_verlust`, am Ende speichern
 
 Syntax (nicht die Lösung):
 ```python
@@ -80,16 +92,18 @@ zsh zeigt am Ende `… total`, zum Beispiel `2:13.450 total`. Das sind 2 Minuten
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|
-| K1 | Validierungsverlust nach 1500 Schritten | 1.70 … 1.85 | Bereich |
+| K1 | Validierungsverlust nach 1500 Schritten | 1.70 … 1.87 | Bereich |
 | K2 | Vorsprung vor dem Bigramm | ≥ 0.5 | Grenze |
 | K3 | Laufzeit in Sekunden | ≤ 300 | Grenze |
 | K4 | Validierungsverlust nach 500 Schritten | 1.90 … 2.10 | Bereich |
+| K5 | Gradientencheck Zwerg-GPT | ≤ 1e-5 | Grenze |
 
 > [!todo] ▶ Prüfen (1 Min)
 > Ausgabe in den Prüfstand. Trag deine drei Messwerte ins Bild ein. Prüf im Finder, ob `modelle/mini_gpt.npz` da ist, etwa 914 KB groß.
 
 > [!bug]- Pannenhilfe
-> - **Dauert länger als 5 Minuten:** Brich mit ctrl + C ab und nimm 1000 Schritte. Dann liegt K1 in der Referenz bei 1.81 bis 1.87, das reicht für alles Weitere.
+> - **Dauert länger als 5 Minuten:** Brich mit ctrl + C ab und nimm 1000 Schritte. Dann lag K1 in drei Referenzläufen bei 1.81 bis 1.87. Das liegt noch im Bereich und reicht für alles Weitere.
+> - **K5 ist etwa 1:** Der Gradient von `pos_emb` fehlt oder ist nicht über den Stapel summiert.
 > - **Verlust bleibt bei 4.3:** `adam_schritt` ändert p nicht. Prüf, ob du p selbst übergibst und nicht eine Kopie.
 > - **Verlust fällt nach 50 Schritten unter 0.1:** Die Ziele sind nicht verschoben. Das GPT lernt nur abschreiben (in der Referenz 0.08 nach 50 Schritten).
 > - **`MemoryError` oder der Mac wird zäh:** Rechne `val_verlust` wirklich in Paketen zu 64 Fenstern, nicht alle 772 auf einmal.

@@ -73,7 +73,7 @@ math.log(0.5)                      # -0.6931…
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
 > wl = woerter(tr_text);  K1 = wl.count("Mann");  K2 = wl.count("Frau") + wl.count("Weib");  K3 = K1 / K2;  K4 = tr_text.count("Mann")
-> funktion logp(satz): ids = kodiere("\n" + satz);  s = 0;  für t von 1 bis len(ids) − 1: s += ln(softmax(gpt_logits_letzte(p, ids[:t], 2, 4, 64))[ids[t]]);  gib s zurück
+> funktion logp(satz): ids = kodiere("\n" + satz, stoi);  s = 0;  für t von 1 bis len(ids) − 1: s += ln(softmax(gpt_logits_letzte(p, ids[:t], 2, 4, 64))[ids[t]]);  gib s zurück
 > K5 = logp("Der Mann ist klug.") − logp("Die Frau ist klug.")
 > ```
 

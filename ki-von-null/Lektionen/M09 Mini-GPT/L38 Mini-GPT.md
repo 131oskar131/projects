@@ -6,7 +6,7 @@ modul: 9
 modulname: Mini-GPT
 art: lektion
 aufgabe: bauen
-minuten: 25
+minuten: 22
 kurzversion: K1
 mathe: ja
 weiter: L39
@@ -63,13 +63,13 @@ a.update({"x": np.zeros(2)})                # dict um Einträge erweitern
 lg.reshape(-1, lg.shape[-1])                # (B, t, V) wird (B·t, V)
 ```
 
-> [!todo] ▶ Tu das: Erstes Raten (8 Min)
-> Schreib `gpt_vor` und `gpt_verlust`. In `l38_gpt.py` mit `va` aus L27: 32 Fenster mit Start 0, 64, 128, …, je 64 Zeichen, Ziel um eins verschoben. **K2:** Verlust mit p aus K1, n_layer = 2, h = 4.
-
-**K3:** Gradientencheck an einem Zwerg-GPT: `rng = np.random.default_rng(0)`, `p = gpt_init(rng, 5, 4, 8, 1, std=0.3)`, dann idx und ziel mit `rng.integers(0, 5, (2, 4))`, h = 2. Prüf mit `grad_check` und `f = lambda: gpt_verlust(p, idx, ziel, 1, 2)[0]`.
-
-> [!todo] ▶ Tu das: Beweis (4 Min)
-> K3 messen. Unter 1e-5? Dann ist dein GPT bereit fürs Training.
+> [!todo] ▶ Tu das: Erstes Raten (10 Min)
+> Schreib `gpt_vor` und `gpt_verlust`. Daten in `l38_gpt.py`:
+> 1. p aus K1, dazu n_layer = 2 und h = 4
+> 2. `va` aus L27, davon 32 Fenster mit Start 0, 64, 128, …, 1984, je 64 Zeichen
+> 3. Ziele: dieselben Fenster, um ein Zeichen verschoben
+>
+> **K2:** Verlust. Den Rückweg in `gpt_verlust` prüfst du gleich zu Beginn von L39.
 
 ## Hinweise
 > [!tip]- Stufe 1 · Tipp
@@ -92,7 +92,6 @@ lg.reshape(-1, lg.shape[-1])                # (B, t, V) wird (B·t, V)
 |---|---|---|---|
 | K1 | Parameter deines GPT | 113096 | exakt |
 | K2 | Verlust vor dem Training | 4.319015 | ± 0.0001 |
-| K3 | Gradientencheck Zwerg-GPT | ≤ 1e-5 | Grenze |
 
 > [!todo] ▶ Prüfen (1 Min)
 > Ausgabe in den Prüfstand. K2 liegt knapp über ln 72 = 4.277: Dein GPT rät noch fast gleichmäßig. Das ändert sich in der nächsten Lektion.
@@ -101,11 +100,10 @@ lg.reshape(-1, lg.shape[-1])                # (B, t, V) wird (B·t, V)
 > - **K1 ist 109000:** `pos_emb` fehlt.
 > - **K2 ist genau 4.276666:** `W_out` ist Null statt Zufall. Dann sind alle Logits gleich.
 > - **K2 weicht leicht ab:** Prüf die Reihenfolge der Zufallszahlen und die Fenster: Start bei 0, 64, …, 1984.
-> - **K3 ist etwa 1:** Der Gradient von `pos_emb` fehlt oder ist nicht über den Stapel summiert.
 > - **`cannot reshape array`:** `kreuzentropie` will 2D-Logits und 1D-Ziele. Forme beide flach um.
 
 > [!nebenquest]- Nebenquest: Wo stecken die Parameter?
 > Drucke für jeden Namen in p die Anzahl Zahlen. Welcher Anteil steckt in den zwei Blöcken? (Tipp: 99 584 von 113 096.)
 
 ## Hier geht es weiter
-Dein GPT steht und rät. In [[L39 Training]] liest es Faust und lernt in zwei bis drei Minuten, was das Bigramm nie schafft.
+Dein GPT steht und rät. In [[L39 Training]] prüfst du zuerst seinen Rückweg an einem Zwerg-GPT. Dann liest es Faust und lernt in zwei bis drei Minuten, was das Bigramm nie schafft.

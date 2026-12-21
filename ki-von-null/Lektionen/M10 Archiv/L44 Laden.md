@@ -36,7 +36,7 @@ Ein Modell, das nach dem Laden auch nur minimal anders rechnet, ist nicht mehr d
 ## Aufgabe
 In `l44_laden.py`: Lade dein Modell wie in L40. Speichere alle Arrays als `../modelle/kopie_gpt.npz` und lade die Kopie.
 - **K1:** größte Abweichung der Logits von Original und Kopie nach „Habe nun, ach! “ mit Leerzeichen am Ende.
-- **K2:** 1, wenn beide mit `generiere`, T = 0.8, top_k = 10 und je einem frischen `np.random.default_rng(42)` dieselben 120 Zeichen schreiben, sonst 0.
+- **K2:** 1, wenn beide mit `generiere`, Temperatur 0.8, top_k = 10 und je einem frischen `np.random.default_rng(42)` dieselben 120 Zeichen schreiben, sonst 0.
 
 Syntax (nicht die Lösung):
 ```python

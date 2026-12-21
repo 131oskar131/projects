@@ -11,7 +11,7 @@ export function mount(el) {
     <div class="zweispaltig">
       <div class="regler">
         ${KLASSEN.map((k, i) => regler({ id: `${u}-z${i}`, label: 'z ' + k, min: -5, max: 5, schritt: 0.1, wert: [1.5, 0.5, -1][i], format: v => v.toFixed(1) })).join('')}
-        ${regler({ id: u + '-t', label: 'Temperatur T', min: 0.1, max: 3, schritt: 0.05, wert: 1, format: v => v.toFixed(2) })}
+        ${regler({ id: u + '-t', label: 'Temperatur τ', min: 0.1, max: 3, schritt: 0.05, wert: 1, format: v => v.toFixed(2) })}
       </div>
       <div>
         <div class="balken-liste" id="${u}-balken"></div>

@@ -88,7 +88,7 @@ Gleicher Seed und gleiche Reihenfolge der Züge geben dieselben Zahlen. Jeder zu
 | Perplexität | e^Verlust | [[L27 Bigramm]] |
 | Attention | softmax(Q · Kᵀ / √d, mit Maske) · V | [[L30 Attention]] |
 | LayerNorm | γ · (x − μ) / √(σ² + ε) + β | [[L35 LayerNorm]] |
-| Temperatur | softmax(logits / T) | [[L40 Temperatur]] |
+| Temperatur | softmax(logits / τ), τ = Temperatur | [[L40 Temperatur]] |
 | Rechenaufwand | C ≈ 6 · N · D | [[L50 GPUs]] |
 | Chinchilla | D ≈ 20 · N | [[L51 Skalierung]] |
 | FGSM | x_neu = clip(x + ε · sign(∂L/∂x), 0, 1) | [[L56 Sicherheit]] |

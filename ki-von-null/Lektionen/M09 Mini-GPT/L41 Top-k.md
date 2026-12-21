@@ -25,7 +25,7 @@ Von 72 Zeichen passen an einer Stelle meist nur wenige. Bekommt jedes unpassende
 
 ## Formel
 ```formel
-grenze = k-größter Logit        z_i = −∞, wo z_i < grenze        p = softmax(z / T)
+grenze = k-größter Logit        z_i = −∞, wo z_i < grenze        p = softmax(z / τ)
 ```
 Rechenbeispiel mit z = [1, 3, 2] und k = 2: Die Grenze ist 2, also z = [−∞, 3, 2] und p = [0, 0.731, 0.269].
 
@@ -48,12 +48,12 @@ np.where(z < 2, -np.inf, z)            # alles unter 2 wird −∞
 ```
 
 > [!todo] ▶ Tu das: Filter bauen (6 Min)
-> Schreib `verteilung` und bau sie in `stichprobe` ein. In `l41_topk.py` mit z aus der Vorhersage, T = 1 und k = 3: **K1** p[0], **K2** p[1], **K3** p[4], **K4** Anzahl der Einträge größer als 0.
+> Schreib `verteilung` und bau sie in `stichprobe` ein. In `l41_topk.py` mit z aus der Vorhersage, Temperatur 1 und k = 3: **K1** p[0], **K2** p[1], **K3** p[4], **K4** Anzahl der Einträge größer als 0.
 
 - **K5:** Ziehe mit `stichprobe` 20-mal aus z mit top_k = 1. Wie viele verschiedene Ergebnisse kommen heraus?
 
 > [!todo] ▶ Tu das: Schreiben lassen (5 Min)
-> K5 messen. Dann 300 Zeichen nach „Der Hacker öffnete das Terminal und“ mit T = 0.8, top_k = 10 und `rng = np.random.default_rng(1)`. Vergleich mit T = 0.8 ohne Top-k.
+> K5 messen. Dann 300 Zeichen nach „Der Hacker öffnete das Terminal und“ mit Temperatur 0.8, top_k = 10 und `rng = np.random.default_rng(1)`. Vergleich mit T = 0.8 ohne Top-k.
 
 > [!interaktiv] textgen
 > Auf der Website stellst du hier Top-k ein und schaust, wie die Balken rechts schrumpfen: http://127.0.0.1:1337/#/l/L41

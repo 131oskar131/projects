@@ -34,7 +34,7 @@ Das ist das Ziel des ganzen Kurses: Eine KI, die du selbst gebaut und trainiert 
 ```
 
 ## Aufgabe
-Schreib `b9_fortsetzen.py`: Modell laden wie in L40, Anfang mit `input` abfragen, 300 Zeichen mit T = 0.8 und top_k = 10 erzeugen, ausgeben. Nimm `np.random.default_rng()` ohne Zahl, dann kommt jedes Mal ein anderer Text. Für K2 kopierst du `val_verlust` und die Zeilen, die `va` bauen, aus `l39_training.py` in dein Skript.
+Schreib `b9_fortsetzen.py`: Modell laden wie in L40, Anfang mit `input` abfragen, 300 Zeichen mit Temperatur 0.8 und top_k = 10 erzeugen, ausgeben. Nimm `np.random.default_rng()` ohne Zahl, dann kommt jedes Mal ein anderer Text. Für K2 kopierst du `val_verlust` und die Zeilen, die `va` bauen, aus `l39_training.py` in dein Skript.
 
 Syntax (nicht die Lösung):
 ```python
@@ -69,16 +69,16 @@ Jetzt das Duell. In Python: 40 Zeichen nach „FAUST:“ plus Zeilenumbruch, mit
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
 > daten = lade modell;  p = alle arrays;  stoi, itos aus daten["vocab"]
-> anfang = input(...);  text = dekodiere(generiere(p, kodiere(anfang), 300, 2, 4, 64, 0.8, 10, rng));  drucke text
+> anfang = input(...);  text = dekodiere(generiere(p, kodiere(anfang, stoi), 300, 2, 4, 64, 0.8, 10, rng), itos);  drucke text
 > K1 = länge(text) − länge(anfang);  K2 = val_verlust(p)
-> duell = dekodiere(generiere(p, kodiere("FAUST:\n"), 40, 2, 4, 64, 1.0, 1, rng));  drucke duell
+> duell = dekodiere(generiere(p, kodiere("FAUST:\n", stoi), 40, 2, 4, 64, 1.0, 1, rng), itos);  drucke duell
 > ```
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|
 | K1 | neue Zeichen | 300 | exakt |
-| K2 | Validierungsverlust des geladenen Modells | 1.70 … 1.85 | Bereich |
+| K2 | Validierungsverlust des geladenen Modells | 1.70 … 1.87 | Bereich |
 | K3 | Python und Website gleich | 1 | exakt |
 
 > [!todo] ▶ Prüfen (1 Min)

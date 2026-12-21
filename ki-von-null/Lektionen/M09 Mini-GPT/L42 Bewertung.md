@@ -7,7 +7,7 @@ modulname: Mini-GPT
 art: lektion
 aufgabe: vorhersagen
 minuten: 20
-kurzversion: K1, K2
+kurzversion: K1, K3
 mathe: ja
 weiter: B9
 ---
@@ -18,7 +18,7 @@ weiter: B9
 > Ein Verlust von 1.78 sagt wenig. Du übersetzt ihn in Zahlen, die man fühlen kann, und vergleichst Raten, Bigramm und dein GPT.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur K1 und K2 mit `math.exp` rechnen.
+> Nur K1 und K3: K1 ist e hoch ln 72. K3 = `math.exp(val_verlust(p))` mit deinem Modell aus L39, geladen wie in L40. So siehst du deine eigene Zahl.
 
 ## Wozu?
 Perplexität heißt: Das Modell ist im Schnitt so unsicher, als würfle es zwischen so vielen Zeichen. Bits pro Zeichen sagt, wie viel Platz ein Kompressor mit diesem Modell bräuchte. Vorhersagen und Komprimieren sind dasselbe Problem. Und der Abstand zwischen Trainings- und Validierungsverlust zeigt dir Overfitting, wie in L25.
@@ -79,8 +79,8 @@ math.exp(1.0), math.log(2)       # e hoch 1 und ln 2
 |---|---|---|---|
 | K1 | Perplexität beim Raten | 72 | ± 0.001 |
 | K2 | Perplexität Bigramm | 11.284 | ± 0.001 |
-| K3 | Perplexität deines GPT | 5.5 … 6.4 | Bereich |
-| K4 | Bits pro Zeichen deines GPT | 2.45 … 2.67 | Bereich |
+| K3 | Perplexität deines GPT | 5.47 … 6.49 | Bereich |
+| K4 | Bits pro Zeichen deines GPT | 2.45 … 2.70 | Bereich |
 | K5 | Training minus Validierung | −0.15 … 0.0 | Bereich |
 
 > [!todo] ▶ Prüfen (1 Min)

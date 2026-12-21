@@ -67,7 +67,7 @@ Der Ernstfall: Wirf die Time Capsule im Finder aus, mit dem Auswerfen-Symbol neb
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
 > daten = lade von der time capsule (allow_pickle=False);  p = alle arrays;  stoi, itos aus vocab
-> text = dekodiere(generiere(p, kodiere("Habe nun, ach! "), 120, 2, 4, 64, 1.0, 1, rng))
+> text = dekodiere(generiere(p, kodiere("Habe nun, ach! ", stoi), 120, 2, 4, 64, 1.0, 1, rng), itos)
 > drucke text;  K5 = 1, wenn er gleich dem text im finale ist
 > ```
 

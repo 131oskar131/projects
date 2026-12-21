@@ -40,7 +40,7 @@ Rechenbeispiel: Gleiche Punkte, r_A = r_B. Dann ist P = σ(0) = 0.5 und der Verl
 
 ## Aufgabe
 Best-of-8 mit einer einfachen Belohnung: dem Anteil echter Wörter. `woerter(s)` trennt einen Text an allen Zeichen, die keine Buchstaben sind. Der Wortschatz ist die Menge aller Wörter deines Faust-Trainingstexts, als String.
-- 8 Texte mit je 150 Zeichen nach „FAUST:“ plus Zeilenumbruch, T = 1.0, ohne Top-k, alle mit einem einzigen `rng = np.random.default_rng(3)`.
+- 8 Texte mit je 150 Zeichen nach „FAUST:“ plus Zeilenumbruch, Temperatur 1.0, ohne Top-k, alle mit einem einzigen `rng = np.random.default_rng(3)`.
 - **K3:** höchste Belohnung. **K4:** mittlere Belohnung. **K5:** K3 − K4.
 
 Syntax (nicht die Lösung):
@@ -63,7 +63,7 @@ Syntax (nicht die Lösung):
 > ```text
 > K1 = 1 / (1 + exp(−(1.2 − 0.4)));  K2 = −ln(K1)
 > wortschatz = menge(woerter(trainingstext));  rng = default_rng(3);  r = []
-> 8 mal: t = dekodiere(generiere(p, kodiere("FAUST:\n"), 150, 2, 4, 64, 1.0, 0, rng));  r anhängen(belohnung(t))
+> 8 mal: t = dekodiere(generiere(p, kodiere("FAUST:\n", stoi), 150, 2, 4, 64, 1.0, 0, rng), itos);  r anhängen(belohnung(t))
 > K3 = max(r);  K4 = mittelwert(r);  K5 = K3 − K4
 > ```
 
@@ -86,7 +86,7 @@ Syntax (nicht die Lösung):
 > - **`AttributeError: 'numpy.int64' object has no attribute 'isalpha'`:** Du hast `woerter` das Zahlen-Array `tr` gegeben. Nimm den Text als String.
 
 > [!nebenquest]- Nebenquest: Belohnung austricksen
-> Erzeuge mit T = 0.1 und miss die Belohnung. Steigt sie? Ist der Text dadurch lesenswerter? Wenn ein Modell die Belohnung austrickst statt besser zu werden, heißt das Reward Hacking.
+> Erzeuge mit Temperatur 0.1 und miss die Belohnung. Steigt sie? Ist der Text dadurch lesenswerter? Wenn ein Modell die Belohnung austrickst statt besser zu werden, heißt das Reward Hacking.
 
 ## Hier geht es weiter
 Ein Modell kann viele echte Wörter schreiben und trotzdem Unsinn erzählen. In [[L54 Halluzinationen]] sagst du voraus, wie viel dein GPT erfindet.
