@@ -21,12 +21,12 @@ weiter: L09
 > Nur die Vorhersage von Hand: K1 und K2 auf Papier, eintippen.
 
 ## Wozu?
-Dein Mini-GPT hat über 100 000 Regler (Parameter). Der Gradient ist die Liste aller Steigungen, eine pro Regler. Er zeigt bergauf. Die KI geht in die Gegenrichtung, bergab zum kleineren Fehler.
+Dein Mini-GPT hat über 100 000 Regler (Parameter). Der Gradient listet alle Steigungen, eine pro Regler. Er zeigt bergauf, die KI geht bergab.
 
 ## Formel
 ```formel
-∇f(w) = ( ∂f/∂w₀ , ∂f/∂w₁ , … )         partielle Ableitung: nur einen Regler bewegen
-∂f/∂wᵢ ≈ ( f(w + h·eᵢ) − f(w − h·eᵢ) ) / (2h)
+∇f(w) = ( ∂f/∂w₀ , ∂f/∂w₁ , … )         partiell: nur einen Regler bewegen, Rest bleibt konstant
+∂f/∂wᵢ ≈ ( f(w + h·eᵢ) − f(w − h·eᵢ) ) / (2h)       eᵢ: 1 an Stelle i, sonst 0
 ```
 Rechenbeispiel mit g(a, b) = a²·b an der Stelle (1, 3):
 ```formel

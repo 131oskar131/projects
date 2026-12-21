@@ -30,7 +30,7 @@ Ein Bigramm schaut nur auf das letzte Zeichen. Nach „c“ kommt fast immer „
 ```formel
 N[a, b] = wie oft folgt b auf a im Training          V = Anzahl Zeichen
 P(b | a) = ( N[a, b] + 1 ) / ( Σ_c N[a, c] + V )      +1: nie gesehene Paare bekommen nicht 0
-Verlust = −Mittelwert von log P(b | a) über alle Paare      Perplexität = e^Verlust
+Verlust = −Mittelwert von ln P(b | a) über alle Paare      Perplexität = e^Verlust
 ```
 Rechenbeispiel mit V = 3 Zeichen {a, q, u}: nach „q“ kam 9-mal „u“, nie „a“, nie „q“:
 ```formel
@@ -82,7 +82,7 @@ np.unravel_index(5, (3, 3))                   # (1, 2): Zeile und Spalte der fla
 > N = nullen(V, V); np.add.at(N, (tr[:-1], tr[1:]), 1)
 > i, j = unravel_index(argmax(N)) -> K1 = repr(itos[i] + itos[j]);  K2 = N[stoi["c"], stoi["h"]]
 > P = (N + 1) / zeilensumme von (N + 1)
-> K3 = -mittelwert(log P[va[:-1], va[1:]]);  K4 = exp(K3);  K5 = dasselbe mit tr;  K6 = P[c, h]
+> K3 = -mittelwert(ln P[va[:-1], va[1:]]);  K4 = exp(K3);  K5 = dasselbe mit tr;  K6 = P[c, h]
 > ```
 
 ## Kontrollwerte
@@ -100,7 +100,7 @@ np.unravel_index(5, (3, 3))                   # (1, 2): Zeile und Spalte der fla
 
 > [!bug]- Pannenhilfe
 > - **K2 ist 1:** Du hast `N[a, b] += 1` mit Arrays geschrieben. Doppelte Paare zählen so nur einmal. Nimm `np.add.at`.
-> - **K3 ist `inf`:** Das +1 fehlt. Ein Paar aus der Validierung kam im Training nie vor, log(0) ist minus unendlich.
+> - **K3 ist `inf`:** Das +1 fehlt. Ein Paar aus der Validierung kam im Training nie vor, ln(0) ist minus unendlich.
 > - **K1 ist `'e '` oder ähnlich:** Du zählst nicht im Training, oder i und j sind vertauscht.
 
 > [!nebenquest]- Nebenquest: Das Postfach

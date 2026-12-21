@@ -21,7 +21,7 @@ weiter: L07
 > `num_ableitung` schreiben, nur K1 prüfen.
 
 ## Wozu?
-Lernen heißt für eine KI: eine Zahl ein bisschen ändern und schauen, ob der Fehler kleiner wird. Die Ableitung sagt, in welche Richtung und wie stark. Aus dem Mathe-LK kennst du sie. Hier rechnet sie der Computer, ohne Formel.
+Lernen heißt für eine KI: eine Zahl ein bisschen ändern und schauen, ob der Fehler kleiner wird. Die Ableitung sagt, in welche Richtung und wie stark. Du kennst sie als Steigung. Hier rechnet sie der Computer, ohne Formel.
 
 ## Formel
 ```formel
@@ -92,7 +92,7 @@ print(g(3))              # 9
 
 > [!bug]- Pannenhilfe
 > - **`ModuleNotFoundError: No module named 'ki'`:** `ki.py` muss im selben Ordner liegen wie dein Testprogramm (`mein-code`).
-> - **K1 ist 12.000000000025757:** Richtig. Kleine Reste sind normal, der Prüfstand hat Toleranz.
+> - **K1 ist 12.00000000021184:** Richtig. Kleine Reste sind normal, der Prüfstand hat Toleranz.
 > - **`ZeroDivisionError`:** Du teilst durch `h - h` oder hast die Klammern vergessen.
 
 > [!nebenquest]- Nebenquest: Der beste Abstand

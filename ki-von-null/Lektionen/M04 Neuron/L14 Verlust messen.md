@@ -26,13 +26,13 @@ Lernen braucht eine Zahl, die sagt: so schlecht bist du gerade. Diese Zahl heiß
 ## Formel
 ```formel
 Für eine Mail mit Label y (1 = Phishing, 0 = harmlos) und Vorhersage p:
-ℓ = −( y·log(p) + (1 − y)·log(1 − p) )
+ℓ = −( y·ln(p) + (1 − y)·ln(1 − p) )
 Verlust L = Mittelwert von ℓ über alle Mails        vorher p auf [1e−12, 1 − 1e−12] begrenzen
 ```
 Rechenbeispiel mit p = 0.9:
 ```formel
-y = 1:  ℓ = −log(0.9) = 0.105361      fast richtig, kleine Strafe
-y = 0:  ℓ = −log(0.1) = 2.302585      sicher und falsch, große Strafe
+y = 1:  ℓ = −ln(0.9) = 0.105361      fast richtig, kleine Strafe
+y = 0:  ℓ = −ln(0.1) = 2.302585      sicher und falsch, große Strafe
 ```
 
 > [!vorhersage] Vorhersage (1 Min)
@@ -42,7 +42,7 @@ y = 0:  ℓ = −log(0.1) = 2.302585      sicher und falsch, große Strafe
 ```bild
  ℓ │█
    │█
-   │██                     Strafe für y = 1:  ℓ = −log(p)
+   │██                     Strafe für y = 1:  ℓ = −ln(p)
    │ ███
    │    █████
    │         ████████████▁▁▁▁
@@ -78,7 +78,7 @@ np.clip(np.array([0.0, 2.0]), 0.1, 1.0)      # array([0.1, 1. ])
 > ```text
 > funktion log_verlust(p, y):
 >     p = begrenzen auf 1e-12 bis 1 - 1e-12
->     gib mittelwert von -(y * log(p) + (1 - y) * log(1 - p)) zurück
+>     gib mittelwert von -(y * ln(p) + (1 - y) * ln(1 - p)) zurück
 > K1 = log_verlust(neuron(X, w, b), y);  K2 = siehe aufgabe;  K3 = log_verlust(drei mal 0.5, y)
 > ```
 
@@ -90,7 +90,7 @@ np.clip(np.array([0.0, 2.0]), 0.1, 1.0)      # array([0.1, 1. ])
 | K3 | faules Modell mit p = 0.5 | 0.693147 | ± 0.000001 |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. Merk dir K3 = 0.693147 = log(2): So groß ist der Verlust, wenn ein Modell gar nichts weiß. Du siehst diese Zahl noch oft.
+> Ausgabe in den Prüfstand. Merk dir K3 = 0.693147 = ln(2): So groß ist der Verlust, wenn ein Modell gar nichts weiß. Du siehst diese Zahl noch oft.
 
 > [!bug]- Pannenhilfe
 > - **K2 ist `inf` oder `RuntimeWarning: divide by zero encountered in log`:** Die Begrenzung fehlt.
@@ -98,7 +98,7 @@ np.clip(np.array([0.0, 2.0]), 0.1, 1.0)      # array([0.1, 1. ])
 > - **K1 ist negativ:** Das Minus vor der Klammer fehlt.
 
 > [!nebenquest]- Nebenquest: Wie hart ist die Strafe?
-> Rechne −log(p) für p = 0.1, 0.01, 0.001 und 0.0001. Um wie viel wächst die Strafe jedes Mal, wenn p zehnmal kleiner wird?
+> Rechne −ln(p) für p = 0.1, 0.01, 0.001 und 0.0001. Um wie viel wächst die Strafe jedes Mal, wenn p zehnmal kleiner wird?
 
 ## Hier geht es weiter
 Jetzt weißt du, wie falsch das Neuron liegt. In [[L15 Gradientenabstieg]] lernst du, wie man den Verlust Schritt für Schritt kleiner macht.

@@ -30,7 +30,7 @@ Zählen skaliert nicht (L29), Netze schon. Dieses Mini-Netz ist der erste Bauste
 ```
 
 > [!vorhersage] Vorhersage (2 Min)
-> Am Start sind alle Gewichte winzig, die 72 Logits also fast gleich. Welcher Verlust kommt ungefähr heraus? (Tipp: log von wie viel?)
+> Am Start sind alle Gewichte winzig, die 72 Logits also fast gleich. Welcher Verlust kommt ungefähr heraus? (Tipp: ln von wie viel?)
 
 ## Aufgabe
 Schreib in `b7_neuro_bigramm.py` die Funktion `verlust_nb(p, x, y)`: x sind Zeichen-Nummern, y die jeweils nächsten. Vorwärts: Embedding, linear, Kreuzentropie. Rückwärts: alle drei Gradienten `"E"`, `"W"`, `"b"`. Gib Verlust und Gradienten zurück.

@@ -51,16 +51,16 @@ for zeile in text.split("\n"):      # Zeile für Zeile durchgehen
 ```
 
 > [!todo] ▶ Tu das: Bauen und stoppen (8 Min)
-> Starte dein Programm mit Stoppuhr: `time python3 b0_zugang.py`. Der Wert hinter `real` ist K6 in Sekunden. Notiere nur die Sekunden, zum Beispiel `0.08` für `0m0.080s`.
+> Starte dein Programm mit Stoppuhr: `time python3 b0_zugang.py`. Am Ende der letzten Zeile steht zum Beispiel `0.080 total`. Die Zahl vor `total` ist K6 in Sekunden.
 
 Ein Kollege zählt die Faust-Reden mit `text.count("FAUST")` und meldet 352. Zwei zu viel. Irgendwo steht „FAUST“, ohne dass eine Rede von Faust allein beginnt.
 
 > [!todo] ▶ Tu das: Fehler jagen (5 Min)
-> Rechne die 352 nach. Dann such die Zeilen, die „FAUST“ enthalten, aber nicht genau `FAUST:` sind. **K7:** der Text dieser Zeile.
+> Rechne die 352 nach. Dann such die Zeilen, die „FAUST“ enthalten, aber kein `FAUST:`. **K7:** der Text dieser Zeile.
 
 ## Hinweise
 > [!tip]- Stufe 1 · Tipp
-> Der Zeilenumbruch heißt in Python `"\n"`. Mit Doppelpunkt und Zeilenumbruch im Suchtext triffst du nur Zeilen, auf denen genau ein Name steht.
+> Der Doppelpunkt hinter dem Namen leitet eine Rede ein. Der Zeilenumbruch heißt in Python `"\n"`.
 
 > [!example]- Stufe 2 · Ansatz
 > `len(text)` zählt Zeichen. Für K4 und K5 suchst du jeweils den Namen plus Doppelpunkt plus `"\n"`.
@@ -71,7 +71,7 @@ Ein Kollege zählt die Faust-Reden mit `text.count("FAUST")` und meldet 352. Zwe
 > K3 = länge von text
 > K4 = zähle "MEPHISTOPHELES:" + zeilenumbruch in text
 > K5 = zähle "FAUST:" + zeilenumbruch in text
-> für jede zeile im text: wenn "FAUST" in zeile und zeile ist nicht "FAUST:" -> K7 = zeile
+> für jede zeile im text: wenn "FAUST" in zeile und "FAUST:" nicht in zeile -> K7 = zeile
 > ```
 
 ## Kontrollwerte
@@ -82,7 +82,7 @@ Ein Kollege zählt die Faust-Reden mit `text.count("FAUST")` und meldet 352. Zwe
 | K3 | Zeichen im Text | 494441 | exakt |
 | K4 | Reden von Mephisto | 444 | exakt |
 | K5 | Reden von Faust | 350 | exakt |
-| K6 | Laufzeit `real` in Sekunden | ≤ 5 | Grenze |
+| K6 | Laufzeit (Zahl vor `total`) in Sekunden | ≤ 5 | Grenze |
 | K7 | Zeile mit „FAUST“, die keine Faust-Rede ist | "HELENA, FAUST UND CHOR:" | exakt |
 
 > [!todo] ▶ Prüfen (1 Min)
@@ -93,6 +93,9 @@ Ein Kollege zählt die Faust-Reden mit `text.count("FAUST")` und meldet 352. Zwe
 > - **`UnicodeDecodeError`:** `encoding="utf-8"` vergessen.
 > - **`FileNotFoundError`:** Der Pfad gilt ab `mein-code`. `../` heißt: einen Ordner nach oben.
 > - **K4 ist 445:** Du suchst ohne Doppelpunkt. Dann zählt `MEPHISTOPHELES UND DIE DREIE:` mit, eine gemeinsame Rede.
+> - **K5 ist 346:** Der Zeilenumbruch steht vor dem Namen (`"\nFAUST:"`) statt dahinter. Dann fehlen die 4 gemeinsamen Reden `HELENA UND FAUST:`.
+> - **K7 ist `HELENA UND FAUST:`:** Diese Zeile enthält `FAUST:` und zählt zu K5. Gesucht ist die Zeile ohne Doppelpunkt direkt hinter „FAUST“.
+> - **Statt `total` steht `real 0m0.080s`:** Dein Terminal nutzt bash. Dann ist die Zahl hinter `real` in Sekunden K6, hier 0.08.
 > - **K7 erscheint zweimal:** Richtig, die Zeile steht zweimal im Text. Druck sie einmal.
 
 > [!nebenquest]- Nebenquest: Ein Zeichen ändern

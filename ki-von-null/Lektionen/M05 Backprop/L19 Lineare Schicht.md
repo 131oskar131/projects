@@ -28,8 +28,9 @@ Backpropagation heißt: Jede Schicht bekommt von hinten dout, also wie stark der
 
 ## Formel
 ```formel
-vorwärts:   out = x · W + b              x (n × din), W (din × dout), b (dout)
-rückwärts:  dW = xᵀ · dout     db = Summe der Zeilen von dout     dx = dout · Wᵀ
+vorwärts:   out = x · W + b              x (n × din), W (din × daus), b (daus)
+rückwärts:  dout = ∂L/∂out kommt von hinten, Form wie out (n × daus)
+            dW = xᵀ · dout     db = Summe der Zeilen von dout     dx = dout · Wᵀ
 Merke: Jeder Gradient hat dieselbe Form wie das, wonach abgeleitet wird.
 ```
 Rechenbeispiel mit `x = [[1, 2]]`, `W = [[3], [4]]`, `b = [0.5]` und `dout = [[1]]`:
@@ -40,6 +41,18 @@ dW = [[1], [2]]      db = [1]      dx = [[3, 4]]
 
 > [!todo] ▶ Tu das: Formen (2 Min)
 > Prüf im Rechenbeispiel: Hat dW die Form von W? Hat dx die Form von x?
+
+> [!warum]- Warum xᵀ · dout und dout · Wᵀ? Herleitung mit Indizes
+> Eintrag für Eintrag gilt out[i, j] = Σₖ x[i, k] · W[k, j] + b[j]. Ein Gewicht W[k, j] wirkt auf jede Zeile i, darum wird über i summiert:
+> - ∂L/∂W[k, j] = Σᵢ x[i, k] · dout[i, j] = (xᵀ · dout)[k, j]
+> - ∂L/∂x[i, k] = Σⱼ dout[i, j] · W[k, j] = (dout · Wᵀ)[i, k]
+> - ∂L/∂b[j] = Σᵢ dout[i, j], die Summe der Zeilen
+>
+> Rechenbeispiel mit n = 2: x = [[1, 2], [0, 1]], W = [[3], [4]], b = [0.5], dout = [[1], [2]].
+> - out = [[11.5], [4.5]]
+> - dW = xᵀ · dout = [[1, 0], [2, 1]] · [[1], [2]] = [[1], [4]]: Beide Zeilen tragen bei.
+> - db = [1 + 2] = [3]
+> - dx = dout · Wᵀ = [[3, 4], [6, 8]]
 
 ## Bild
 ```bild
@@ -98,10 +111,11 @@ np.eye(2), M.T                            # Einheitsmatrix 2×2, M transponiert
 > [!bug]- Pannenhilfe
 > - **`matmul: Input operand 1 has a mismatch in its core dimension`:** Reihenfolge oder `.T` falsch. Formen danebenschreiben.
 > - **db hat die Form (2, 2):** Du hast vergessen zu summieren.
-> - **K5 ist etwa 1:** dW und num sind vertauscht transponiert, oder deine Testfunktion nutzt das alte W statt des Arguments.
+> - **`operands could not be broadcast together with shapes (2,3) (3,2)`:** Dein dW ist transponiert, etwa `dout.T @ x` statt `x.T @ dout`.
+> - **K5 ist etwa 1:** Deine Testfunktion nutzt das alte W statt des Arguments, oder dW ist falsch.
 
-> [!nebenquest]- Nebenquest: Warum xᵀ · dout?
-> Rechne dW für das Rechenbeispiel von Hand mit der Kettenregel aus: out hängt von W₁₁ über x₁ ab. Du landest bei genau der Formel.
+> [!nebenquest]- Nebenquest: Herleitung selbst nachrechnen
+> Rechne dW für das Beispiel mit n = 2 (Kasten „Warum“) Eintrag für Eintrag mit der Kettenregel aus und vergleiche mit `x.T @ dout` in Python.
 
 ## Hier geht es weiter
 Eine Schicht kann lernen. In [[L20 ReLU und Netz]] stapelst du zwei davon mit einem Knick dazwischen: dein erstes echtes Netz.

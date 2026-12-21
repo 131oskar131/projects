@@ -15,7 +15,7 @@ weiter: L10
 # B2 Gradienten-Jagd
 
 > [!boss] Bosskampf
-> Eine Kollegin aus dem Security-Team hat einen Phishing-Detektor gebaut: ein einziges Neuron. In jeder ihrer drei Ableitungs-Formeln steckt genau ein Fehler. Du entlarvst sie mit einem Gradientencheck.
+> Eine Kollegin aus dem Security-Team hat einen Phishing-Detektor gebaut: ein einziges Neuron, also eine gewichtete Summe mit der Quetschfunktion σ aus L07 (mehr in L13). In jeder ihrer drei Ableitungs-Formeln steckt genau ein Fehler. Du entlarvst sie mit einem Gradientencheck.
 
 > [!kurz]- ⚡ 5-Minuten-Version
 > Nur den Verlust K1 und die Ableitung nach b (K4) rechnen.
@@ -35,15 +35,19 @@ Die Formeln der Kollegin:
 > Welche Stelle sieht in jeder Zeile verdächtig aus? Rate einmal pro Zeile, bevor du rechnest.
 
 ## Formel
-Das Neuron mit Merkmalen x, Gewichten w und Schwelle b. Die Mail ist Phishing (Label 1):
+Das Neuron: Merkmale x, Gewichte w, Bias b (verschiebbare Schwelle). Label 1 heißt Phishing. L ist der Verlust, ln der natürliche Logarithmus (`np.log`).
+
+> [!warum]- Schreibweise: ln, d und ∂
+> Im ganzen Kurs heißt Logarithmus immer ln, nie log₁₀ wie auf dem Taschenrechner. In Python ist das `np.log` oder `math.log`. Die Regel (−ln p)' = −1/p gilt nur für ln. d steht für die Ableitung nach einer einzigen Größe, ∂ für partielle Ableitungen wie in L08. Der Verlust misst den Fehler: je kleiner, desto besser (mehr in L14).
+
 ```formel
-z = w₀·x₀ + w₁·x₁ + b          p = σ(z)          L = −log(p)
+z = w₀·x₀ + w₁·x₁ + b          p = σ(z)          L = −ln(p)
 Kettenglieder:   dL/dp = −1/p     dp/dz = p·(1 − p)     dz/dw₀ = x₀     dz/dw₁ = x₁     dz/db = 1
 rel_fehler(a, n) = max über alle Einträge von  |a − n| / max(1e-8, |a| + |n|)
 ```
 Rechenbeispiel bei z = 0, also p = 0.5:
 ```formel
-L = −log(0.5) = 0.693147        dL/dz = (−1/0.5) · 0.5 · 0.5 = −0.5
+L = −ln(0.5) = 0.693147         dL/dz = (−1/0.5) · 0.5 · 0.5 = −0.5
 rel_fehler([1.0, 2.0], [1.1, 2.0]) = max(0.1 / 2.1 , 0 / 4.0) = 0.047619
 ```
 
@@ -79,7 +83,7 @@ np.maximum(1e-8, np.array([0.0, 3.0]))   # array([1.e-08, 3.e+00])
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
 > funktion rel_fehler(a, n): gib max von |a - n| / maximum(1e-8, |a| + |n|) zurück
-> funktion verlust(q): z = q[:2] @ x + q[2];  gib -log(sigmoid(z)) zurück
+> funktion verlust(q): z = q[:2] @ x + q[2];  gib -ln(sigmoid(z)) zurück
 > K1 = verlust([w0, w1, b]);  s = sigmoid(z)
 > meine = [ (s - 1) * x0 , (s - 1) * x1 , s - 1 ]  -> K2, K3, K4
 > num = num_gradient(verlust, array [w0, w1, b])

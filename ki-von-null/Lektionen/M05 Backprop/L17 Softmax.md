@@ -34,6 +34,9 @@ e^0 = 1,  e^(ln 3) = 3      ->   (1/4, 3/4) = (0.25, 0.75)
 mit Trick: z − max = (−ln 3, 0)  ->  (1/3, 1) / (4/3) = (0.25, 0.75)     gleich!
 ```
 
+> [!warum]- Warum darf man c abziehen?
+> e^(zᵢ − c) / Σⱼ e^(zⱼ − c) = e^(−c) · e^(zᵢ) / ( e^(−c) · Σⱼ e^(zⱼ) ). Der Faktor e^(−c) steht oben und unten und kürzt sich weg. Mit c = max(z) ist der größte Exponent 0, also wird kein e^z riesig.
+
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > Was ist softmax(5, 5)? Und softmax(0, 0, 0, 0)?
 

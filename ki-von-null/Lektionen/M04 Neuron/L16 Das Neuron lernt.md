@@ -18,7 +18,7 @@ weiter: B4
 > Dein Neuron startet ahnungslos mit lauter Nullen und findet seine Gewichte aus 12 Beispiel-Mails selbst. Zum ersten Mal lernt eine Maschine von dir.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur 100 Schritte statt 1000 laufen lassen und schauen, ob der Verlust fällt. K1 prüfen.
+> Schleife mit nur 100 Schritten schreiben und alle 10 Schritte den Verlust drucken. Er fällt von 0.69 auf 0.41. K1 prüfen.
 
 ## Wozu?
 In L13 hast du die Gewichte erfunden. Echte KI erfindet nichts: Sie startet bei null und verbessert sich mit Gradientenabstieg aus L15. Das hier ist ein komplettes Training im Kleinen.
@@ -32,12 +32,18 @@ Verlust L = log_verlust(σ(X·w + b), y)            n = Anzahl Mails
 ∇w L = Xᵀ · (p − y) / n          ∂L/∂b = Mittelwert von (p − y)
 w ← w − η · ∇w L                 b ← b − η · ∂L/∂b
 ```
-Das ist B2 für viele Mails: Pro Mail ist dL/dz = p − y.
+Das ist B2 für viele Mails: Pro Mail ist dL/dz = p − y, für y = 1 und für y = 0.
 
-Rechenbeispiel mit 2 Mails, X = [[1, 0], [0, 1]], y = (1, 0), w = (0, 0), b = 0:
+> [!warum]- Warum p − y, und warum Xᵀ?
+> - y = 1: L = −ln p, also dL/dz = −1/p · p(1 − p) = p − 1 = p − y.
+> - y = 0: L = −ln(1 − p), also dL/dz = 1/(1 − p) · p(1 − p) = p = p − y.
+> - Mail i hat zᵢ = Σⱼ xᵢⱼ·wⱼ + b, also dzᵢ/dwⱼ = xᵢⱼ. Mittelwert über n Mails: ∂L/∂wⱼ = (1/n) · Σᵢ (pᵢ − yᵢ) · xᵢⱼ.
+> - Diese Summe über i ist genau Eintrag j von Xᵀ · (p − y). Darum steht dort Xᵀ.
+
+Rechenbeispiel mit 2 Mails, X = [[1, 2], [0, 1]], y = (1, 0), w = (0, 0), b = 0:
 ```formel
 p = (0.5, 0.5)      p − y = (−0.5, 0.5)
-∇w L = Xᵀ·(−0.5, 0.5) / 2 = (−0.25, 0.25)        ∂L/∂b = 0
+Xᵀ = [[1, 0], [2, 1]]      ∇w L = Xᵀ·(−0.5, 0.5) / 2 = (−0.5, −0.5) / 2 = (−0.25, −0.25)        ∂L/∂b = 0
 ```
 
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
@@ -105,7 +111,7 @@ Start mit w = (0, 0, 0), b = 0. Dann 1000 Schritte Gradientenabstieg mit η = 0.
 
 > [!bug]- Pannenhilfe
 > - **Der Verlust steigt:** Im Update steht `+` statt `-`.
-> - **K2 ist etwa 0.277:** Du teilst den Gradienten nicht durch 12. Die Schritte sind dann 12-mal größer.
+> - **K2 ist etwa 0.290:** Du teilst den Gradienten von w nicht durch 12. Die Schritte sind dann 12-mal größer. Nimmt auch b die Summe statt des Mittelwerts, kommt etwa 0.277 heraus.
 > - **K2 ist etwa 0.527:** Du aktualisierst b nicht.
 > - **`matmul: Input operand 1 has a mismatch`:** `X16 @ (p - y16)` statt `X16.T @ (p - y16)`.
 

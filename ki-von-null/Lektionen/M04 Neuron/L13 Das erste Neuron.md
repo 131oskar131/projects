@@ -90,9 +90,10 @@ M @ v                    # array([12., 34.]): eine Zahl pro Zeile
 | K4 | verdächtigste Mail | "A" | exakt |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. K3 = 0.5 ist kein Fehler: Bei Mail C ist z genau 0, das Neuron ist unentschieden.
+> Ausgabe in den Prüfstand. Wie nah lag deine Schätzung für Mail C?
 
 > [!bug]- Pannenhilfe
+> - **K3 ist genau 0.5:** Kein Fehler. Bei Mail C ist z genau 0, das Neuron ist unentschieden.
 > - **K1 ist 0.768525:** Du hast `w @ X` gerechnet. Bei 3 × 3 läuft das ohne Fehlermeldung, rechnet aber spaltenweise. Richtig ist `X @ w`.
 > - **`TypeError: only length-1 arrays can be converted`:** In `sigmoid` steckt `math.exp`. Nimm `np.exp`.
 > - **K4 zeigt `0` statt `A`:** Du druckst die Stelle. Hol den Buchstaben mit `"ABC"[…]`.

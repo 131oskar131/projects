@@ -25,7 +25,8 @@ Zwei lineare Schichten hintereinander sind wieder nur eine: Matrix mal Matrix is
 
 ## Formel
 ```formel
-ReLU(x) = max(0, x)            rückwärts: dx = dout · [x > 0]
+ReLU(x) = max(0, x)            rückwärts: dx = dout ⊙ [x > 0]
+⊙ heißt Eintrag mal Eintrag.    [x > 0] ist 1, wo x > 0 ist, sonst 0.
 h = ReLU(x·W1 + b1)      logits = h·W2 + b2      L = kreuzentropie(logits, y)
 ```
 Rechenbeispiel:

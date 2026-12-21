@@ -33,7 +33,7 @@ Im nächsten Modul trainierst du dieses Netz auf 50 000 Bildern. Ein Fehler in d
 > Mit winzigen Startgewichten sind alle 10 Logits fast 0. Welchen Verlust erwartest du? (L18 kennt die Antwort.)
 
 ## Aufgabe
-Schreib in deine `ki.py` die Funktion `mlp_init(rng, groessen)`. Für `groessen = [784, 16, 10]` legt sie W1, b1, W2, b2 an: jedes W als `rng.normal(0, 1, (din, dout)) * math.sqrt(2 / din)`, jedes b als Nullen. Warum genau dieser Faktor, klärt L23.
+Schreib in deine `ki.py` die Funktion `mlp_init(rng, groessen)`. Für `groessen = [784, 16, 10]` legt sie W1, b1, W2, b2 an: jedes W als `rng.normal(0, 1, (din, daus)) * math.sqrt(2 / din)`, jedes b als Nullen. Warum genau dieser Faktor, klärt L23.
 
 > [!todo] ▶ Tu das: Startwerte (5 Min)
 > Schreib `mlp_init`. Test: `mlp_init(np.random.default_rng(0), [784, 16, 10])["W2"].shape` muss `(16, 10)` sein.
@@ -62,8 +62,8 @@ sum(v.size for v in P.values())          # zählt alle Einträge
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
 > funktion mlp_init(rng, groessen):
->     p = {}; für i von 0 bis länge-2: din, dout = groessen[i], groessen[i+1]
->         p["W"+(i+1)] = rng.normal(0, 1, (din, dout)) * wurzel(2 / din);  p["b"+(i+1)] = nullen(dout)
+>     p = {}; für i von 0 bis länge-2: din, daus = groessen[i], groessen[i+1]
+>         p["W"+(i+1)] = rng.normal(0, 1, (din, daus)) * wurzel(2 / din);  p["b"+(i+1)] = nullen(daus)
 >     gib p zurück
 > K1: P_klein mit 0.01-startwerten -> mlp_verlust(P_klein, X4, y4)[0]
 > K2: P = mlp_init(...); L, g = mlp_verlust(P, X4, y4); grad_check(funktion: mlp_verlust(P, X4, y4)[0], P, g)

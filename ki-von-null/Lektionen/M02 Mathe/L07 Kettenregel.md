@@ -34,6 +34,14 @@ außen: u² -> 2u = 2·(2·1 + 1) = 6        innen: 2x + 1 -> 2
 h'(1) = 6 · 2 = 12
 ```
 
+> [!warum]- Warum gilt σ'(z) = σ(z) · (1 − σ(z))? Kettenregel als Beweis
+> Schreib σ(z) = u⁻¹ mit u = 1 + e^(−z).
+> - außen: (u⁻¹)' = −u⁻²
+> - innen: u' = −e^(−z)
+> - zusammen: σ'(z) = −u⁻² · (−e^(−z)) = e^(−z) / (1 + e^(−z))² = 1/(1 + e^(−z)) · e^(−z)/(1 + e^(−z))
+>
+> Der erste Faktor ist σ(z). Der zweite ist 1 − σ(z), denn 1 − 1/(1 + e^(−z)) = e^(−z)/(1 + e^(−z)). Probe bei z = 0: σ = 0.5, also σ' = 0.25.
+
 > [!todo] ▶ Tu das: Papier (3 Min)
 > Rechne von Hand die Ableitung von (x² + 1)³ an der Stelle x = 1. Das ist K4.
 

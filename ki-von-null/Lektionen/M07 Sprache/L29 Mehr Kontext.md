@@ -79,7 +79,7 @@ np.add.at(N3, (d[:-2], d[1:-1], d[2:]), 1)    # alle Dreier auf einmal zählen
 > ```text
 > N3 = nullen(V, V, V); add.at(N3, (tr[:-2], tr[1:-1], tr[2:]), 1)
 > K1 = N3.size;  K2 = mittelwert(N3 == 0)
-> P3 = (N3 + 1) / summe über achse 2 (keepdims);  K3 = -mittelwert(log P3[va[:-2], va[1:-1], va[2:]])
+> P3 = (N3 + 1) / summe über achse 2 (keepdims);  K3 = -mittelwert(ln P3[va[:-2], va[1:-1], va[2:]])
 > K4 = 64 * log10(V);  K5 = mittelwert(N3[va[:-2], va[1:-1], va[2:]] == 0)
 > ```
 

@@ -26,14 +26,22 @@ L14 war für Ja/Nein. Kreuzentropie ist dasselbe für viele Klassen: Sie schaut 
 ## Formel
 ```formel
 p = softmax(z) pro Zeile        y = richtige Klasse (ganze Zahl) pro Zeile, n Zeilen
-L = −(1/n) · Σ log( p[i, yᵢ] )
+L = −(1/n) · Σ ln( p[i, yᵢ] )
 ∂L/∂z = ( p − one_hot(y) ) / n
 ```
 Rechenbeispiel mit einer Zeile z = (0, ln 3) und y = 1:
 ```formel
-p = (0.25, 0.75)       L = −log(0.75) = 0.287682
+p = (0.25, 0.75)       L = −ln(0.75) = 0.287682
 ∂L/∂z = ( 0.25 − 0 , 0.75 − 1 ) / 1 = (0.25, −0.25)
 ```
+
+> [!warum]- Warum p − one_hot?
+> Für eine Zeile mit richtiger Klasse y gilt L = −ln p_y = −ln( e^(z_y) / Σⱼ e^(zⱼ) ) = −z_y + ln Σⱼ e^(zⱼ).
+> - Ableitung des ersten Teils nach z_k: −1, wenn k = y, sonst 0.
+> - Ableitung des zweiten Teils nach z_k: e^(z_k) / Σⱼ e^(zⱼ) = p_k (Kettenregel mit ln).
+> - Zusammen: ∂L/∂z_k = p_k − [k = y]. Die Klammer [k = y] ist 1, wenn k = y, sonst 0. Das ist one_hot(y).
+>
+> Der Faktor 1/n kommt vom Mittelwert über n Zeilen.
 
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > Wie groß ist L, wenn die richtige Klasse p = 1 bekommt? Und wenn sie p = 0.5 bekommt?
@@ -73,13 +81,13 @@ d = p.copy(); d[0, 1] -= 1.0            # Kopie ändern, Original bleibt
 > Du brauchst nur die Wahrscheinlichkeit der richtigen Klasse jeder Zeile. Die Syntax oben holt genau die.
 
 > [!example]- Stufe 2 · Ansatz
-> Ableitung: Kopie von p, an der richtigen Stelle jeder Zeile 1 abziehen, alles durch n teilen. Für Sicherheit gegen log(0): `np.log(… + 1e-300)`.
+> Ableitung: Kopie von p, an der richtigen Stelle jeder Zeile 1 abziehen, alles durch n teilen. Für Sicherheit gegen ln(0): `np.log(… + 1e-300)`.
 
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
 > funktion kreuzentropie(logits, y):
 >     n = anzahl zeilen; p = softmax(logits)
->     verlust = -mittelwert von log(p[0..n-1, y] + 1e-300)
+>     verlust = -mittelwert von ln(p[0..n-1, y] + 1e-300)
 >     d = kopie von p; d[0..n-1, y] -= 1; d = d / n
 >     gib verlust, d zurück
 > ```
@@ -93,11 +101,11 @@ d = p.copy(); d[0, 1] -= 1.0            # Kopie ändern, Original bleibt
 | K4 | ahnungsloses Netz, 10 Klassen | 2.302585 | ± 0.000001 |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. K4 = log(10): Diese Zahl siehst du am Start jedes Ziffern-Trainings. Steht sie da, ist dein Netz richtig aufgesetzt.
+> Ausgabe in den Prüfstand. K4 = ln(10): Diese Zahl siehst du am Start jedes Ziffern-Trainings. Steht sie da, ist dein Netz richtig aufgesetzt.
 
 > [!bug]- Pannenhilfe
 > - **K1 ist 3.113764:** Du summierst statt zu mitteln.
-> - **K2 ist -0.932574:** Du hast die Ableitung nicht durch n geteilt.
+> - **K2 ist -0.932575:** Du hast die Ableitung nicht durch n geteilt.
 > - **`IndexError: arrays used as indices must be of integer type`:** y besteht aus Kommazahlen. `np.array([0, 2])` ohne Punkt, oder `y.astype(int)`.
 
 > [!nebenquest]- Nebenquest: Zwei Klassen

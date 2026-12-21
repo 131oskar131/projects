@@ -67,7 +67,7 @@ f(3), f(3, art="null")          # (6, 3)
 > Für die drei Läufe brauchst du nur eine Schleife über die drei Namen. `trainiere` aus L22 macht den Rest.
 
 > [!example]- Stufe 2 · Ansatz
-> Bei Nullen ist h = 0, also bekommt W2 keinen Gradienten, und weil W2 = 0 ist, bekommt auch W1 keinen. Nur b2 lernt. Darum bleibt der Verlust bei log(10).
+> Bei Nullen ist h = 0, also bekommt W2 keinen Gradienten, und weil W2 = 0 ist, bekommt auch W1 keinen. Nur b2 lernt. Darum bleibt der Verlust bei ln(10).
 
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
