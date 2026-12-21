@@ -60,9 +60,10 @@ rng.choice(3, p=np.array([0.2, 0.5, 0.3]))           # zieht 0, 1 oder 2 nach Wa
 > Lade dein Modell, baue stoi und itos aus `daten["vocab"]`. Erzeuge mit `rng = np.random.default_rng(7)` je 200 Zeichen nach „FAUST:“ plus Zeilenumbruch, mit Temperatur 0.1, 1.0 und 2.0. Lies alle drei.
 
 > [!interaktiv] textgen
-> Auf der Website wählst du hier dein Modell „mini_gpt.npz (Mac)“ und schiebst den Temperatur-Regler: http://127.0.0.1:1337/#/l/L40
+> Auf der Website wählst du hier dein Modell „Mein Modell auf dem Mac: mini_gpt.npz“ und schiebst den Temperatur-Regler: http://127.0.0.1:1337/#/l/L40
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > `stichprobe` ist zwei Zeilen: Wahrscheinlichkeiten mit `softmax(logits / temperatur)`, dann `rng.choice`. `generiere` ruft in einer Schleife `gpt_logits_letzte` und `stichprobe` und hängt an.
 

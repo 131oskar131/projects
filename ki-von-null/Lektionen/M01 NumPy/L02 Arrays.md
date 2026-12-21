@@ -58,6 +58,7 @@ round(3.14159, 2)         # 3.14
 > Rechne K1 bis K6 aus und drucke sie als Kontrollzeilen. Danach Bonus fürs Auge: Für jede Stunde eine Zeile mit so vielen `#` wie Fehlversuchen.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > `True` zählt beim Addieren als 1, `False` als 0.
 

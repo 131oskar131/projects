@@ -55,6 +55,7 @@ math.tanh(0.5)              # 0.46211…
 > Rechne K1 bis K4 und vergleiche mit deiner Vorhersage.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Eine Schleife über die Eingaben reicht. Vor der Schleife ist h = 0.
 

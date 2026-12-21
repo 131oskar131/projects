@@ -76,6 +76,7 @@ np.unravel_index(5, (3, 3))                   # (1, 2): Zeile und Spalte der fla
 > Starte mit `"\n"`, zieh mit `rng = np.random.default_rng(0)` und `rng.choice(V, p=P[letztes])` 200 Zeichen. Klingt das nach Goethe?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Paare sind (Zeichen i, Zeichen i + 1). Mit `daten[:-1]` und `daten[1:]` hast du alle ersten und alle zweiten Zeichen.
 

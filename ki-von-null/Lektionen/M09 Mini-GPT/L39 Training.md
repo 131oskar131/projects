@@ -38,6 +38,7 @@ Das Bigramm sieht ein Zeichen zurück, dein GPT bis zu 64. Damit kann es Wörter
 ```
 
 ## Aufgabe
+
 > [!todo] ▶ Tu das: Vorflug-Check (4 Min)
 > Prüf den Rückweg aus L38 an einem Zwerg-GPT, in dieser Reihenfolge:
 > 1. `rng = np.random.default_rng(0)`
@@ -74,6 +75,7 @@ zsh zeigt am Ende `… total`, zum Beispiel `2:13.450 total`. Das sind 2 Minuten
 > Auf der Website kannst du hier schon mit dem Demo-Modell spielen, während dein eigenes trainiert: http://127.0.0.1:1337/#/l/L39
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Das Training ist B7 mit `gpt_verlust` statt `verlust_nb` und Fenstern statt einzelner Zeichen. `val_verlust` ist eine Schleife über Pakete, die nur vorwärts rechnet.
 

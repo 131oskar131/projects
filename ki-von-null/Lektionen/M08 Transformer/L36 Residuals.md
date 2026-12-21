@@ -33,6 +33,7 @@ ohne Umgehung:  h_neu = tanh(h · W)              mit Umgehung:  h_neu = h + tan
 rückwärts:      dz = (dh_neu ⊙ (1 − y²)) · Wᵀ    mit y = tanh(h · W), denn tanh' = 1 − tanh²
                 ohne: dh = dz                    mit: dh = dh_neu + dz
 ```
+
 > [!warum]- Warum tanh' = 1 − tanh²?
 > Quotientenregel mit u = eᶻ − e⁻ᶻ und v = eᶻ + e⁻ᶻ. Es gilt u' = v und v' = u:
 > ```formel
@@ -77,6 +78,7 @@ Jetzt wird es kürzer: Starte neu mit Seed 0, ziehe x und nur 10 Matrizen.
 > K3 messen. Wie viele Zehnerstellen verliert der Gradient pro 10 Schichten ungefähr?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Speichere vorwärts jedes y in einer Liste. Rückwärts brauchst du y für tanh' = 1 − y² und W zum Transponieren.
 

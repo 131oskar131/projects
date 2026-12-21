@@ -61,6 +61,7 @@ m[2, 5]                        # Zeile 2, Spalte 5
 > K1 bis K5 ausrechnen und drucken. Für K6 alle drei Rechnungen einzeln probieren.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Broadcasting vergleicht die Formen von hinten. Passt eine Größe oder ist sie 1, geht es.
 

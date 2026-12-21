@@ -66,6 +66,7 @@ t = dict(p, x=x)           # Kopie von p plus Eintrag "x"
 > K5 messen. Unter 1e-6? Dann lernen alle Köpfe richtig.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Upgrade: In `linear_vor` x flach machen und die alte Form im Cache merken. In `linear_rueck` dout flach machen, rechnen, dx in die alte Form zurück. `mha_rueck`: Geh den Cache rückwärts durch: erst Wo, dann die Köpfe, dann Wq, Wk und Wv. Bei den Formen hilft: Was 4D ist, muss vereint werden, bevor es in `linear_rueck` geht.
 

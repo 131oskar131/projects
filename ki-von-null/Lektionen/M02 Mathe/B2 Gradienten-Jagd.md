@@ -74,6 +74,7 @@ np.maximum(1e-8, np.array([0.0, 3.0]))   # array([1.e-08, 3.e+00])
 > Rechne beide Varianten. Ist K5 winzig und K6 groß, hast du alle Fehler gefunden.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Beim Multiplizieren von dL/dp und dp/dz kürzt sich das p teilweise weg. Übrig bleibt ein kurzer Ausdruck mit σ(z).
 

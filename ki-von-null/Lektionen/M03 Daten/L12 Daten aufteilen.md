@@ -57,6 +57,7 @@ len(np.fromfile("../daten/test.npz", dtype=np.uint8))      # Dateigröße in Byt
 > Drucke K4 bis K8. Vergleiche K4 mit deiner Vorhersage.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Ein gemischtes Array bekommst du, indem du es mit einer Liste gemischter Indizes indizierst: `ys[perm]`.
 

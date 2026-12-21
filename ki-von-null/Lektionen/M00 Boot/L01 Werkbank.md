@@ -59,6 +59,7 @@ print("K9", a.max())       # so sieht eine Kontrollzeile aus
 > Schreib das Programm. Starte es mit `python3 l01_werkbank.py`. Drei Zeilen erscheinen. Vergleich sie mit deinem Zettel.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Arrays haben `.sum()` und `.size`. Die Version steht in `np.__version__` als Text, zum Beispiel `"2.0.2"`.
 

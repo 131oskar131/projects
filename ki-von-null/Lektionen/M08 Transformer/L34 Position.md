@@ -69,6 +69,7 @@ np.abs(a - b).max()        # größter Unterschied
 > Schick beide Folgen ohne Position durch `mha_vor`. **K3:** größter Unterschied der Ausgaben am letzten Zeichen. Dann mit `E[s] + Pos`: **K4**, dieselbe Messung.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Die Vertauschung ändert nur die Reihenfolge der Keys und Values, die das letzte Zeichen sieht. Softmax und die gewichtete Summe kommen auf dasselbe, nur anders sortiert.
 

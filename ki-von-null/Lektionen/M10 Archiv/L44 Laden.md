@@ -62,6 +62,7 @@ except Exception as e: print(type(e).__name__)                   # Name des Fehl
 > Löse K3 und K4 aus. Danach die Testdateien `objekt.npy`, `kaputt.npz` und `kopie_gpt.npz` im Finder in den Papierkorb ziehen.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Gleiche Gewichte plus gleicher Startwert des Zufalls ergeben denselben Text. Jeder Text braucht deshalb seinen eigenen frischen Zufallsgenerator.
 

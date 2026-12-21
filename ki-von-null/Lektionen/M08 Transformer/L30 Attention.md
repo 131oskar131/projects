@@ -72,6 +72,7 @@ kT = np.swapaxes(k, -1, -2)                          # nur die letzten zwei Achs
 > Auf der Website siehst du hier, wohin jedes Zeichen in einem trainierten Mini-GPT schaut: http://127.0.0.1:1337/#/l/L30
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Vier Zeilen genügen: Punkte S ausrechnen und skalieren, Maske setzen, `softmax` aus L17, mit V multiplizieren. Dein `softmax` normiert schon über die letzte Achse.
 

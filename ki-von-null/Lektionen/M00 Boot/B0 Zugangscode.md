@@ -59,6 +59,7 @@ Ein Kollege zählt die Faust-Reden mit `text.count("FAUST")` und meldet 352. Zwe
 > Rechne die 352 nach. Dann such die Zeilen, die „FAUST“ enthalten, aber kein `FAUST:`. **K7:** der Text dieser Zeile.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Der Doppelpunkt hinter dem Namen leitet eine Rede ein. Der Zeilenumbruch heißt in Python `"\n"`.
 

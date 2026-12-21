@@ -47,6 +47,7 @@ for T in (0.5, 1.0, 1.5):          # eine Schleife über drei Temperaturen
 > Miss K1 bis K3. Druck für Temperatur 1.0 die ersten 10 erfundenen Wörter und lies sie laut.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Ein Wort ist erfunden, wenn es nicht im Wortschatz steht. Der Anteil ist: erfundene Wörter geteilt durch alle Wörter des Texts.
 

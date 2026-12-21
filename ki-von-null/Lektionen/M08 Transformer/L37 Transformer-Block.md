@@ -66,6 +66,7 @@ sum(v.size for v in q.values())                     # Anzahl aller Zahlen im dic
 > Drucke **K2** `y.sum()` und **K3** `y.shape`. R brauchst du erst im Bosskampf.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > `block_init`: erst die sechs Matrizen in der festen Reihenfolge ziehen, dann Einsen und Nullen ergänzen. `block_vor` ist die Formel, Zeile für Zeile, mit deinen Funktionen. Merk dir jeden Cache.
 

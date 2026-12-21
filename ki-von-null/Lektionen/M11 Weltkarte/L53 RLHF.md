@@ -53,6 +53,7 @@ Syntax (nicht die Lösung):
 > Bau `belohnung(text)` und die Schleife. Lies den besten und den schlechtesten Text.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Belohnung = Anzahl der Wörter, die im Wortschatz stehen, geteilt durch alle Wörter des Texts. Bewerte den ganzen Text, mit „FAUST:“.
 

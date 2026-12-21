@@ -56,6 +56,7 @@ math.log10(1000)            # 3.0
 > Rechne K1 bis K3 und trag dein GPT ins Bild ein.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > D zählt alle Zeichen, die dein GPT im Training vorhergesagt hat: pro Schritt 32 Fenster mit je 64 Zielen.
 

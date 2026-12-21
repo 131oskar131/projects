@@ -40,7 +40,7 @@ Start: `rng = np.random.default_rng(0)`, dann `p = {"E": rng.normal(0, 0.1, (72,
 - **K3:** Anzahl aller Parameter.
 
 > [!todo] ▶ Tu das: Netz (8 Min)
-> Schreib `verlust_nb`, prüf mit `grad_check` aus L21 auf ein paar Paaren und drucke K1 und K3.
+> Schreib `verlust_nb` und drucke K1 und K3. **K5:** `grad_check` aus L21 auf den ersten 32 Paaren des Trainings, also x = `tr[:32]` und y = `tr[1:33]`, mit dem Start-p.
 
 Training: 3000 Adam-Schritte mit lr = 0.01. Pro Schritt 256 zufällige Stellen i im Training: `ix = rng.integers(0, len(tr) - 1, 256)`, Eingabe `tr[ix]`, Ziel `tr[ix + 1]`.
 - **K2:** Validierungsverlust nach dem Training. **K4:** K2 minus 2.4234 (dein Bigramm aus L27).
@@ -55,6 +55,7 @@ st = adam_init(p); adam_schritt(p, g, st, 0.01)
 > Training starten (wenige Sekunden), K2 und K4 drucken. Danach 200 Zeichen erzeugen wie in L27, nur mit `softmax` der Logits deines Netzes.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Du hast alle Teile: `embedding_vor`, `linear_vor`, `kreuzentropie` und rückwärts `linear_rueck`, `embedding_rueck`. Es ist L20 mit Embedding statt ReLU.
 
@@ -77,11 +78,13 @@ st = adam_init(p); adam_schritt(p, g, st, 0.01)
 | K2 | Validierungsverlust danach | 2.43 … 2.48 | Bereich |
 | K3 | Anzahl Parameter | 4680 | exakt |
 | K4 | Abstand zum Zähl-Bigramm | 0.0 … 0.06 | Bereich |
+| K5 | Gradientencheck auf 32 Paaren | ≤ 1e-4 | Grenze |
 
 > [!todo] ▶ Prüfen (1 Min)
 > Ausgabe in den Prüfstand. Das Netz landet fast genau beim Zähl-Bigramm: Es hat dieselbe Regel gelernt, nur auf einem Weg, der mit mehr Kontext weiter funktioniert.
 
 > [!bug]- Pannenhilfe
+> - **K5 liegt zwischen 1e-7 und 1e-4:** Das ist hier in Ordnung. Einige Gradienten von W sind winzig, etwa 1e-7. Dort wird der relative Fehler ungenau, die Referenz misst 1.2e-5. Ab 1e-2 hast du einen echten Fehler.
 > - **K2 bleibt bei etwa 4.28:** Das Netz lernt nicht. Prüf, ob `adam_schritt` wirklich `p` ändert und ob x und y verschoben sind (`tr[ix + 1]`).
 > - **K2 ist deutlich unter 2.4:** Du misst auf dem Training statt auf der Validierung.
 > - **`IndexError: index 444996 is out of bounds for axis 0 with size 444996`:** `ix` ist zu groß. Es darf höchstens `len(tr) - 2` sein, sonst gibt es kein nächstes Zeichen.

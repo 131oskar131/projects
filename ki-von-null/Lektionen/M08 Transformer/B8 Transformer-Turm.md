@@ -37,7 +37,7 @@ Dein GPT ist genau so ein Turm. Bevor du ihn in M9 trainierst, muss er sicher st
 Zuerst der Rückweg: Schreib in `ki.py` die Funktion `block_rueck(dy, cache, g, pre)`. Die Gradienten kommen in g unter `pre + name`, zurück gibt sie dx.
 
 > [!todo] ▶ Tu das: Rückweg (8 Min)
-> Schreib `block_rueck`. Prüf ihn in `l37_block.py` an einem Block mit dem R von dort: **K1** Gradientencheck mit `t = dict(p, x=x)` und `g["x"] = dx`, wie in L33.
+> Schreib `block_rueck`. Prüf ihn in `l37_block.py` an einem Block mit dem R von dort: rückwärts mit dy = R, dann `g["x"] = dx`. Testfunktion f = Summe von `block_vor(t["x"], t, "b0_", 2)[0] * R` mit `t = dict(p, x=x)`. **K1:** `grad_check(f, t, g)`.
 
 Daten für den Turm in `b8_turm.py`, genau in dieser Reihenfolge:
 1. `rng = np.random.default_rng(0)`
@@ -63,6 +63,7 @@ Kopiere `block_vor` als `block_vor_kaputt`: Aus `x + a` wird nur a.
 > K4, K5 und K6 messen. Vergleiche K6 mit K2.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > `block_rueck` geht die Zeilen von `block_vor` rückwärts. Jedes Plus schickt den Gradienten auf beide Wege, also wird danach addiert. Für den Turm brauchst du eine Funktion, die x durch beide Blöcke schickt und die Caches zurückgibt.
 
@@ -99,7 +100,7 @@ Kopiere `block_vor` als `block_vor_kaputt`: Aus `x + a` wird nur a.
 > - **K5 ist etwa 1:** Du hast nur vorwärts kaputt gemacht. Fehler B braucht beide Kopien.
 
 > [!nebenquest]- Nebenquest: Tempo in Originalgröße
-> `b8_tempo.py` legt zwei Blöcke mit d = 64 an (std 0.02) und schickt `x = rng.normal(size=(32, 64, 64))` 20-mal vorwärts und rückwärts, h = 4. Miss im Terminal mit `time python3 b8_tempo.py`, zsh zeigt am Ende `… total`. Auf dem Testrechner (Linux, kein M2) waren es 1.2 Sekunden, unter 10 ist gut. Rechne hoch: Wie lange dauern 1500 Trainingsschritte? Viel langsamer? Dann steckt vielleicht ein Gradientencheck mit drin. Extra: Miss 20-mal nur vorwärts. Wie viel teurer ist der Rückweg?
+> `b8_tempo.py` legt zwei Blöcke mit d = 64 an (std 0.02) und schickt `x = rng.normal(size=(32, 64, 64))` 20-mal vorwärts und rückwärts, h = 4. Miss im Terminal mit `time python3 b8_tempo.py`, zsh zeigt am Ende `… total`. Auf dem Testrechner (Linux, kein M2) waren es 1.2 bis 1.6 Sekunden, unter 10 ist gut. Rechne hoch: Wie lange dauern 1500 Trainingsschritte? Viel langsamer? Dann steckt vielleicht ein Gradientencheck mit drin. Extra: Miss 20-mal nur vorwärts. Wie viel teurer ist der Rückweg?
 
 ## Hier geht es weiter
 Turm besiegt, Transformer-Modul geschafft. In [[L38 Mini-GPT]] setzt du Embedding, Turm und Ausgabe zu deinem eigenen GPT zusammen.

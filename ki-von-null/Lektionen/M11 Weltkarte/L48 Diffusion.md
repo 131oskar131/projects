@@ -63,6 +63,7 @@ np.corrcoef(a.ravel(), b.ravel())[0, 1]         # Korrelation zweier Bilder, −
 > Rechne die drei Bilder und K2 bis K4. Bei welchem ᾱ verlierst du die Ziffer aus den Augen?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > x_t ist eine gewichtete Summe aus Bild und Rauschen. Die Gewichte sind Wurzeln, nicht ᾱ selbst.
 

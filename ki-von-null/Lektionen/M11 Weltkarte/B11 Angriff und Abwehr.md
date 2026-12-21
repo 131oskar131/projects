@@ -53,6 +53,7 @@ for i in range(1, 21):                        # i = 1, 2, …, 20;  break beende
 > Bau `verteidige` und miss K2 und K3. Vergleich K3 mit K3 aus L56.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > dx hängt nicht von ε ab. Rechne es einmal vor der Schleife. Für K1: ε = i / 100 und `break`, sobald die Genauigkeit unter 0.5 liegt.
 

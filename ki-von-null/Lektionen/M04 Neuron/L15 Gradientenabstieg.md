@@ -67,6 +67,7 @@ print("K9", "%.4e" % 82818000.0)        # K9 8.2818e+07
 > Schreib die Schleife, drucke K1 bis K3. Dann η auf 0.11 und K4.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Jede Klammer im Quadrat leitest du mit der Kettenregel ab: (w₁ − 3)² ergibt 2·(w₁ − 3).
 

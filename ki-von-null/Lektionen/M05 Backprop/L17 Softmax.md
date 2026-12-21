@@ -78,6 +78,7 @@ np.exp(np.array([1000.0]))           # array([inf]) mit Warnung: zu groß für f
 > Löse den Fehler aus, lies die Warnung, bau den Trick ein. Drucke K4 und K5.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > e^710 ist schon größer als die größte Zahl, die `float64` kennt. Nach dem Trick ist der größte Exponent 0.
 

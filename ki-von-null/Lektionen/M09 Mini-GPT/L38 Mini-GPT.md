@@ -72,6 +72,7 @@ lg.reshape(-1, lg.shape[-1])                # (B, t, V) wird (B·t, V)
 > **K2:** Verlust. Den Rückweg in `gpt_verlust` prüfst du gleich zu Beginn von L39.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > `gpt_vor` ist die Formel, Zeile für Zeile, mit deinen Funktionen. `gpt_verlust` ruft `gpt_vor` und geht dann alles rückwärts, die Blöcke in umgekehrter Reihenfolge.
 

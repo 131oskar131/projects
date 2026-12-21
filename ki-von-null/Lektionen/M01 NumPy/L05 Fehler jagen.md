@@ -48,6 +48,7 @@ a.dtype                   # zeigt den Datentyp
 > Erst jeden Fehler bewusst auslösen, dann reparieren. Drucke K1 bis K4.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > `uint8` kann nur 0 bis 255 speichern. Darüber fängt es wieder bei 0 an, wie ein Kilometerzähler.
 

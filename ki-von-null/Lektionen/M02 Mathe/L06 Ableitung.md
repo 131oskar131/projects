@@ -65,6 +65,7 @@ print(g(3))              # 9
 > `ki.py` beginnt mit `import numpy as np` und `import math`. Dein Testprogramm beginnt mit `from ki import *`. Dann `num_ableitung` und die vier Tests.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Funktionen sind in Python normale Werte. Du kannst `f` übergeben und drinnen `f(x + h)` aufrufen.
 

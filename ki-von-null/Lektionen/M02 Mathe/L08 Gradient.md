@@ -62,6 +62,7 @@ g = np.zeros_like(w)             # gleiche Form, lauter Nullen
 > Schreib `num_gradient`, drucke die vier Steigungen und vergleich mit deiner Vorhersage.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Merke dir den alten Wert, setz ihn auf alt + h, dann auf alt − h, dann wieder auf alt.
 

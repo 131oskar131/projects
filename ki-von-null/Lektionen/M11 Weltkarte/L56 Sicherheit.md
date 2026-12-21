@@ -58,6 +58,7 @@ np.clip(np.array([1.05, -0.1]), 0, 1)     # array([1., 0.])
 > Miss K1 bis K3. Zeig ein Angriffsbild als 28 × 28 mit `ascii_bild(…, schwelle=0.5)`. Erkennst du die Ziffer noch? Was sagt das Netz?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > In L20 rechnest du rückwärts bis zur ersten Schicht. Deren `linear_rueck` liefert drei Dinge. Das erste ist der Gradient nach ihrem Eingang, also nach dem Bild.
 

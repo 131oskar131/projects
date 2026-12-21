@@ -43,7 +43,7 @@ Schreib in deine `ki.py`:
 
 Syntax (nicht die Lösung):
 ```python
-d = np.load("../daten/test.npz"); d["a"]      # gespeichertes Array zurückholen
+d = np.load("../daten/test.npz", allow_pickle=False); d["a"]   # Array zurückholen, sicher
 m = np.zeros((2, 3)); m[[0, 1], [2, 0]] = 1   # Zeile 0 Spalte 2 und Zeile 1 Spalte 0
 a.nbytes                                      # Speicher in Bytes
 ```
@@ -60,6 +60,7 @@ Dann in `b3_pipeline.py`:
 > Drucke K1 bis K5. Zum Schluss: `print(ascii_bild(drei.reshape(28, 28), schwelle=0.3))`.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > `Xtr[ytr == 3]` wählt alle Zeilen, deren Label 3 ist. Davon den Mittelwert pro Spalte.
 
@@ -70,7 +71,7 @@ Dann in `b3_pipeline.py`:
 > ```text
 > funktion one_hot(y, k): m = nullen (länge von y, k); m[0..n-1, y] = 1; gib m zurück
 > funktion lade_mnist(pfad):
->     d = np.load(pfad)
+>     d = np.load(pfad, allow_pickle=False)
 >     für jeden teil: X = d["x_…"] flach auf 784, als float32, geteilt durch 255;  y = d["y_…"]
 >     gib Xtr, ytr, Xva, yva, Xte, yte zurück
 > drei = mittelwert von Xtr[ytr == 3] über achse 0 -> K3 = maximum, K4 = anzahl, K5 = Xtr.nbytes / 1e6

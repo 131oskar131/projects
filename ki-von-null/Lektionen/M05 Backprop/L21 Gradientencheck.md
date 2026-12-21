@@ -56,6 +56,7 @@ Jetzt die Jagd:
 > Beide Fehler einbauen, K2 und K3 messen. Laufen die kaputten Versionen ohne Fehlermeldung?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Die gemessenen Gradienten kommen immer von der richtigen Verlustfunktion. Nur die analytischen kommen aus der kaputten Version.
 

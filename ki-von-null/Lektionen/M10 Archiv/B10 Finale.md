@@ -58,6 +58,7 @@ Der Ernstfall: Wirf die Time Capsule im Finder aus, mit dem Auswerfen-Symbol neb
 > K6 ablesen. Danach wieder verbinden wie in L45, bei iCloud den alten Namen zurückgeben.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Alles hast du schon: Laden aus L40, gierig heißt top_k = 1 wie in B9. Neu ist nur der Pfad zur Datei.
 

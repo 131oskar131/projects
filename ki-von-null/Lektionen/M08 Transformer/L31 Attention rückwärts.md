@@ -33,6 +33,7 @@ rückwärts:  dV = Aᵀ·dout      dA = dout·Vᵀ
             dS = A ⊙ (dA − Zeilensumme(dA ⊙ A))           ⊙ = Eintrag mal Eintrag
             dQ = s·dS·K       dK = s·dSᵀ·Q
 ```
+
 > [!warum]- Woher kommt die dS-Zeile?
 > Nimm eine Zeile a = softmax(u), also aⱼ = e^(uⱼ) / Σₖ e^(uₖ). Mit der Quotientenregel:
 > ```formel
@@ -43,6 +44,7 @@ rückwärts:  dV = Aᵀ·dout      dA = dout·Vᵀ
 > duᵢ = Σⱼ daⱼ · aⱼ · (δᵢⱼ − aᵢ) = aᵢ · daᵢ − aᵢ · Σⱼ daⱼ · aⱼ = aᵢ · (daᵢ − Σⱼ daⱼ · aⱼ)
 > ```
 > Für jede Zeile von S gleichzeitig ist das genau dS = A ⊙ (dA − Zeilensumme(dA ⊙ A)). Der Faktor s kommt erst danach: S = s · (Q·Kᵀ), also bekommen dQ und dK ein s.
+
 Rechenbeispiel mit A aus L30 und dout = lauter Einsen: dV[0, 0] ist die Summe der Spalte 0 von A.
 ```formel
 dV[0, 0] = 1 + 0.3302 + 0.2483 ≈ 1.5785
@@ -83,6 +85,7 @@ t = {"q": q, "k": k, "v": v}           # grad_check prüft jedes Array im dict
 > K4 messen. Unter 1e-6 heißt: Deine Attention ist lernfähig.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Geh die Vorwärts-Zeilen von unten nach oben. Aus `out = A @ v` folgen dv und dA genau wie bei `linear_rueck`. Aus `S = q @ kᵀ` folgen dq und dk ebenso.
 

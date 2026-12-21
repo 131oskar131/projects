@@ -59,6 +59,7 @@ np.where(z < 2, -np.inf, z)            # alles unter 2 wird −∞
 > Auf der Website stellst du hier Top-k ein und schaust, wie die Balken rechts schrumpfen: http://127.0.0.1:1337/#/l/L41
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Erst durch die Temperatur teilen, dann die Grenze bestimmen, dann alles darunter auf −∞ setzen, dann softmax. Die Reihenfolge von Teilen und Grenze ist egal, weil T positiv ist.
 

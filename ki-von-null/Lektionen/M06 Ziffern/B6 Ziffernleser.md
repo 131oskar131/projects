@@ -52,12 +52,13 @@ Dann speichern: alle vier Arrays als `float32` unter genau den Namen `W1`, `b1`,
 > Speichern, K2 drucken, Datei im Finder unter `KI von Null/modelle` anschauen.
 
 > [!interaktiv] ziffern
-> Auf der Website wählst du hier dein Modell „ziffern.npz (Mac)“ und malst: http://127.0.0.1:1337/#/l/B6
+> Auf der Website wählst du hier dein Modell „Mein Modell auf dem Mac: ziffern.npz“ und malst: http://127.0.0.1:1337/#/l/B6
 
 > [!todo] ▶ Tu das: Malen (3 Min)
 > Wähl im Widget dein eigenes Modell und male die Ziffern 0 bis 9. Wie viele erkennt es? Welche verwechselt es?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Alle Werkzeuge hast du schon: `mlp_init`, `trainiere` mit Adam, `genauigkeit`. Neu ist nur das Speichern.
 

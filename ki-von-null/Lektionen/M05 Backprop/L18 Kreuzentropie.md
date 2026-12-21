@@ -77,6 +77,7 @@ d = p.copy(); d[0, 1] -= 1.0            # Kopie ändern, Original bleibt
 > Schreib die Funktion, drucke K1 bis K4. Stimmen deine Vorhersagen?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Du brauchst nur die Wahrscheinlichkeit der richtigen Klasse jeder Zeile. Die Syntax oben holt genau die.
 

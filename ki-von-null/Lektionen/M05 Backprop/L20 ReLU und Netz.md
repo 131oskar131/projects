@@ -65,6 +65,7 @@ Kontrollen: **K1** Verlust, **K2** `dW1[0, 0]`, **K3** `dW2[2, 0]`, **K4** `db1[
 > Schreib die drei Funktionen, drucke K1 bis K5.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Merk dir beim Vorwärtsgehen jeden `cache`. Rückwärts brauchst du sie in umgekehrter Reihenfolge.
 

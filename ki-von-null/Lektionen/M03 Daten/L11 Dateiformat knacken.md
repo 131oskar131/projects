@@ -60,6 +60,7 @@ np.frombuffer(bytes([0, 0, 1, 0]), dtype=">i4")       # die Zahl 256 als Array
 > Schreib beide Funktionen, drucke K1 bis K6 und dann `print(ascii_bild(bilder[0]))`. Stimmt die Ziffer mit K4 überein?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Lies erst alle Bytes. Die ersten 4 sagen dir, ob es Bilder oder Labels sind.
 

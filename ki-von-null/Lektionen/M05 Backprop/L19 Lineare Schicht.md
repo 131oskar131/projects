@@ -82,6 +82,7 @@ np.eye(2), M.T                            # Einheitsmatrix 2×2, M transponiert
 > Rechne K5. Unter 1e-7? Dann ist deine Schicht nachweislich richtig.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Schreib dir neben jede Zeile die Formen. Passen die inneren Zahlen beim `@` nicht, ist die Reihenfolge falsch oder ein `.T` fehlt.
 

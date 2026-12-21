@@ -54,8 +54,11 @@ Schritt = lr · 4 / √16 = lr · 1
 > [!interaktiv] gebirge
 > Auf der Website lässt du hier Gradientenabstieg und Adam gegeneinander rollen: http://127.0.0.1:1337/#/l/L24
 
-> [!todo] ▶ Tu das: Wettrennen (2 Min)
-> Wähle im Widget das „Bananental“ und schalte Gradientenabstieg und Adam gleichzeitig ein. Wer kommt weiter?
+> [!todo] ▶ Tu das: Wettrennen (3 Min)
+> Wähle im Widget das „Bananental“ und schalte Gradientenabstieg und Adam ein. Runde 1 mit dem voreingestellten η = 0.0015: Wer liegt nach 300 Schritten vorn? Runde 2: Schieb η auf 0.02, klick „Zurück zum Start“ und lass beide noch einmal rollen. Was passiert jetzt?
+
+> [!example]- Auflösung Wettrennen
+> Runde 1: Gradientenabstieg liegt vorn, nach 300 Schritten etwa Verlust 3.3 gegen 5.8. Adam macht nur Schritte von etwa η = 0.0015 und kriecht. Runde 2: Gradientenabstieg explodiert nach 4 Schritten, weil die Gradienten am steilen Hang riesig sind. Adam bleibt stabil und ist nach 1000 Schritten fast im Minimum (1, 1). Adam verträgt riesige Gradienten, braucht aber ein passendes η.
 
 ## Aufgabe
 Schreib in deine `ki.py`:
@@ -73,12 +76,13 @@ z["t"] += 1
 
 In `l24_adam.py`:
 - Schüssel aus L15, Start (0, 0), lr = 0.1, Gewichte als `p = {"w": np.array([0.0, 0.0])}`. **K1, K2:** w nach dem ersten Schritt. **K3, K4:** w nach 200 Schritten, 4 Stellen.
-- Ziffern: `rng = np.random.default_rng(0)`, `mlp_init`, 1 Epoche mit Adam, lr = 0.001. **K5:** Genauigkeit auf der Validierung.
+- Ziffern: `rng = np.random.default_rng(0)`, `p = mlp_init(rng, [784, 128, 10])` wie in L22, 1 Epoche mit Adam, lr = 0.001. **K5:** Genauigkeit auf der Validierung.
 
 > [!todo] ▶ Tu das: Testen (5 Min)
 > Gib `trainiere` einen Schalter `adam=False`. Drucke K1 bis K5.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > m und v sind pro Gewicht eigene Arrays, genauso geformt wie das Gewicht selbst. `np.zeros_like` erzeugt sie.
 

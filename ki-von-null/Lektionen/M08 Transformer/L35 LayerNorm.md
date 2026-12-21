@@ -63,6 +63,7 @@ Jetzt `layernorm_rueck(dy, cache)` mit Rückgabe `(dx, dg, db)`. γ und β gelte
 dγ = Σ dy ⊙ x̂       dβ = Σ dy       dx̂ = dy ⊙ γ           Σ über alle Zeichen
 dx = (dx̂ − mittel(dx̂) − x̂ ⊙ mittel(dx̂ ⊙ x̂)) / s          mittel über die letzte Achse
 ```
+
 > [!warum]- Woher kommt die dx-Zeile?
 > Ein Vektor mit n Zahlen. Jedes xᵢ steckt dreimal in x̂ⱼ: direkt, in μ und in s.
 > ```formel
@@ -83,6 +84,7 @@ dx = (dx̂ − mittel(dx̂) − x̂ ⊙ mittel(dx̂ ⊙ x̂)) / s          mitte
 > Miss K4.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Vorwärts sind es vier Zeilen. Im Cache brauchst du nur x̂, s und γ, mehr braucht der Rückweg nicht.
 

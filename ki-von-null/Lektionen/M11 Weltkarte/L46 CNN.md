@@ -62,6 +62,7 @@ np.sum(a * b)                # elementweise mal, dann alles addieren
 > Schreib die Doppelschleife und drucke `aus`. Wo leuchtet die Kante?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > `aus[i, j]` gehört zum 3×3-Ausschnitt, der bei Zeile i und Spalte j beginnt.
 

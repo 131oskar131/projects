@@ -69,6 +69,7 @@ y16 = np.array([0,0,0,0,0,1,1,1,1,1,1,0], dtype=float)
 
 > [!todo] ▶ Tu das: Daten (1 Min)
 > Kopier die zwei Zeilen in eine neue Datei `l16_lernen.py`, unter `from ki import *`.
+
 Start mit w = (0, 0, 0), b = 0. Dann 1000 Schritte Gradientenabstieg mit η = 0.1, immer mit allen 12 Mails.
 - **K1:** Verlust vor dem ersten Schritt. **K2:** Verlust nach 1000 Schritten.
 - **K3:** das gelernte Gewicht für Drängelwörter. **K4:** das gelernte b.
@@ -78,6 +79,7 @@ Start mit w = (0, 0, 0), b = 0. Dann 1000 Schritte Gradientenabstieg mit η = 0.
 > Schreib die Schleife. Drucke alle 100 Schritte den Verlust: Du siehst ihn fallen. Dann K1 bis K5.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Pro Schritt: p ausrechnen, Gradienten ausrechnen, w und b gleichzeitig verbessern. `neuron` und `log_verlust` hast du schon.
 

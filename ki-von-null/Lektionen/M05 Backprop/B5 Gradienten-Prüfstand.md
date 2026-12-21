@@ -53,6 +53,7 @@ sum(v.size for v in P.values())          # zählt alle Einträge
 > Drucke K1 bis K3. Der Gradientencheck läuft etwa 3 Sekunden.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > `mlp_verlust` und `grad_check` aus L20 und L21 funktionieren ohne Änderung. Nur die Daten und die Größen sind neu.
 

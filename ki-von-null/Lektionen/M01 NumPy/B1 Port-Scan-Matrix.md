@@ -70,6 +70,7 @@ np.argsort(-np.array([5, 1, 9]))     # absteigend
 > Rechne K1 bis K6, dann das Ranking.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Summe pro Zeile ist `axis=1`, Summe pro Spalte `axis=0`.
 

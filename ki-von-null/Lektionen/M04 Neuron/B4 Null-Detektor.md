@@ -59,6 +59,7 @@ Syntax (nicht die Lösung):
 > Forme w zu 28 × 28 um. Drucke Zeile für Zeile `#` für w > 0.02, `-` für w < −0.02, sonst `.`. Erkennst du einen Ring?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Es ist exakt das Training aus L16, nur mit 784 statt 3 Gewichten und 50 000 statt 12 Mails. Deine Funktionen `neuron` und `log_verlust` funktionieren unverändert.
 

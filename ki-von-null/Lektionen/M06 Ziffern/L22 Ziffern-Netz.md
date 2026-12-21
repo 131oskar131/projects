@@ -53,9 +53,10 @@ In `l22_ziffern.py`: `rng = np.random.default_rng(0)`, `p = mlp_init(rng, [784, 
 - **K2:** Genauigkeit auf der ganzen Validierung nach 2 Epochen mit lr = 0.1. Nimm dasselbe `rng` zum Mischen.
 
 > [!todo] ▶ Tu das: Trainieren (5 Min)
-> Starte das Training. Drucke nach jeder Epoche die Genauigkeit. Das dauert nur Sekunden.
+> Starte das Training. Ruf dafür `trainiere` in einer Schleife zweimal mit `epochen=1` auf und drucke nach jedem Aufruf die Genauigkeit. Das ergibt dasselbe wie einmal 2 Epochen und dauert nur Sekunden.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > `mlp_verlust` liefert für einen Stapel Verlust und Gradienten. Mehr brauchst du nicht. Ändere die Arrays in `p` direkt.
 

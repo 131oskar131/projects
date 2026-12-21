@@ -70,6 +70,7 @@ np.add.at(N3, (d[:-2], d[1:-1], d[2:]), 1)    # alle Dreier auf einmal zählen
 > Rechne K3 noch einmal ohne das +1. Was kommt heraus, und warum? Tipp: K5.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Es ist L27 mit einer Dimension mehr. Normiert wird jetzt über die letzte Achse.
 

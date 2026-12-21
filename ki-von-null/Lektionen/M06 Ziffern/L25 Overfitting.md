@@ -52,6 +52,7 @@ trainiere(p, Xklein, yklein, rng, 100, 0.001, batch=50, adam=True)
 > Starte das Training (nur Sekunden) und drucke K1 bis K3. Lag deine Vorhersage nah dran?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Es ist dein `trainiere` aus L24, nur mit anderen Zahlen. Neu ist allein, dass du zwei Genauigkeiten misst.
 

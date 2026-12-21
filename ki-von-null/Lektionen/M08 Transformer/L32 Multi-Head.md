@@ -66,6 +66,7 @@ Jetzt `mha_vor(x, p, pre, h)`: Q, K und V sind `linear_vor` mit `p[pre + "Wq"]` 
 > Auf der Website schaltest du hier die Köpfe eines trainierten Mini-GPT durch. Schaut jeder Kopf woanders hin? http://127.0.0.1:1337/#/l/L32
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Erst die letzte Achse zerlegen: (B, T, h, d/h). Dann die Kopf-Achse vor die Zeit-Achse holen. `vereine_koepfe` macht beide Schritte rückwärts, in umgekehrter Reihenfolge.
 

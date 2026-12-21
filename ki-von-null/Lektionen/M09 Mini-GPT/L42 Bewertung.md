@@ -61,6 +61,7 @@ math.exp(1.0), math.log(2)       # e hoch 1 und ln 2
 > Miss K5. Ist dein GPT ein Auswendiglerner oder versteht es Muster?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > K1 ist eine Kopfrechnung: e hoch ln 72. Für K3 und K4 brauchst du nur deinen Validierungsverlust.
 

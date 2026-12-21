@@ -60,6 +60,7 @@ Jetzt das Duell. In Python: 40 Zeichen nach „FAUST:“ plus Zeilenumbruch, mit
 > Auf der Website trittst du hier gegen dein Python an: http://127.0.0.1:1337/#/l/B9
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Alles ist schon da: Laden aus L40, `generiere` und `stichprobe` aus L40 und L41, `val_verlust` aus L39. Dieses Programm klebt nur zusammen.
 

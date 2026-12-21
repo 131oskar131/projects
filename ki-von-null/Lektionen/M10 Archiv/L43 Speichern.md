@@ -60,6 +60,7 @@ print(len(open("x.npz", "rb").read()))                      # Dateigröße in By
 > Schreib das Skript. Vergleiche K2 mit K5 und mit deiner Vorhersage.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > `daten.files` ist eine Liste von Namen, `daten[name]` das Array dazu. Die vier Bauplan-Namen stehen in deinem Speicherbefehl aus L39.
 
@@ -92,7 +93,7 @@ print(len(open("x.npz", "rb").read()))                      # Dateigröße in By
 > - **K2 ist etwa 461:** Du hast die float32-Kopie aus der Nebenquest geöffnet.
 
 > [!nebenquest]- Nebenquest: Halbe Größe
-> Speichere eine Kopie `klein_gpt.npz`, in der alle Parameter `astype(np.float32)` sind, die vier Bauplan-Arrays unverändert. In der Referenz: 461.5 KB, die Logits weichen höchstens um 2e-7 ab, der gierige Text bleibt gleich. Weil „gpt“ im Namen steht, kannst du die Kopie auf der Website auswählen.
+> Speichere eine Kopie `klein_gpt.npz`, in der alle Parameter `astype(np.float32)` sind, die vier Bauplan-Arrays unverändert. In der Referenz: 461.5 KB, die Logits weichen nur um Millionstel ab (nach „FAUST:“ plus Zeilenumbruch bis etwa 5e-6, je nach Rechenweg auch weniger), der gierige Text bleibt gleich. Weil „gpt“ im Namen steht, kannst du die Kopie auf der Website auswählen.
 
 ## Hier geht es weiter
 Du weißt, was in der Datei steckt. In [[L44 Laden]] holst du dein Modell zurück und machst Dateien absichtlich kaputt.

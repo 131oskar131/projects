@@ -81,6 +81,7 @@ mv /Volumes/Data/KI-Modelle/a.npz.part /Volumes/Data/KI-Modelle/a.npz  # dann in
 > Öffne auf der Website die Einstellungen und trag den Ordner ein, etwa `/Volumes/Data/KI-Modelle`. **K4:** 1, wenn unter „Gefundene Modelle“ beide Kopien mit gleichem SHA-256 stehen.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Der Hash hängt nur von den Bytes ab, nicht von Ort, Name oder Datum. Gleiche Bytes, gleicher Hash.
 

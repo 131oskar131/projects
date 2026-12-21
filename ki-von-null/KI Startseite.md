@@ -68,5 +68,5 @@ KI von Null/
 
 ## Drei Regeln
 1. Dein KI-Code importiert nur `numpy` und `math`, dazu deine eigene `ki.py`.
-2. Erst selbst versuchen, dann die Hinweise Stufe für Stufe aufklappen.
+2. Erst selbst versuchen, dann die Hinweise Stufe für Stufe aufklappen. Zugeklappt sind sie nur in Obsidian und auf der Website. Öffne die Lektionen darum nicht im Texteditor, sonst stehen alle Stufen offen da.
 3. Ein grüner Prüfstand zählt mehr als Perfektion. Pausen auch.

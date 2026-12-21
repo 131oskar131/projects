@@ -66,6 +66,7 @@ np.random.default_rng(0).choice(3, size=5, p=[0.5, 0.3, 0.2])
 > Rechne K1 bis K4. Für K4 erzeugst du einmal `rng = np.random.default_rng(0)` und ziehst dann Nummern.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Mach dir eine Liste aller verschiedenen Zeichen. Dann zählst du jedes und teilst durch die Gesamtlänge.
 

@@ -53,6 +53,7 @@ Syntax (nicht die Lösung):
 > Rechne K3 bis K5. Welche zwei Aussagen des Kollegen sind falsch?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Jeder Trainingsschritt sieht 32 Fenster, und jedes Fenster hat 64 Ziele, nicht eins.
 

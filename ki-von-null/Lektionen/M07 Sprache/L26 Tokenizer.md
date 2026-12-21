@@ -58,6 +58,7 @@ In `l26_token.py`: Lies `faust.txt` und nimm die ersten 90 % als Training (wie i
 > Drucke K1 bis K6. Stimmte deine Schätzung aus der Vorhersage?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > `set` entfernt Doppelte, `sorted` ordnet. Die Position in der sortierten Liste ist die Nummer.
 

@@ -68,6 +68,7 @@ np.clip(np.array([0.0, 2.0]), 0.1, 1.0)      # array([0.1, 1. ])
 > Schreib `log_verlust`, drucke K1 bis K3.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Die Formel funktioniert für ganze Arrays auf einmal. Am Ende brauchst du einen Mittelwert.
 

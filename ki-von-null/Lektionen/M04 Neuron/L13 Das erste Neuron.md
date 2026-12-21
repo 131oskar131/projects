@@ -67,6 +67,7 @@ M @ v                    # array([12., 34.]): eine Zahl pro Zeile
 > Schreib `neuron`, drucke K1 bis K4. Lag deine Vorhersage richtig?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Matrix mal Vektor liefert pro Zeile eine Zahl: genau das z jeder Mail.
 

@@ -69,6 +69,7 @@ math.exp(1.0)                  # nur für einzelne Zahlen
 > Schreib `sigmoid`, rechne K1 bis K3 und vergleiche K2 mit K3.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Bei x = 0.5 ist das Innere 3·0.5 + 1 = 2.5. Deshalb hängt K2 mit K1 zusammen.
 

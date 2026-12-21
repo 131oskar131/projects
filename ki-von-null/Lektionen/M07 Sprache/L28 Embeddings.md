@@ -73,6 +73,7 @@ b = np.zeros(3); np.add.at(b, [0, 0], 1)   # b = [2, 0, 0]: zählt richtig
 > Schreib beide Funktionen, drucke K1 bis K4. Laufen richtige und falsche Version beide ohne Fehlermeldung?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Vorwärts ist eine einzige Indizierung. Rückwärts muss jede Zeile von dout zu ihrer Zeile in dE addiert werden, auch mehrfach.
 

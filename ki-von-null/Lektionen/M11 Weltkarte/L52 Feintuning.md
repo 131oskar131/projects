@@ -53,6 +53,7 @@ Feintuning: eine Kopie der Parameter, `rng = np.random.default_rng(0)`, Adam mit
 > Trainiere und miss K2 bis K4. Lass die Kopie danach `generiere` mit „TELL:“ plus Zeilenumbruch fortsetzen.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Das ist dein Training aus L39 mit anderen Daten, kleinerer Lernrate und nur 300 Schritten. Und du startest nicht mit `gpt_init`, sondern mit deinen geladenen Gewichten.
 

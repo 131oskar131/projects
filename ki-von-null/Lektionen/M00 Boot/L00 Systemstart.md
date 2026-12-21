@@ -48,7 +48,7 @@ Klemmt es trotzdem, hilft die Pannenhilfe unten. Der Server läuft nur auf deine
 > Klick auf der Website oben auf „Finale“, dann unter „3 · Deine KI live“ auf „Generieren“. Ein kleines GPT schreibt Faust weiter, Zeichen für Zeichen. Genau so eins baust du in diesem Kurs selbst.
 
 ## Aufgabe
-Leg eine eigene Python-Umgebung für den Kurs an und installiere NumPy hinein. Sie liegt in deinem Benutzerordner, nicht im Vault. So bleibt Obsidian schlank. NumPy ist ein Download von etwa 5 MB (PyPI).
+Leg eine eigene Python-Umgebung für den Kurs an und installiere NumPy hinein. Sie liegt in deinem Benutzerordner, nicht im Vault. So bleibt Obsidian schlank. NumPy ist ein Download von etwa 5,5 MB (PyPI, NumPy 2.5 für macOS 14 und neuer).
 
 > [!todo] ▶ Tu das: Schritt 3 (5 Min)
 > Tippe im Terminal diese drei Befehle, jeden mit Enter:
@@ -63,6 +63,7 @@ Leg eine eigene Python-Umgebung für den Kurs an und installiere NumPy hinein. S
 > Teste die Kurs-Umgebung: `~/.ki-venv/bin/python -c "import numpy; print(numpy.__version__)"`. Du siehst etwa `2.0.2`. Die Zahl vor dem ersten Punkt ist K4.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Die Versionsnummer hat drei Teile, zum Beispiel `3.9.6`: Haupt-, Neben-, Fehlerkorrekturversion.
 

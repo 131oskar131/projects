@@ -66,6 +66,7 @@ M = np.array([[1, 0], [0, 1]])   # 2×2-Matrix
 > Schreib das Programm, drucke K1 bis K6.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Matrix mal Vektor gibt einen Vektor: einen Score pro Zeile.
 

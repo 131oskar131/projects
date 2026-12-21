@@ -71,6 +71,7 @@ f(3), f(3, art="null")          # (6, 3)
 > Erweitere `mlp_init`, lass die drei Läufe laufen, drucke K1 bis K3.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Für die drei Läufe brauchst du nur eine Schleife über die drei Namen. `trainiere` aus L22 macht den Rest.
 

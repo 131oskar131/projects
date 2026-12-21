@@ -79,7 +79,7 @@ export function mount(el) {
   let flaeche = null, karteBild = null;
   const N = 44;
 
-  const eta = () => Math.pow(10, Number(etaR.value));
+  const eta = () => Number(Math.pow(10, Number(etaR.value)).toPrecision(2)); // Regler rastet auf 2 gültige Stellen: 0.04 statt 0.0398
   const zeigeEta = () => { etaO.textContent = fmt(eta(), 4); };
 
   function berechneGitter() {

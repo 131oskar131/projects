@@ -64,6 +64,7 @@ math.log(0.5)                      # -0.6931…
 > Bau `logp` und miss K5. Stimmte deine Vorhersage?
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > `count` sucht Zeichenfolgen, auch mitten in längeren Wörtern. `woerter` liefert ganze Wörter. Für K5 brauchst du an jeder Stelle t die Wahrscheinlichkeit des echten Zeichens, gegeben alles davor.
 

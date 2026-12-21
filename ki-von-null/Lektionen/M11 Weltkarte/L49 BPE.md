@@ -49,6 +49,7 @@ max(z, key=lambda q: z[q])                         # Schlüssel mit dem größte
 > Schreib `bpe` und drucke nach jedem Merge die Token-Liste.
 
 ## Hinweise
+
 > [!tip]- Stufe 1 · Tipp
 > Jede Runde hat zwei Teile: Paare zählen, dann eine neue Liste bauen, in der jedes Vorkommen des besten Paars ein einziges Token ist.
 
