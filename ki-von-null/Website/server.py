@@ -199,7 +199,8 @@ def beobachte():
             return {}
 
     tc = tc_stand()
-    alt = dict(schnappschuss(), **tc)
+    # Schlüssel sind Tupel wie ("modell", pfad): dict(a, **b) ginge hier nicht
+    alt = {**schnappschuss(), **tc}
     runde = 0
     while True:
         time.sleep(0.7)
@@ -207,7 +208,7 @@ def beobachte():
         try:
             if runde % 7 == 0:
                 tc = tc_stand()
-            neu = dict(schnappschuss(), **tc)
+            neu = {**schnappschuss(), **tc}
         except Exception:  # Netzlaufwerk kurz weg o. ä.
             continue
         if neu != alt:
