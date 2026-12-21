@@ -1,0 +1,184 @@
+// Ein Neuron mit Reglern: Phishing-Erkennung mit drei Merkmalen.
+// z = w1·x1 + w2·x2 + w3·x3 + b,  p = σ(z)
+import { FARBE, leinwand, regler, verbindeRegler, fmt, eindeutig } from './gemeinsam.js';
+import { sigmoid } from '../nn.js';
+
+// 12 Mails aus L16: [Links, Drängelwörter, Absender fremd], 1 = Phishing
+const X = [[0, 0, 0], [1, 0, 0], [2, 1, 0], [0, 1, 1], [3, 0, 0], [1, 1, 1], [4, 3, 1], [2, 4, 1], [5, 2, 1], [3, 3, 1], [1, 3, 1], [3, 2, 1]];
+const Y = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0];
+const MAILS = { A: [4, 3, 1], B: [0, 1, 0], C: [2, 2, 1] };
+
+export function mount(el) {
+  const u = eindeutig('neu');
+  el.innerHTML = `<div class="widget">
+    <div class="widget-kopf"><h3>Neuron: Ist das Phishing?</h3><p>Dreh an Eingaben, Gewichten und Bias. Alles wird sofort neu gerechnet.</p></div>
+    <canvas id="${u}-bild" aria-label="Neuron mit drei Eingängen und Sigmoid-Kurve"></canvas>
+    <div class="zweispaltig">
+      <div class="regler">
+        ${regler({ id: u + '-x1', label: 'x₁ Links', min: 0, max: 6, schritt: 1, wert: 4 })}
+        ${regler({ id: u + '-x2', label: 'x₂ Drängeln', min: 0, max: 5, schritt: 1, wert: 3 })}
+        ${regler({ id: u + '-x3', label: 'x₃ fremd', min: 0, max: 1, schritt: 1, wert: 1 })}
+      </div>
+      <div class="regler">
+        ${regler({ id: u + '-w1', label: 'w₁', min: -3, max: 3, schritt: 0.05, wert: 0.8, format: v => v.toFixed(2) })}
+        ${regler({ id: u + '-w2', label: 'w₂', min: -3, max: 3, schritt: 0.05, wert: 1.2, format: v => v.toFixed(2) })}
+        ${regler({ id: u + '-w3', label: 'w₃', min: -3, max: 3, schritt: 0.05, wert: 2.0, format: v => v.toFixed(2) })}
+        ${regler({ id: u + '-b', label: 'b', min: -10, max: 4, schritt: 0.1, wert: -6, format: v => v.toFixed(1) })}
+      </div>
+    </div>
+    <div class="eingabe-zeile">
+      <button class="knopf klein" data-mail="A" type="button">Mail A</button>
+      <button class="knopf klein" data-mail="B" type="button">Mail B</button>
+      <button class="knopf klein" data-mail="C" type="button">Mail C</button>
+      <button class="knopf klein" id="${u}-start" type="button">Startgewichte (L13)</button>
+      <button class="knopf klein" id="${u}-null" type="button">Alles auf 0</button>
+      <button class="knopf klein primaer" id="${u}-lern" type="button" aria-pressed="false">Lernen lassen</button>
+    </div>
+    <div class="werte" id="${u}-werte"></div>
+    <details class="callout callout-info"><summary class="callout-titel">Die 12 Mails aus L16 mit deinen Gewichten</summary>
+      <div class="callout-inhalt"><div class="tabelle-wrap"><table><thead><tr><th>Mail</th><th>Links</th><th>Drängeln</th><th>fremd</th><th>echt</th><th>p</th><th>Urteil</th></tr></thead><tbody id="${u}-tabelle"></tbody></table></div></div>
+    </details>
+  </div>`;
+  const canvas = el.querySelector('#' + u + '-bild');
+  const breite = Math.min(640, el.clientWidth - 32 || 600), hoehe = 250;
+  const ctx = leinwand(canvas, breite, hoehe);
+  const f2 = v => v.toFixed(2), f1 = v => v.toFixed(1), f0 = v => String(v);
+  const R = {};
+  for (const [k, f] of [['x1', f0], ['x2', f0], ['x3', f0], ['w1', f2], ['w2', f2], ['w3', f2], ['b', f1]]) R[k] = verbindeRegler(el, u + '-' + k, f, zeichne);
+  let lernt = false, schritte = 0, verlauf = [], anim = 0;
+
+  function zustand() {
+    const w = [R.w1.wert, R.w2.wert, R.w3.wert], b = R.b.wert, x = [R.x1.wert, R.x2.wert, R.x3.wert];
+    const z = w[0] * x[0] + w[1] * x[1] + w[2] * x[2] + b;
+    return { w, b, x, z, p: sigmoid(z) };
+  }
+
+  function datensatz(w, b) {
+    let verlust = 0, richtig = 0;
+    const p = X.map((x, i) => {
+      const q = sigmoid(w[0] * x[0] + w[1] * x[1] + w[2] * x[2] + b);
+      const qc = Math.min(Math.max(q, 1e-12), 1 - 1e-12);
+      verlust += -(Y[i] * Math.log(qc) + (1 - Y[i]) * Math.log(1 - qc));
+      if ((q > 0.5) === (Y[i] === 1)) richtig++;
+      return q;
+    });
+    return { p, verlust: verlust / X.length, richtig };
+  }
+
+  function zeichne() {
+    const s = zustand();
+    ctx.clearRect(0, 0, breite, hoehe);
+    const ex = 70, sx = breite * 0.42, sy = hoehe / 2;
+    const ys = [55, 125, 195];
+    const namen = ['Links', 'Drängeln', 'fremd'];
+    for (let i = 0; i < 3; i++) {
+      const w = s.w[i];
+      ctx.strokeStyle = w >= 0 ? FARBE.signal : FARBE.gradient;
+      ctx.globalAlpha = 0.35 + Math.min(Math.abs(w) / 3, 1) * 0.65;
+      ctx.lineWidth = 1 + Math.abs(w) * 2.2;
+      ctx.beginPath(); ctx.moveTo(ex + 16, ys[i]); ctx.lineTo(sx - 24, sy); ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = FARBE.nebel; ctx.font = '11px ui-monospace, Menlo, monospace';
+      const mx = ex + 30, my = ys[i] + (i === 0 ? -10 : i === 1 ? -8 : 20);
+      ctx.fillText('w' + (i + 1) + ' = ' + w.toFixed(2), mx, my);
+      ctx.beginPath(); ctx.arc(ex, ys[i], 16, 0, Math.PI * 2);
+      ctx.fillStyle = FARBE.platine; ctx.fill(); ctx.strokeStyle = FARBE.bahnHell; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = FARBE.papier; ctx.textAlign = 'center'; ctx.font = '600 12px ui-monospace, Menlo, monospace';
+      ctx.fillText(String(s.x[i]), ex, ys[i] + 4);
+      ctx.fillStyle = FARBE.nebel; ctx.font = '11px ui-monospace, Menlo, monospace';
+      ctx.fillText(namen[i], ex - 2, ys[i] + 32);
+      ctx.textAlign = 'left';
+    }
+    // Summenknoten
+    ctx.beginPath(); ctx.arc(sx, sy, 24, 0, Math.PI * 2);
+    ctx.fillStyle = FARBE.platine; ctx.fill(); ctx.strokeStyle = FARBE.signal; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = FARBE.papier; ctx.textAlign = 'center'; ctx.font = '600 12px ui-monospace, Menlo, monospace';
+    ctx.fillText('Σ+b', sx, sy - 2); ctx.font = '11px ui-monospace, Menlo, monospace'; ctx.fillStyle = FARBE.nebel;
+    ctx.fillText('z=' + s.z.toFixed(2), sx, sy + 13); ctx.textAlign = 'left';
+    // Sigmoid-Kurve
+    const gx = sx + 50, gw = breite - gx - 16, gy = 30, gh = hoehe - 70;
+    ctx.strokeStyle = FARBE.bahn; ctx.lineWidth = 1;
+    ctx.strokeRect(gx, gy, gw, gh);
+    ctx.beginPath(); ctx.moveTo(gx, gy + gh / 2); ctx.lineTo(gx + gw, gy + gh / 2); ctx.stroke();
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const z = -8 + 16 * i / 100, px = gx + gw * i / 100, py = gy + gh * (1 - sigmoid(z));
+      if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+    }
+    ctx.strokeStyle = FARBE.nebel; ctx.lineWidth = 1.5; ctx.stroke();
+    const zc = Math.max(-8, Math.min(8, s.z));
+    const px = gx + gw * (zc + 8) / 16, py = gy + gh * (1 - s.p);
+    ctx.setLineDash([3, 4]); ctx.strokeStyle = FARBE.bahnHell;
+    ctx.beginPath(); ctx.moveTo(px, gy + gh); ctx.lineTo(px, py); ctx.lineTo(gx, py); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2);
+    ctx.fillStyle = s.p > 0.5 ? FARBE.gradient : FARBE.mint; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 12; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = FARBE.nebel; ctx.font = '11px ui-monospace, Menlo, monospace';
+    ctx.fillText('σ(z)', gx + 4, gy + 12); ctx.fillText('z: −8 … 8', gx + gw - 66, gy + gh + 14);
+    ctx.fillStyle = FARBE.papier; ctx.font = '600 15px ui-monospace, Menlo, monospace';
+    ctx.fillText((s.p * 100).toFixed(1) + ' % Phishing', gx, hoehe - 10);
+    ctx.beginPath(); ctx.moveTo(sx + 24, sy); ctx.lineTo(gx, sy); ctx.strokeStyle = FARBE.signal; ctx.lineWidth = 1.5; ctx.stroke();
+
+    const d = datensatz(s.w, s.b);
+    el.querySelector('#' + u + '-werte').innerHTML =
+      `<span>z = <b>${s.z.toFixed(3)}</b></span><span>p = σ(z) = <b>${s.p.toFixed(6)}</b></span>` +
+      `<span>12 Mails: <b>${d.richtig}/12</b> richtig</span><span>Verlust = <b>${fmt(d.verlust, 4)}</b></span>` +
+      (schritte ? `<span>Lernschritte: <b>${schritte}</b></span>` : '');
+    el.querySelector('#' + u + '-tabelle').innerHTML = X.map((x, i) => `<tr><td>${i + 1}</td><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${Y[i] ? 'Phishing' : 'echt'}</td><td>${d.p[i].toFixed(3)}</td><td>${(d.p[i] > 0.5) === (Y[i] === 1) ? '✓' : '✗'}</td></tr>`).join('');
+    zeichneVerlauf();
+  }
+
+  function zeichneVerlauf() {
+    if (!verlauf.length) return;
+    const gx = 16, gy = hoehe - 46, gw = breite * 0.42 - 70, gh = 34;
+    ctx.fillStyle = FARBE.tinte; ctx.fillRect(gx - 4, gy - 4, gw + 8, gh + 18);
+    const max = Math.max(...verlauf), min = Math.min(...verlauf);
+    ctx.beginPath();
+    verlauf.forEach((v, i) => {
+      const px = gx + gw * i / Math.max(1, verlauf.length - 1), py = gy + gh * (1 - (v - min) / Math.max(1e-9, max - min));
+      if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+    });
+    ctx.strokeStyle = FARBE.bernstein; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = FARBE.nebel; ctx.font = '10px ui-monospace, Menlo, monospace';
+    ctx.fillText('Verlust beim Lernen', gx, gy + gh + 12);
+  }
+
+  function lernSchritt() {
+    // Gradientenabstieg auf den 12 Mails (Lernrate 0.1), 10 Schritte pro Bild
+    let w = [R.w1.wert, R.w2.wert, R.w3.wert], b = R.b.wert;
+    for (let k = 0; k < 10; k++) {
+      const gw = [0, 0, 0]; let gb = 0;
+      X.forEach((x, i) => {
+        const fehler = sigmoid(w[0] * x[0] + w[1] * x[1] + w[2] * x[2] + b) - Y[i];
+        for (let j = 0; j < 3; j++) gw[j] += fehler * x[j] / X.length;
+        gb += fehler / X.length;
+      });
+      w = w.map((v, j) => v - 0.1 * gw[j]); b -= 0.1 * gb; schritte++;
+    }
+    R.w1.wert = Math.max(-3, Math.min(3, w[0])); R.w2.wert = Math.max(-3, Math.min(3, w[1]));
+    R.w3.wert = Math.max(-3, Math.min(3, w[2])); R.b.wert = Math.max(-10, Math.min(4, b));
+    verlauf.push(datensatz([R.w1.wert, R.w2.wert, R.w3.wert], R.b.wert).verlust);
+    if (verlauf.length > 300) verlauf.shift();
+    zeichne();
+    if (lernt) anim = requestAnimationFrame(lernSchritt);
+  }
+
+  const lernKnopf = el.querySelector('#' + u + '-lern');
+  lernKnopf.addEventListener('click', () => {
+    lernt = !lernt;
+    lernKnopf.setAttribute('aria-pressed', String(lernt));
+    lernKnopf.textContent = lernt ? 'Lernen anhalten' : 'Lernen lassen';
+    if (lernt) anim = requestAnimationFrame(lernSchritt); else cancelAnimationFrame(anim);
+  });
+  el.querySelectorAll('[data-mail]').forEach(k => k.addEventListener('click', () => {
+    const m = MAILS[k.dataset.mail];
+    R.x1.wert = m[0]; R.x2.wert = m[1]; R.x3.wert = m[2]; zeichne();
+  }));
+  el.querySelector('#' + u + '-start').addEventListener('click', () => {
+    R.w1.wert = 0.8; R.w2.wert = 1.2; R.w3.wert = 2.0; R.b.wert = -6; schritte = 0; verlauf = []; zeichne();
+  });
+  el.querySelector('#' + u + '-null').addEventListener('click', () => {
+    R.w1.wert = 0; R.w2.wert = 0; R.w3.wert = 0; R.b.wert = 0; schritte = 0; verlauf = []; zeichne();
+  });
+  zeichne();
+  return () => cancelAnimationFrame(anim);
+}

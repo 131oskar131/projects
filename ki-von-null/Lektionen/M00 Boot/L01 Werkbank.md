@@ -1,0 +1,91 @@
+---
+kurs: KI von Null
+id: L01
+titel: Werkbank
+modul: 0
+modulname: Boot
+art: lektion
+aufgabe: bauen
+minuten: 20
+kurzversion: K1
+mathe: nein
+weiter: B0
+---
+
+# L01 Werkbank
+
+> [!info] Mission
+> Dein erstes Kursprogramm rechnet drei Zahlen aus und lässt den Prüfstand grün leuchten.
+
+> [!kurz]- ⚡ 5-Minuten-Version
+> 1. Doppelklick auf `Website/Terminal hier.command`.
+> 2. Datei `l01_werkbank.py` anlegen, nur K1 ausrechnen und drucken.
+> 3. Ausgabe in den Prüfstand kopieren.
+
+## Wozu?
+So läuft jede Lektion: Du schreibst ein kleines Programm, es druckt Zeilen wie `K1 55`, du kopierst sie in den Prüfstand. Grün heißt: Deine Rechnung stimmt mit der echten Referenz überein.
+
+> [!todo] ▶ Tu das: Terminal am richtigen Ort (1 Min)
+> Doppelklick auf `Website/Terminal hier.command`. Das Terminal steht dann in `KI von Null/mein-code` und nutzt deine Kurs-Umgebung. Vorn in der Zeile steht `(.ki-venv)`.
+
+## Bild
+```bild
+ mein-code/
+ ├── ki.py              deine Werkzeugkiste (wächst mit jeder Lektion)
+ ├── l01_werkbank.py    heute
+ └── l02_….py           morgen
+```
+
+## Aufgabe
+Leg in `mein-code` die Datei `l01_werkbank.py` an. Nimm deinen Editor. Hast du keinen, geht TextEdit: Menü Format → „In reinen Text umwandeln“.
+
+Das Programm importiert NumPy und druckt drei Kontrollzeilen:
+- **K1:** die Summe der Zahlen 1 bis 10, mit `np.arange` gebaut.
+- **K2:** die Anzahl der Einträge einer Nullmatrix mit 3 Zeilen und 4 Spalten.
+- **K3:** die Hauptversion von NumPy, als Zahl.
+
+So sieht die Syntax aus (nicht die Lösung):
+```python
+import numpy as np
+a = np.arange(3, 7)       # [3 4 5 6], die 7 ist nicht dabei
+print("K9", a.max())       # so sieht eine Kontrollzeile aus
+```
+
+> [!todo] ▶ Tu das: Bauen (10 Min)
+> Schreib das Programm. Starte es mit `python3 l01_werkbank.py`. Drei Zeilen erscheinen.
+
+## Hinweise
+> [!tip]- Stufe 1 · Tipp
+> Arrays haben `.sum()` und `.size`. Die Version steht in `np.__version__` als Text, zum Beispiel `"2.0.2"`.
+
+> [!example]- Stufe 2 · Ansatz
+> Bei `np.arange` ist die Ende-Zahl nicht dabei, also eins mehr angeben. Den Versionstext am Punkt trennen und den ersten Teil in eine Zahl umwandeln.
+
+> [!abstract]- Stufe 3 · Pseudocode
+> ```text
+> zahlen = arange von 1 bis 11  -> K1 = summe
+> nullen = Nullmatrix 3 mal 4   -> K2 = anzahl einträge
+> version = numpy-version, an "." trennen, erster Teil als ganze Zahl -> K3
+> ```
+
+## Kontrollwerte
+| Kontrolle | Bedeutung | Sollwert | Toleranz |
+|---|---|---|---|
+| K1 | Summe 1 bis 10 | 55 | exakt |
+| K2 | Einträge einer 3×4-Nullmatrix | 12 | exakt |
+| K3 | Hauptversion von NumPy | 2 | exakt |
+
+> [!todo] ▶ Prüfen (1 Min)
+> Markier die drei Ausgabezeilen im Terminal, ⌘C, dann auf der Website ins Feld „Ausgabe hier einfügen“ (⌘V).
+
+> [!bug]- Pannenhilfe
+> - **`ModuleNotFoundError: No module named 'numpy'`:** Das Terminal nutzt nicht deine Kurs-Umgebung. Öffne es über `Terminal hier.command` oder tippe `source ~/.ki-venv/bin/activate`.
+> - **`SyntaxError: invalid character '“'`:** Dein Editor macht schöne Anführungszeichen. TextEdit: Einstellungen → „Intelligente Anführungszeichen“ aus. Im Code nur `"` nutzen.
+> - **`can't open file … l01_werkbank.py`:** Du stehst im falschen Ordner. `pwd` zeigt, wo du bist. Es muss auf `mein-code` enden.
+> - **K3 ist 1:** Deine NumPy ist alt. `python -m pip install --upgrade numpy` im Kurs-Terminal.
+
+> [!nebenquest]- Nebenquest: Dein Werkzeug-Ordner
+> Leg schon jetzt eine leere Datei `ki.py` in `mein-code` an. Ab M2 sammelst du dort Funktionen, die du immer wieder brauchst. Die Lektionen holen sie mit `from ki import *`.
+
+## Hier geht es weiter
+Werkbank steht, Prüfstand kennt dich. Jetzt der erste Bosskampf: [[B0 Zugangscode]]. Du prüfst, ob die Trainingsdaten echt sind.

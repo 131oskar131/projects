@@ -1,0 +1,93 @@
+---
+kurs: KI von Null
+id: B0
+titel: Zugangscode
+modul: 0
+modulname: Boot
+art: boss
+aufgabe: fehler jagen
+minuten: 20
+kurzversion: K1, K2
+mathe: nein
+weiter: L02
+---
+
+# B0 Zugangscode
+
+> [!boss] Bosskampf
+> In `daten/faust.txt` liegt der Text, mit dem dein Mini-GPT später schreiben lernt: Goethes Faust I und II. Bevor du Daten vertraust, prüfst du ihren Fingerabdruck. Wurde auch nur ein Zeichen verändert, sieht der Fingerabdruck völlig anders aus.
+
+> [!kurz]- ⚡ 5-Minuten-Version
+> Nur K1 und K2: zwei Befehle im Terminal, Werte vergleichen. Das Python-Programm kommt beim nächsten Mal.
+
+## Wozu?
+Angreifer können Trainingsdaten manipulieren. Dann lernt die KI etwas Falsches. Ein SHA-256-Fingerabdruck verrät jede Änderung. Genau so prüfst du später auch die Ziffern-Daten aus dem Netz.
+
+> [!todo] ▶ Tu das: Fingerabdruck (2 Min)
+> Im Kurs-Terminal (in `mein-code`):
+> ```bash
+> shasum -a 256 ../daten/faust.txt
+> wc -l ../daten/faust.txt
+> ```
+> Die ersten 8 Zeichen des Fingerabdrucks sind K1. Die Zeilenzahl ist K2.
+
+## Bild
+```bild
+ faust.txt ──▶ SHA-256 ──▶ fabbc24f…   (gleich = unverändert)
+ fau5t.txt ──▶ SHA-256 ──▶ völlig anderer Wert (ein Zeichen anders!)
+```
+
+## Aufgabe
+Schreib `b0_zugang.py`. Es liest `../daten/faust.txt` als Text (Kodierung `utf-8`) und druckt:
+- **K3:** Anzahl der Zeichen im ganzen Text.
+- **K4:** Wie oft beginnt eine Rede von Mephisto? Gesucht ist `MEPHISTOPHELES:` mit Zeilenumbruch dahinter.
+- **K5:** Wie oft beginnt eine Rede von Faust (`FAUST:` mit Zeilenumbruch)?
+
+Syntax (nicht die Lösung):
+```python
+text = open("datei.txt", encoding="utf-8").read()
+"abcabc".count("bc")       # 2
+```
+
+> [!todo] ▶ Tu das: Bauen und stoppen (10 Min)
+> Starte dein Programm mit Stoppuhr: `time python3 b0_zugang.py`. Der Wert hinter `real` ist K6 in Sekunden. Notiere nur die Sekunden, zum Beispiel `0.08` für `0m0.080s`.
+
+## Hinweise
+> [!tip]- Stufe 1 · Tipp
+> Der Zeilenumbruch heißt in Python `"\n"`. Er gehört mit in den Suchtext, sonst zählst du auch Erwähnungen mitten im Satz.
+
+> [!example]- Stufe 2 · Ansatz
+> `len(text)` zählt Zeichen. Für K4 und K5 suchst du jeweils den Namen plus Doppelpunkt plus `"\n"`.
+
+> [!abstract]- Stufe 3 · Pseudocode
+> ```text
+> text = datei lesen (utf-8)
+> K3 = länge von text
+> K4 = zähle "MEPHISTOPHELES:" + zeilenumbruch in text
+> K5 = zähle "FAUST:" + zeilenumbruch in text
+> ```
+
+## Kontrollwerte
+| Kontrolle | Bedeutung | Sollwert | Toleranz |
+|---|---|---|---|
+| K1 | Fingerabdruck, erste 8 Zeichen | fabbc24f… | exakt |
+| K2 | Zeilen laut `wc -l` | 17309 | exakt |
+| K3 | Zeichen im Text | 494441 | exakt |
+| K4 | Reden von Mephisto | 444 | exakt |
+| K5 | Reden von Faust | 350 | exakt |
+| K6 | Laufzeit `real` in Sekunden | ≤ 5 | Grenze |
+
+> [!todo] ▶ Prüfen (1 Min)
+> Füg deine Ausgabe in den Prüfstand ein, K1, K2 und K6 tippst du von Hand. Alles grün? Boss besiegt.
+
+> [!bug]- Pannenhilfe
+> - **K1 passt nicht:** Die Datei wurde verändert, vielleicht beim Öffnen in einem Editor gespeichert. Hol sie neu aus dem Kurs-ZIP. Nie Trainingsdaten von Hand bearbeiten.
+> - **`UnicodeDecodeError`:** `encoding="utf-8"` vergessen.
+> - **`FileNotFoundError`:** Der Pfad gilt ab `mein-code`. `../` heißt: einen Ordner nach oben.
+> - **K4 ist 445 oder mehr:** Du zählst ohne `"\n"` und erwischst Erwähnungen im Text.
+
+> [!nebenquest]- Nebenquest: Ein Zeichen ändern
+> Kopier `faust.txt` nach `mein-code/test.txt`, änder dort ein einziges Zeichen und bilde den Fingerabdruck. Wie viele der 64 Zeichen sind anders? Danach `test.txt` löschen.
+
+## Hier geht es weiter
+Boss besiegt, Rang „Erster Funke“. In [[L02 Arrays]] lernst du NumPy-Arrays kennen, mit echten Login-Daten eines Servers.
