@@ -1,0 +1,4 @@
+# Laufzeitdaten der Website (entstehen beim Benutzen)
+Website/fortschritt.json
+Website/einstellungen.json
+__pycache__/
