@@ -1,0 +1,96 @@
+---
+kurs: KI von Null
+id: B6
+titel: Ziffernleser
+modul: 6
+modulname: Ziffern
+art: boss
+aufgabe: bauen
+minuten: 25
+kurzversion: K1
+mathe: nein
+weiter: L26
+---
+
+# B6 Ziffernleser
+
+> [!boss] Bosskampf
+> Dein bestes Ziffern-Netz: drei Epochen mit Adam. Dann öffnest du ein einziges Mal den Test-Tresor, speicherst dein Modell und malst auf der Website Ziffern, die dein eigenes Netz erkennt.
+
+> [!kurz]- ⚡ 5-Minuten-Version
+> Trainieren und K1 prüfen. Speichern und Malen beim nächsten Mal.
+
+## Wozu?
+Die Testdaten sind der ehrliche Schlussstrich: Du schaust sie erst an, wenn du nichts mehr änderst. Und `ziffern.npz` ist dein erstes eigenes KI-Modell, eine Datei, die du weitergeben und überall laden kannst.
+
+## Bild
+```bild
+ trainieren (3 Epochen, Adam) ──▶ Validierung messen ──▶ Test-Tresor öffnen (einmal!)
+        ──▶ np.savez("../modelle/ziffern.npz", W1, b1, W2, b2 als float32) ──▶ Website lädt dein Modell
+```
+
+> [!vorhersage] Vorhersage (2 Min)
+> W1 hat 784 × 128 Zahlen, jede `float32` braucht 4 Bytes. Dazu kommen die drei kleinen Arrays. Wie viele KB wird die Datei ungefähr?
+
+## Aufgabe
+In `b6_ziffernleser.py`: `rng = np.random.default_rng(0)`, `mlp_init(rng, [784, 128, 10])`, dann `trainiere` mit Adam, lr = 0.001, 3 Epochen auf allen Trainingsbildern.
+- **K1:** Genauigkeit auf den Testdaten. **K3:** Genauigkeit auf der Validierung.
+
+Syntax (nicht die Lösung):
+```python
+np.savez("../modelle/test.npz", **{"a": np.zeros(3, dtype=np.float32)})   # Name a, Inhalt float32
+len(np.fromfile("../modelle/test.npz", dtype=np.uint8)) / 1000            # Größe in KB
+```
+
+> [!todo] ▶ Tu das: Trainieren (8 Min)
+> Training starten (unter einer Minute), K1 und K3 drucken.
+
+Dann speichern: alle vier Arrays als `float32` unter genau den Namen `W1`, `b1`, `W2`, `b2` nach `../modelle/ziffern.npz`.
+- **K2:** Größe der Datei in KB (1 KB = 1000 Bytes).
+
+> [!todo] ▶ Tu das: Speichern (3 Min)
+> Speichern, K2 drucken, Datei im Finder unter `KI von Null/modelle` anschauen.
+
+> [!interaktiv] ziffern
+> Auf der Website wählst du hier dein Modell „ziffern.npz (Mac)“ und malst: http://127.0.0.1:1337/#/l/B6
+
+> [!todo] ▶ Tu das: Malen (3 Min)
+> Wähl im Widget dein eigenes Modell und male die Ziffern 0 bis 9. Wie viele erkennt es? Welche verwechselt es?
+
+## Hinweise
+> [!tip]- Stufe 1 · Tipp
+> Alle Werkzeuge hast du schon: `mlp_init`, `trainiere` mit Adam, `genauigkeit`. Neu ist nur das Speichern.
+
+> [!example]- Stufe 2 · Ansatz
+> Ein Dictionary-Ausdruck baut die float32-Kopien: `{name: a.astype(np.float32) for name, a in p.items()}`. Mit `**` davor wird es zu benannten Argumenten von `np.savez`.
+
+> [!abstract]- Stufe 3 · Pseudocode
+> ```text
+> rng = default_rng(0); p = mlp_init(rng, [784, 128, 10])
+> trainiere(p, Xtr, ytr, rng, 3, 0.001, adam)
+> K3 = genauigkeit(validierung);  K1 = genauigkeit(test)
+> np.savez("../modelle/ziffern.npz", jedes array von p als float32 unter seinem namen)
+> K2 = anzahl bytes der datei / 1000
+> ```
+
+## Kontrollwerte
+| Kontrolle | Bedeutung | Sollwert | Toleranz |
+|---|---|---|---|
+| K1 | Genauigkeit Test | 0.960 … 0.978 | Bereich |
+| K2 | Dateigröße in KB | 408.0 | ± 1 % |
+| K3 | Genauigkeit Validierung | 0.960 … 0.978 | Bereich |
+
+> [!todo] ▶ Prüfen (1 Min)
+> Ausgabe in den Prüfstand. Über 96 % auf Bildern, die dein Netz nie gesehen hat. Boss besiegt, und das Modell gehört dir.
+
+> [!bug]- Pannenhilfe
+> - **K2 ist etwa 815:** Du hast `float64` gespeichert. `astype(np.float32)` vor dem Speichern.
+> - **Das Widget zeigt dein Modell nicht:** Die Datei muss in `KI von Null/modelle` liegen und „ziffer“ im Namen tragen. Läuft der Server (L00)?
+> - **Das Widget meldet „Keine Gewichte W1, b1, … gefunden“:** Die Namen in der Datei stimmen nicht. `list(np.load(pfad).keys())` zeigt sie.
+> - **Gemalte Ziffern werden schlecht erkannt:** Male groß und mittig, mit dicker Linie. MNIST-Ziffern sind dick und zentriert.
+
+> [!nebenquest]- Nebenquest: Gegen die Demo
+> Wähl im Widget abwechselnd dein Modell und das Demo-Modell. Erkennen beide dieselben Ziffern? Die Demo wurde genauso trainiert, nur von der Referenz.
+
+## Hier geht es weiter
+Ziffern-Boss besiegt. Jetzt beginnt der Weg zum Mini-GPT: In [[L26 Tokenizer]] verwandelst du Text in Zahlen, die ein Netz verarbeiten kann.

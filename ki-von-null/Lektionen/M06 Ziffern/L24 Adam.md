@@ -1,0 +1,114 @@
+---
+kurs: KI von Null
+id: L24
+titel: Adam
+modul: 6
+modulname: Ziffern
+art: lektion
+aufgabe: vorhersagen
+minuten: 25
+kurzversion: K1, K2
+mathe: ja
+weiter: L25
+---
+
+# L24 Adam
+
+> [!info] Mission
+> Du baust Adam, den Optimierer hinter fast jedem modernen Netz, auch hinter GPT. Erst auf der Schüssel aus L15, dann auf den Ziffern.
+
+> [!kurz]- ⚡ 5-Minuten-Version
+> Nur den ersten Adam-Schritt von Hand vorhersagen und prüfen: K1, K2.
+
+## Wozu?
+Gradientenabstieg macht in steilen Richtungen zu große und in flachen zu kleine Schritte. Adam merkt sich für jedes Gewicht, wie groß seine Gradienten gewöhnlich sind, und teilt dadurch.
+
+> [!todo] ▶ Tu das: Erinnern (1 Min)
+> Wohin ging in L15 der erste normale Schritt mit η = 0.04 vom Start (0, 0)? Schreib ihn auf, gleich vergleichst du mit Adam.
+
+## Formel
+```formel
+t = t + 1
+m = β₁·m + (1 − β₁)·g          v = β₂·v + (1 − β₂)·g²          Start: m = v = 0
+m̂ = m / (1 − β₁ᵗ)              v̂ = v / (1 − β₂ᵗ)
+w = w − lr · m̂ / (√v̂ + ε)      β₁ = 0.9,  β₂ = 0.999,  ε = 1e−8
+```
+Rechenbeispiel für den ersten Schritt (t = 1) mit g = 4:
+```formel
+m = 0.4   v = 0.016   m̂ = 0.4 / 0.1 = 4   v̂ = 0.016 / 0.001 = 16
+Schritt = lr · 4 / √16 = lr · 1
+```
+
+> [!vorhersage] Vorhersage (2 Min)
+> Auf der Schüssel aus L15 ist der Gradient am Start (−6, 20). Wie weit bewegt der erste Adam-Schritt mit lr = 0.1 jedes der beiden Gewichte, und in welche Richtung?
+
+## Bild
+```bild
+ Gradientenabstieg:  Schritt = lr · g             steil = Riesenschritt, flach = Schneckentempo
+ Adam:               Schritt ≈ lr · g / |g|        jedes Gewicht etwa lr weit, Richtung vom Gradienten
+```
+
+> [!interaktiv] gebirge
+> Auf der Website lässt du hier Gradientenabstieg und Adam gegeneinander rollen: http://127.0.0.1:1337/#/l/L24
+
+> [!todo] ▶ Tu das: Wettrennen (2 Min)
+> Wähle im Widget das „Bananental“ und schalte Gradientenabstieg und Adam gleichzeitig ein. Wer kommt weiter?
+
+## Aufgabe
+Schreib in deine `ki.py`:
+- `adam_init(p)`: gibt einen Zustand zurück mit `t = 0` und für jeden Namen in `p` Nullen-Arrays m und v.
+- `adam_schritt(p, g, zustand, lr)`: ein Schritt nach der Formel für alle Namen. Ändert `p` direkt.
+
+Syntax (nicht die Lösung):
+```python
+z = {"t": 0, "m": {name: np.zeros_like(a) for name, a in p.items()}}
+z["t"] += 1
+```
+
+> [!todo] ▶ Tu das: Bauen (8 Min)
+> Schreib beide Funktionen in `ki.py`.
+
+In `l24_adam.py`:
+- Schüssel aus L15, Start (0, 0), lr = 0.1, Gewichte als `p = {"w": np.array([0.0, 0.0])}`. **K1, K2:** w nach dem ersten Schritt. **K3, K4:** w nach 200 Schritten, 4 Stellen.
+- Ziffern: `rng = np.random.default_rng(0)`, `mlp_init`, 1 Epoche mit Adam, lr = 0.001. **K5:** Genauigkeit auf der Validierung.
+
+> [!todo] ▶ Tu das: Testen (5 Min)
+> Gib `trainiere` einen Schalter `adam=False`. Drucke K1 bis K5.
+
+## Hinweise
+> [!tip]- Stufe 1 · Tipp
+> m und v sind pro Gewicht eigene Arrays, genauso geformt wie das Gewicht selbst. `np.zeros_like` erzeugt sie.
+
+> [!example]- Stufe 2 · Ansatz
+> Erhöhe t zuerst, dann rechne m, v, m̂, v̂ für jeden Namen. In `trainiere` ersetzt `adam_schritt(p, g, zustand, lr)` die Zeile mit `p[name] -= …`. Den Zustand legst du einmal vor der ersten Epoche an.
+
+> [!abstract]- Stufe 3 · Pseudocode
+> ```text
+> funktion adam_schritt(p, g, z, lr):
+>     z["t"] += 1; t = z["t"]
+>     für jeden namen: m = 0.9*m + 0.1*g;  v = 0.999*v + 0.001*g*g  (in z speichern)
+>         mh = m / (1 - 0.9^t);  vh = v / (1 - 0.999^t);  p[name] -= lr * mh / (wurzel(vh) + 1e-8)
+> ```
+
+## Kontrollwerte
+| Kontrolle | Bedeutung | Sollwert | Toleranz |
+|---|---|---|---|
+| K1 | w₁ nach einem Schritt | 0.1 | ± 0.000001 |
+| K2 | w₂ nach einem Schritt | -0.1 | ± 0.000001 |
+| K3 | w₁ nach 200 Schritten | 3.0001 | ± 0.0005 |
+| K4 | w₂ nach 200 Schritten | -1.0 | ± 0.0005 |
+| K5 | Ziffern, 1 Epoche Adam | 0.94 … 0.965 | Bereich |
+
+> [!todo] ▶ Prüfen (1 Min)
+> Ausgabe in den Prüfstand. Zum Vergleich: Gradientenabstieg mit lr = 0.1 schafft in einer Epoche etwa 0.936.
+
+> [!bug]- Pannenhilfe
+> - **K1 ist 0.316228:** Die Korrektur m̂ und v̂ fehlt. Ohne sie ist der erste Schritt verzerrt.
+> - **K1 ist `nan` oder `inf`:** t ist beim Rechnen noch 0, dann teilst du durch 1 − β⁰ = 0. Erst t erhöhen.
+> - **Die Gewichte ändern sich nicht:** Du speicherst m und v nicht zurück in den Zustand, oder du änderst nur eine Kopie von `p[name]`.
+
+> [!nebenquest]- Nebenquest: Warum lr = 0.001?
+> Probier Adam auf den Ziffern mit lr = 0.1. Die Referenz landet nach einer Epoche bei nur 75 bis 80 % statt rund 95 %. Warum? Adam bewegt jedes Gewicht etwa lr weit, und 0.1 ist für ein Gewicht der Größe 0.05 riesig.
+
+## Hier geht es weiter
+Dein Netz lernt schnell. Zu schnell? In [[L25 Overfitting]] bringst du es dazu, auswendig zu lernen statt zu verstehen.

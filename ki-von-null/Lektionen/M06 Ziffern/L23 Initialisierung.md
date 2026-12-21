@@ -1,0 +1,100 @@
+---
+kurs: KI von Null
+id: L23
+titel: Initialisierung
+modul: 6
+modulname: Ziffern
+art: lektion
+aufgabe: kaputt machen
+minuten: 20
+kurzversion: K1
+mathe: ja
+weiter: L24
+---
+
+# L23 Initialisierung
+
+> [!info] Mission
+> Du startest dein Netz dreimal: mit lauter Nullen, mit riesigen Zufallszahlen und mit den richtigen Startwerten. Zwei davon gehen kaputt.
+
+> [!kurz]- ⚡ 5-Minuten-Version
+> Nur die Nullen-Variante: K1.
+
+## Wozu?
+Sind alle Startwerte gleich, lernen alle Neuronen dasselbe. Sind sie zu groß, explodieren die Werte von Schicht zu Schicht. Die He-Initialisierung hält sie in jeder Schicht etwa gleich groß.
+
+## Formel
+```formel
+He:  W = Zufallszahl aus N(0, 1) · √(2 / din)        din = Eingänge der Schicht,  b = 0
+Grund: Var(z) ≈ din · Var(w) · E[x²], und ReLU halbiert. Mit Var(w) = 2/din bleibt Var(z) konstant.
+```
+Rechenbeispiel:
+```formel
+Schicht 1:  din = 784  ->  √(2/784) = 0.0505        Schicht 2:  din = 128  ->  √(2/128) = 0.125
+```
+
+> [!todo] ▶ Tu das: Kopfrechnen (1 Min)
+> Welchen Faktor bekommt eine Schicht mit nur 2 Eingängen? Und eine mit 200?
+
+> [!vorhersage] Vorhersage (2 Min)
+> Alle Gewichte 0. Was gibt die versteckte Schicht aus? Welchen Gradienten bekommt dann W1? Lernt das Netz überhaupt?
+
+## Bild
+```bild
+ Streuung der Werte nach Schicht 1 (1000 Bilder)
+ null:   ▏ 0            alle Neuronen gleich, nichts fließt
+ He:     ███ 0.27       gesund
+ gross:  ██████████████████████████████████████████████ 5.3      Logits streuen um 66, Verlust am Start 120
+```
+
+## Aufgabe
+Erweitere `mlp_init(rng, groessen, art="he")` in deiner `ki.py`: `"null"` setzt alle W auf 0, `"gross"` lässt den Faktor weg.
+
+In `l23_init.py` für jede Art: neues `rng = np.random.default_rng(0)`, Netz [784, 128, 10], 300 Schritte mit lr = 0.1 (`max_schritte=300`), dann Verlust auf den ersten 1000 Validierungsbildern:
+- **K1:** `"null"`. **K2:** `"gross"`. **K3:** `"he"`.
+
+Syntax (nicht die Lösung):
+```python
+def f(a, art="he"): return a * (2 if art == "he" else 1)
+f(3), f(3, art="null")          # (6, 3)
+```
+
+> [!todo] ▶ Tu das: Kaputt machen (10 Min)
+> Erweitere `mlp_init`, lass die drei Läufe laufen, drucke K1 bis K3.
+
+## Hinweise
+> [!tip]- Stufe 1 · Tipp
+> Für die drei Läufe brauchst du nur eine Schleife über die drei Namen. `trainiere` aus L22 macht den Rest.
+
+> [!example]- Stufe 2 · Ansatz
+> Bei Nullen ist h = 0, also bekommt W2 keinen Gradienten, und weil W2 = 0 ist, bekommt auch W1 keinen. Nur b2 lernt. Darum bleibt der Verlust bei log(10).
+
+> [!abstract]- Stufe 3 · Pseudocode
+> ```text
+> in mlp_init: wenn art == "he": faktor = wurzel(2/din);  wenn "gross": faktor = 1;  wenn "null": W = nullen
+> für art in "null", "gross", "he":
+>     rng = default_rng(0); p = mlp_init(rng, [784, 128, 10], art)
+>     trainiere(p, Xtr, ytr, rng, 1, 0.1, max_schritte=300)
+>     K = mlp_verlust(p, Xva[:1000], yva[:1000])[0]
+> ```
+
+## Kontrollwerte
+| Kontrolle | Bedeutung | Sollwert | Toleranz |
+|---|---|---|---|
+| K1 | alles 0, nach 300 Schritten | 2.30 | ± 0.01 |
+| K2 | riesige Startwerte, nach 300 Schritten | 2.5 … 5 | Bereich |
+| K3 | He, nach 300 Schritten | 0.30 … 0.50 | Bereich |
+
+> [!todo] ▶ Prüfen (1 Min)
+> Ausgabe in den Prüfstand. Gleiches Netz, gleiche Daten, gleiche Lernrate. Nur die Startwerte sind anders, und der Verlust unterscheidet sich fast um das Zehnfache.
+
+> [!bug]- Pannenhilfe
+> - **K1 ist deutlich kleiner als 2.30:** In deiner Null-Variante sind nicht alle W gleich 0.
+> - **K2 ist `nan`:** Deinem `softmax` fehlt der Trick aus L17. Riesige Logits brauchen ihn.
+> - **K3 liegt über 0.5:** Prüf den Faktor: `math.sqrt(2 / din)` mit din = Eingänge, nicht Ausgänge.
+
+> [!nebenquest]- Nebenquest: Miss es selbst
+> Drucke `h.std()` nach der ersten Schicht für alle drei Arten, vor dem Training. Passt es zum Bild oben?
+
+## Hier geht es weiter
+Die Startwerte stimmen. In [[L24 Adam]] bekommt dein Netz einen schlaueren Weg bergab, der sich jedem Gewicht einzeln anpasst.
