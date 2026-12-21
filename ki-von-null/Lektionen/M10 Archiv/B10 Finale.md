@@ -1,0 +1,98 @@
+---
+kurs: KI von Null
+id: B10
+titel: Finale
+modul: 10
+modulname: Archiv
+art: boss
+aufgabe: vorhersagen
+minuten: 25
+kurzversion: K3, K4
+mathe: nein
+weiter: L46
+---
+
+# B10 Finale
+
+> [!boss] Bosskampf
+> Das Finale: Deine selbst trainierte KI läuft live auf der Website, geladen von der Time Capsule. Du beweist, dass beide Kopien und dein Python exakt gleich antworten. Dann testest du den Ernstfall.
+
+> [!kurz]- ⚡ 5-Minuten-Version
+> Finale öffnen, „Beide laden und vergleichen“ klicken, K3 und K4 eintragen.
+
+## Wozu?
+Hier läuft alles zusammen: deine Gewichte aus L39, die Datei aus L43, das Archiv aus L45. Die Website rechnet in JavaScript, dein Skript in Python, beide mit derselben Datei. Stimmen sie Zeichen für Zeichen überein, ist es wirklich deine KI. Und ein gutes System übersteht einen Ausfall.
+
+> [!vorhersage] Vorhersage (1 Min)
+> Die Website lädt beide Kopien und vergleicht ihre Logits. Wie groß wird die größte Abweichung? Und welche Kopie nimmt das Finale, wenn die Time Capsule plötzlich weg ist?
+
+## Bild
+```bild
+ Time Capsule: mini_gpt.npz ──┐
+                              ├──▶ gleicher Hash? gleiche Logits? gleicher Text? ──▶ deine KI live
+ Mac: mini_gpt.npz ───────────┘
+ Time Capsule fällt aus ──▶ ?
+```
+
+## Aufgabe
+Öffne das Finale unten. Oben steht die Tabelle „Wo liegt deine KI?“.
+- **K1:** erste 8 Zeichen des SHA-256 der Time-Capsule-Kopie. **K2:** dasselbe für die Mac-Kopie.
+- **K3:** Klick „Beide laden und vergleichen“: größte Abweichung der Logits. **K4:** 1, wenn dort „Texte gleich: ja“ steht.
+
+> [!todo] ▶ Tu das: Vergleich (4 Min)
+> Lies K1 bis K4 ab. Stimmte deine Vorhersage?
+
+> [!interaktiv] finale
+> Auf der Website läuft hier das Finale: http://127.0.0.1:1337/#/l/B10
+
+Jetzt dein Python. In `b10_finale.py` lädst du das Modell direkt von der Time Capsule, also `/Volumes/Data/KI-Modelle/mini_gpt.npz` oder dein Plan-B-Ordner. Erzeuge gierig 120 Zeichen nach „Habe nun, ach! “ mit Leerzeichen am Ende, wie im Duell aus B9.
+- **K5:** 1, wenn dein Text genau dem Text der Website entspricht.
+
+> [!todo] ▶ Tu das: Python gegen Website (8 Min)
+> Bau das Skript und vergleiche Zeichen für Zeichen mit dem Text im Finale.
+
+Der Ernstfall: Wirf die Time Capsule im Finder aus, mit dem Auswerfen-Symbol neben „Data“, bei Plan B den Stick. Warte etwa 5 Sekunden.
+- **K6:** Welche Kopie nimmt das Finale jetzt? Antworte mit „Mac“ oder „Time Capsule“.
+
+> [!todo] ▶ Tu das: Ausfall (3 Min)
+> K6 ablesen. Danach die Time Capsule wieder verbinden wie in L45.
+
+## Hinweise
+> [!tip]- Stufe 1 · Tipp
+> Alles hast du schon: Laden aus L40, gierig heißt top_k = 1 wie in B9. Neu ist nur der Pfad zur Datei.
+
+> [!example]- Stufe 2 · Ansatz
+> `daten = np.load("/Volumes/Data/KI-Modelle/mini_gpt.npz", allow_pickle=False)`, dann weiter wie in B9 mit „Habe nun, ach! “ und 120 Zeichen.
+
+> [!abstract]- Stufe 3 · Pseudocode
+> ```text
+> daten = lade von der time capsule (allow_pickle=False);  p = alle arrays;  stoi, itos aus vocab
+> text = dekodiere(generiere(p, kodiere("Habe nun, ach! "), 120, 2, 4, 64, 1.0, 1, rng))
+> drucke text;  K5 = 1, wenn er gleich dem text im finale ist
+> ```
+
+## Kontrollwerte
+| Kontrolle | Bedeutung | Sollwert | Toleranz |
+|---|---|---|---|
+| K1 | Hash der Time-Capsule-Kopie | /^[0-9a-f]{8}$/ | exakt |
+| K2 | Hash der Mac-Kopie | = K1 | exakt |
+| K3 | größte Abweichung der Logits | ≤ 1e-12 | Grenze |
+| K4 | Texte gleich | 1 | exakt |
+| K5 | Python gleich Website | 1 | exakt |
+| K6 | Kopie nach dem Ausfall | Mac | enthält |
+
+> [!todo] ▶ Prüfen (1 Min)
+> Trag alles in den Prüfstand ein. Bosskampf gewonnen: Deine KI ist gespeichert, doppelt gesichert, übersteht einen Ausfall und läuft live. Du hast sie von null gebaut.
+
+> [!bug]- Pannenhilfe
+> - **„Noch kein eigenes Mini-GPT gefunden“:** Die Datei muss in `KI von Null/modelle/` liegen und „gpt“ im Namen tragen. Am besten heißt sie `mini_gpt.npz`.
+> - **„Die Kopien unterscheiden sich“:** Kopiere die neueste Datei nochmal auf die Time Capsule wie in L45.
+> - **Der Knopf „Beide laden und vergleichen“ ist grau:** Eine Kopie fehlt. Er geht nur, wenn beide gefunden sind.
+> - **K6 zeigt weiter die Time Capsule:** Die Website fragt das Netzlaufwerk nur etwa alle 5 Sekunden. Warte kurz oder lade die Seite neu.
+> - **K5 ist 0:** Prüf den Anfang „Habe nun, ach! “ mit Leerzeichen am Ende und top_k = 1.
+
+> [!nebenquest]- Nebenquest: Zweites Modell
+> Trainier wie in L39, aber mit `np.random.default_rng(1)`, und speichere als `mini_gpt_seed1.npz`. Die Website zeigt beide Modelle zur Auswahl. In der Referenz kam Seed 1 auf den Validierungsverlust 1.763, Seed 0 auf 1.784. Allein der Zufall macht diesen Unterschied.
+
+## Hier geht es weiter
+Du hast eine KI von null gebaut, vom ersten Neuron bis zum GPT, das deinen Text fortsetzt. In [[L46 CNN]] beginnt die Weltkarte: Wie arbeiten die großen Modelle, und was davon kennst du schon?
