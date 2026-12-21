@@ -107,7 +107,7 @@ np.exp(np.array([1000.0]))           # array([inf]) mit Warnung: zu groß für f
 > - **`operands could not be broadcast together with shapes (2,3) (2,)`:** `keepdims=True` fehlt.
 
 > [!nebenquest]- Nebenquest: Temperatur
-> Rechne `softmax(z / T)` für z = (2, 1, 0.1) und T = 0.5, 1, 2. Was macht ein großes T? Genau diesen Regler bekommt dein Textgenerator in L39.
+> Rechne `softmax(z / T)` für z = (2, 1, 0.1) und T = 0.5, 1, 2. Was macht ein großes T? Genau diesen Regler bekommt dein Textgenerator in L40.
 
 ## Hier geht es weiter
 Dein Netz kann jetzt Wahrscheinlichkeiten ausgeben. In [[L18 Kreuzentropie]] misst du, wie gut sie zur richtigen Antwort passen.

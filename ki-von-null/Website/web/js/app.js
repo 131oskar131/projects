@@ -543,11 +543,11 @@ async function zeigeLabor() {
   setzeNav('labor');
   const teile = [
     ['neuron', 'Ein Neuron mit Reglern', 'L13'],
-    ['softmax', 'Softmax und Temperatur', 'L18'],
+    ['softmax', 'Softmax und Temperatur', 'L17'],
     ['gebirge', 'Ball im Fehlergebirge', 'L15'],
     ['ziffern', 'Ziffern malen und erkennen', 'L22'],
-    ['attention', 'Attention-Heatmap', 'L31'],
-    ['textgen', 'Textgenerator mit Temperatur', 'L39']
+    ['attention', 'Attention-Heatmap', 'L30'],
+    ['textgen', 'Textgenerator mit Temperatur', 'L40']
   ];
   haupt.innerHTML = `<div class="ansicht notiz inhalt" id="labor">
     <h1>Labor</h1>
@@ -628,9 +628,9 @@ async function zeigeEinstellungen() {
     const zeile = x => `<tr><td>${esc(x.name)}</td><td>${(x.bytes / 1000).toFixed(1)} KB</td><td><code>${esc(x.sha256.slice(0, 12))}…</code></td><td>${new Date(x.geaendert * 1000).toLocaleString('de-DE')}</td></tr>`;
     document.getElementById('modelle').innerHTML = `
       <h3>Mac: ${esc(m.mac_ordner || 'KI von Null/modelle')}</h3>
-      ${m.mac.length ? `<div class="tabelle-wrap"><table><thead><tr><th>Datei</th><th>Größe</th><th>SHA-256</th><th>Geändert</th></tr></thead><tbody>${m.mac.map(zeile).join('')}</tbody></table></div>` : '<p class="hinweis-zeile">Noch kein Modell gespeichert. Das kommt in L42.</p>'}
+      ${m.mac.length ? `<div class="tabelle-wrap"><table><thead><tr><th>Datei</th><th>Größe</th><th>SHA-256</th><th>Geändert</th></tr></thead><tbody>${m.mac.map(zeile).join('')}</tbody></table></div>` : '<p class="hinweis-zeile">Noch kein Modell gespeichert. Das kommt in L43.</p>'}
       <h3>Time Capsule: ${esc(m.timecapsule_ordner || 'nicht eingestellt')}</h3>
-      ${m.timecapsule_erreichbar ? (m.timecapsule.length ? `<div class="tabelle-wrap"><table><thead><tr><th>Datei</th><th>Größe</th><th>SHA-256</th><th>Geändert</th></tr></thead><tbody>${m.timecapsule.map(zeile).join('')}</tbody></table></div>` : '<p class="hinweis-zeile">Ordner erreichbar, aber noch keine .npz-Datei darin.</p>') : '<p class="hinweis-zeile">Nicht erreichbar. Ist die Time Capsule verbunden? Siehe L44 und KI Pannenhilfe.</p>'}`;
+      ${m.timecapsule_erreichbar ? (m.timecapsule.length ? `<div class="tabelle-wrap"><table><thead><tr><th>Datei</th><th>Größe</th><th>SHA-256</th><th>Geändert</th></tr></thead><tbody>${m.timecapsule.map(zeile).join('')}</tbody></table></div>` : '<p class="hinweis-zeile">Ordner erreichbar, aber noch keine .npz-Datei darin.</p>') : '<p class="hinweis-zeile">Nicht erreichbar. Ist die Time Capsule verbunden? Siehe L45 und KI Pannenhilfe.</p>'}`;
   };
   document.getElementById('tc-speichern').addEventListener('click', async () => {
     const st = document.getElementById('tc-status');

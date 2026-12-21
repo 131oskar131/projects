@@ -158,7 +158,7 @@ function zitat(inhalt, ctx) {
 }
 
 function tabelle(zeilen, ctx) {
-  const zellen = z => z.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  const zellen = zellenTeilen;
   const kopf = zellen(zeilen[0]);
   const ausr = zellen(zeilen[1]).map(c => c.startsWith(':') && c.endsWith(':') ? 'center' : c.endsWith(':') ? 'right' : '');
   let h = '<div class="tabelle-wrap"><table><thead><tr>';
@@ -205,6 +205,22 @@ function listen(zeilen, ctx) {
   return html;
 }
 
+// Tabellenzeile in Zellen teilen. \| ist ein Strich im Text (wie in Obsidian), keine Spaltengrenze.
+export function zellenTeilen(z) {
+  let s = z.trim();
+  if (s.startsWith('|')) s = s.slice(1);
+  if (s.endsWith('|') && !s.endsWith('\\|')) s = s.slice(0, -1);
+  const out = [];
+  let akt = '';
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '\\' && s[i + 1] === '|') { akt += '|'; i++; continue; }
+    if (s[i] === '|') { out.push(akt.trim()); akt = ''; continue; }
+    akt += s[i];
+  }
+  out.push(akt.trim());
+  return out;
+}
+
 // Kontrollwert-Tabelle aus einer Notiz lesen (für die Sofort-Prüfung)
 export function kontrollenAus(rumpf) {
   const zeilen = rumpf.replace(/\r\n?/g, '\n').split('\n');
@@ -212,7 +228,7 @@ export function kontrollenAus(rumpf) {
   if (start < 0) return [];
   const liste = [];
   for (let i = start + 2; i < zeilen.length && /^\s*\|/.test(zeilen[i]); i++) {
-    const c = zeilen[i].trim().replace(/^\||\|$/g, '').split('|').map(s => s.trim());
+    const c = zellenTeilen(zeilen[i]);
     if (c.length >= 4 && /^K\d+$/i.test(c[0])) {
       liste.push({ id: c[0].toUpperCase(), was: c[1], soll: c[2].replace(/`/g, ''), toleranz: c[3].replace(/`/g, '') });
     }

@@ -21,7 +21,7 @@ weiter: L27
 > Zeichenliste bauen, K1 und K2 prüfen.
 
 ## Wozu?
-Dein Mini-GPT liest und schreibt Text. Intern sieht es nur Nummern: „Faust“ wird zu fünf Zahlen. Der Tokenizer ist die Brücke. Wir nehmen einzelne Zeichen als Token, das ist am einfachsten. Große Modelle nutzen Wortstücke (BPE, L48).
+Dein Mini-GPT liest und schreibt Text. Intern sieht es nur Nummern: „Faust“ wird zu fünf Zahlen. Der Tokenizer ist die Brücke. Wir nehmen einzelne Zeichen als Token, das ist am einfachsten. Große Modelle nutzen Wortstücke (BPE, L49).
 
 > [!vorhersage] Vorhersage (2 Min)
 > Wie viele verschiedene Zeichen stecken im Faust-Text? Denk an große und kleine Buchstaben, Umlaute, ß, Satzzeichen, Leerzeichen, Zeilenumbruch. Schätz eine Zahl.

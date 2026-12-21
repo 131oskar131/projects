@@ -1,0 +1,107 @@
+---
+kurs: KI von Null
+id: L36
+titel: Residuals
+modul: 8
+modulname: Transformer
+art: lektion
+aufgabe: kaputt machen
+minuten: 20
+kurzversion: K1
+mathe: ja
+weiter: L37
+---
+
+# L36 Residuals
+
+> [!info] Mission
+> Ein tiefes Netz verschluckt seinen Gradienten. Du misst das an 30 Schichten und rettest es mit einem einzigen Plus.
+
+> [!kurz]- ⚡ 5-Minuten-Version
+> Nur den Turm ohne Umgehung bauen und K1 messen.
+
+## Wozu?
+Jede Schicht multipliziert den Gradienten mit ihrer Ableitung (Kettenregel, L07). Sind die Faktoren kleiner als 1, schrumpft er Schicht für Schicht. Die frühen Schichten lernen dann nichts mehr. Die Rettung: h_neu = h + f(h). Rückwärts lässt das Plus den Gradienten ungebremst durch. Wie eine Direktleitung neben einer langen Kette von Proxys: Selbst wenn jeder Proxy dämpft, kommt über die Direktleitung alles an. Eingeführt wurde das 2015 mit ResNet.
+
+> [!vorhersage] Vorhersage (1 Min)
+> 30 Schichten, jede dämpft ein wenig. Wie groß ist der Gradient am Eingang ohne Umgehung: etwa 1, etwa 0.01 oder kleiner als 0.000001?
+
+## Formel
+```formel
+ohne Umgehung:  h_neu = tanh(h · W)              mit Umgehung:  h_neu = h + tanh(h · W)
+rückwärts:      dz = (dh_neu ⊙ (1 − y²)) · Wᵀ    mit y = tanh(h · W), denn tanh' = 1 − tanh²
+                ohne: dh = dz                    mit: dh = dh_neu + dz
+```
+Rechenbeispiel mit Zahlen statt Matrizen, jede Schicht hat die Ableitung 0.1: Ohne Umgehung bleibt 0.1³⁰ = 1e-30. Mit Umgehung ist jeder Faktor 1 + 0.1, also 1.1³⁰ ≈ 17.
+
+> [!todo] ▶ Tu das: Kopfrechnen (1 Min)
+> Rechne 0.5¹⁰ und 0.5³⁰ mit dem Taschenrechner. Wie viele Nullen nach dem Komma?
+
+## Bild
+```bild
+ ohne:  x ──▶ [tanh] ──▶ [tanh] ──▶ … 30 × … ──▶ Ausgang      Gradient: 4 → 2.3 → … → 0.0000000025
+ mit:   x ──┬─▶ [tanh] ──(+)──┬─▶ [tanh] ──(+)── … ──▶ Ausgang
+            └───────────────┘  └───────────────┘              Gradient: 4 → 4.8 → … → 16
+```
+
+## Aufgabe
+Baue in `l36_tief.py` einen Turm aus 30 tanh-Schichten, nur mit NumPy. Daten: `rng = np.random.default_rng(0)`, dann `x = rng.normal(0, 1, (1, 16))`, danach die 30 Matrizen wie in der ersten Syntax-Zeile unten.
+
+> [!todo] ▶ Tu das: Vorwärts (4 Min)
+> Rechne den Turm vorwärts, einmal ohne und einmal mit Umgehung. Drucke jeweils `np.abs(h).mean()` am Ende. Was fällt dir auf?
+
+Rückwärts startest du mit d = Einsen der Form (1, 16). Am Ende misst du `math.log10(np.linalg.norm(d))`.
+
+Syntax (nicht die Lösung):
+```python
+Ws = [rng.normal(0, 1, (16, 16)) * 0.125 for _ in range(30)]   # Liste mit 30 Matrizen
+for W, y in zip(reversed(Ws), reversed(ys)): pass                # rückwärts durch zwei Listen
+math.log10(np.linalg.norm(d))                                     # Größenordnung der Länge
+```
+
+> [!todo] ▶ Tu das: Kaputt machen (6 Min)
+> Rechne rückwärts. **K1:** Messung ohne Umgehung. **K2:** dieselbe Messung mit Umgehung, vorwärts und rückwärts.
+
+Jetzt wird es kürzer: Starte neu mit Seed 0, ziehe x und nur 10 Matrizen.
+- **K3:** die Messung ohne Umgehung bei 10 Schichten.
+
+> [!todo] ▶ Tu das: Tiefe ändern (3 Min)
+> K3 messen. Wie viele Zehnerstellen verliert der Gradient pro 10 Schichten ungefähr?
+
+## Hinweise
+> [!tip]- Stufe 1 · Tipp
+> Speichere vorwärts jedes y in einer Liste. Rückwärts brauchst du y für tanh' = 1 − y² und W zum Transponieren.
+
+> [!example]- Stufe 2 · Ansatz
+> Vorwärts: `y = np.tanh(h @ W)`, dann `h = h + y` (mit) oder `h = y` (ohne). Rückwärts: `dz = (d * (1 - y**2)) @ W.T`, dann `d = d + dz` (mit) oder `d = dz` (ohne).
+
+> [!abstract]- Stufe 3 · Pseudocode
+> ```text
+> h = x;  ys = leere liste
+> für jedes W in Ws:  y = tanh(h @ W);  ys anhängen;  h = h + y (mit) oder y (ohne)
+> d = einsen(1, 16)
+> für W, y rückwärts:  dz = (d * (1 − y²)) @ Wᵀ;  d = d + dz (mit) oder dz (ohne)
+> K = log10(länge von d)
+> ```
+
+## Kontrollwerte
+| Kontrolle | Bedeutung | Sollwert | Toleranz |
+|---|---|---|---|
+| K1 | log10 Gradient, 30 Schichten ohne | -8.60 | ± 0.02 |
+| K2 | log10 Gradient, 30 Schichten mit | 1.21 | ± 0.02 |
+| K3 | log10 Gradient, 10 Schichten ohne | -2.11 | ± 0.02 |
+
+> [!todo] ▶ Prüfen (1 Min)
+> Ausgabe in den Prüfstand. Ohne Umgehung kommen am Eingang ein paar Milliardstel an, mit Umgehung etwa 16. Dein Transformer bekommt darum zwei Pluszeichen pro Block.
+
+> [!bug]- Pannenhilfe
+> - **K2 ist etwa −15.3:** Das Plus steht nur vorwärts. Rückwärts fehlt `d = d + dz`.
+> - **K2 ist etwa 1.94:** tanh' fehlt. Rückwärts gehört `(1 - y**2)` dazu.
+> - **K3 weicht ab:** Neuer Generator mit Seed 0, erst x, dann genau 10 Matrizen.
+> - **`math domain error`:** Die Länge ist 0. Prüf, ob d überhaupt Werte bekommt.
+
+> [!nebenquest]- Nebenquest: Größer starten
+> Nimm 0.25 statt 0.125 als Faktor für die Matrizen. Ohne Umgehung liegt K1 dann bei etwa 0, der Gradient überlebt. Gute Initialisierung hilft also auch, ist aber ein Balanceakt wie in L23. Das Plus wirkt dagegen immer.
+
+## Hier geht es weiter
+Du hast alle Bauteile. In [[L37 Transformer-Block]] setzt du sie zu einem echten Transformer-Block zusammen.
