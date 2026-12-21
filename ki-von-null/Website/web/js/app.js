@@ -628,7 +628,7 @@ async function zeigeEinstellungen() {
     const zeile = x => `<tr><td>${esc(x.name)}</td><td>${(x.bytes / 1000).toFixed(1)} KB</td><td><code>${esc(x.sha256.slice(0, 12))}…</code></td><td>${new Date(x.geaendert * 1000).toLocaleString('de-DE')}</td></tr>`;
     document.getElementById('modelle').innerHTML = `
       <h3>Mac: ${esc(m.mac_ordner || 'KI von Null/modelle')}</h3>
-      ${m.mac.length ? `<div class="tabelle-wrap"><table><thead><tr><th>Datei</th><th>Größe</th><th>SHA-256</th><th>Geändert</th></tr></thead><tbody>${m.mac.map(zeile).join('')}</tbody></table></div>` : '<p class="hinweis-zeile">Noch kein Modell gespeichert. Das kommt in L43.</p>'}
+      ${m.mac.length ? `<div class="tabelle-wrap"><table><thead><tr><th>Datei</th><th>Größe</th><th>SHA-256</th><th>Geändert</th></tr></thead><tbody>${m.mac.map(zeile).join('')}</tbody></table></div>` : '<p class="hinweis-zeile">Noch kein Modell gespeichert. Das passiert in L39.</p>'}
       <h3>Time Capsule: ${esc(m.timecapsule_ordner || 'nicht eingestellt')}</h3>
       ${m.timecapsule_erreichbar ? (m.timecapsule.length ? `<div class="tabelle-wrap"><table><thead><tr><th>Datei</th><th>Größe</th><th>SHA-256</th><th>Geändert</th></tr></thead><tbody>${m.timecapsule.map(zeile).join('')}</tbody></table></div>` : '<p class="hinweis-zeile">Ordner erreichbar, aber noch keine .npz-Datei darin.</p>') : '<p class="hinweis-zeile">Nicht erreichbar. Ist die Time Capsule verbunden? Siehe L45 und KI Pannenhilfe.</p>'}`;
   };

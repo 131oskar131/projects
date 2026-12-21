@@ -75,7 +75,7 @@ export function pruefe(kontrolle, eingabe, alleEingaben = {}) {
   }
 
   // Bereich a … b
-  const ber = soll.match(/^([-+\d.e]+)\s*(?:…|\.\.\.)\s*([-+\d.e]+)$/i);
+  const ber = soll.match(/^([-\u2212+\d.e]+)\s*(?:…|\.\.\.)\s*([-\u2212+\d.e]+)$/i);
   if (ber && zahl(ber[1]) !== null && zahl(ber[2]) !== null) {
     const v = zahl(roh);
     if (v === null) return { ok: false, hinweis: 'Erwarte eine Zahl.' };

@@ -1,0 +1,98 @@
+---
+kurs: KI von Null
+id: B9
+titel: Dein Text
+modul: 9
+modulname: Mini-GPT
+art: boss
+aufgabe: bauen
+minuten: 25
+kurzversion: K1
+mathe: nein
+weiter: L43
+---
+
+# B9 Dein Text
+
+> [!boss] Bosskampf
+> Dein GPT setzt deinen eigenen Text fort. Du baust ein Programm, das nach einem Anfang fragt und weiterschreibt. Dann trittst du gegen die Website an: Rechnet sie mit deiner Datei Zeichen für Zeichen dasselbe wie dein Python?
+
+> [!kurz]- ⚡ 5-Minuten-Version
+> Nur `b9_fortsetzen.py` bauen, einen Satz eingeben und K1 prüfen.
+
+## Wozu?
+Das ist das Ziel des ganzen Kurses: Eine KI, die du selbst gebaut und trainiert hast, schreibt deinen Text weiter. Die Website rechnet dabei mit deinen gespeicherten Gewichten, in JavaScript statt Python. Stimmen beide Zeichen für Zeichen überein, ist bewiesen: Die Datei enthält wirklich deine KI.
+
+> [!vorhersage] Vorhersage (1 Min)
+> Du gibst „Der Hacker öffnete das Terminal und“ ein. Dein GPT kennt nur Faust. Wie schreibt es weiter?
+
+## Bild
+```bild
+ dein Anfang ──▶ kodiere ──▶ GPT ──▶ verteilung (T, Top-k) ──▶ ziehen ──▶ anhängen ──┐
+                                ▲                                                  │
+                                └──────────────────── 300-mal ◀────────────────────┘
+```
+
+## Aufgabe
+Schreib `b9_fortsetzen.py`: Modell laden wie in L40, Anfang mit `input` abfragen, 300 Zeichen mit T = 0.8 und top_k = 10 erzeugen, ausgeben. Nimm `np.random.default_rng()` ohne Zahl, dann kommt jedes Mal ein anderer Text. Für K2 kopierst du `val_verlust` und die Zeilen, die `va` bauen, aus `l39_training.py` in dein Skript.
+
+Syntax (nicht die Lösung):
+```python
+anfang = input("Dein Anfang: ")        # wartet auf deine Eingabe im Terminal
+print(len("Hallo"))                    # 5
+```
+
+> [!todo] ▶ Tu das: Dein Programm (8 Min)
+> Bau es und starte es dreimal mit verschiedenen Anfängen. **K1:** Länge des ganzen Texts minus Länge deines Anfangs.
+
+- **K2:** Validierungsverlust des geladenen Modells, mit `val_verlust` aus L39.
+
+> [!todo] ▶ Tu das: Echtheitsbeweis (3 Min)
+> Miss K2. Er muss zu K1 aus L39 passen, sonst hast du ein anderes Modell geladen.
+
+Jetzt das Duell. In Python: 40 Zeichen nach „FAUST:“ plus Zeilenumbruch, mit top_k = 1, also gierig. Auf der Website unten: Modell „Mein Modell auf dem Mac: mini_gpt.npz“, Häkchen bei „Gierig“, Anfangstext „FAUST:“ plus Zeilenumbruch, Länge 40.
+- **K3:** 1, wenn beide Texte gleich sind, sonst 0.
+
+> [!todo] ▶ Tu das: Duell (6 Min)
+> Vergleich die 40 neuen Zeichen beider Texte, Zeichen für Zeichen.
+
+> [!interaktiv] textgen
+> Auf der Website trittst du hier gegen dein Python an: http://127.0.0.1:1337/#/l/B9
+
+## Hinweise
+> [!tip]- Stufe 1 · Tipp
+> Alles ist schon da: Laden aus L40, `generiere` und `stichprobe` aus L40 und L41, `val_verlust` aus L39. Dieses Programm klebt nur zusammen.
+
+> [!example]- Stufe 2 · Ansatz
+> `ids = generiere(p, kodiere(anfang, stoi), 300, 2, 4, 64, 0.8, 10, rng)`, dann `dekodiere(ids, itos)`. Für das Duell dasselbe mit „FAUST:\n“, 40 und top_k = 1.
+
+> [!abstract]- Stufe 3 · Pseudocode
+> ```text
+> daten = lade modell;  p = alle arrays;  stoi, itos aus daten["vocab"]
+> anfang = input(...);  text = dekodiere(generiere(p, kodiere(anfang), 300, 2, 4, 64, 0.8, 10, rng));  drucke text
+> K1 = länge(text) − länge(anfang);  K2 = val_verlust(p)
+> duell = dekodiere(generiere(p, kodiere("FAUST:\n"), 40, 2, 4, 64, 1.0, 1, rng));  drucke duell
+> ```
+
+## Kontrollwerte
+| Kontrolle | Bedeutung | Sollwert | Toleranz |
+|---|---|---|---|
+| K1 | neue Zeichen | 300 | exakt |
+| K2 | Validierungsverlust des geladenen Modells | 1.70 … 1.85 | Bereich |
+| K3 | Python und Website gleich | 1 | exakt |
+
+> [!todo] ▶ Prüfen (1 Min)
+> Ausgabe in den Prüfstand. In einem Referenzlauf wurde aus dem Hacker-Satz „… und schleich sie ein.“ und danach sprach Mephistopheles. Dein GPT schreibt Faust, egal womit du anfängst: Es kann nur, was es gelesen hat.
+
+> [!bug]- Pannenhilfe
+> - **K1 ist 300 plus deine Länge:** Du ziehst die Länge des Anfangs nicht ab.
+> - **K3 ist 0, die Texte beginnen verschieden:** Prüf auf der Website das Modell. Steht dort „Demo-Modell“, wähle „Mein Modell auf dem Mac: mini_gpt.npz“.
+> - **K3 ist 0, die Website rechnet Unsinn:** Fehlt `n_head` in deiner Datei, nimmt die Website 1 Kopf statt 4. Speichere wie in L39.
+> - **Dein Modell fehlt in der Auswahl:** Die Datei muss in `KI von Null/modelle/` liegen, „gpt“ im Namen tragen und auf `.npz` enden. Lade die Seite neu.
+> - **Das Skript trainiert plötzlich minutenlang:** Du hast `import l39_training` geschrieben. Das startet das Training neu. Kopier nur `val_verlust` und die Datenzeilen.
+
+> [!nebenquest]- Nebenquest: Gesprächsschleife
+> Bau eine Schleife: Das Programm fragt immer wieder nach einem Anfang, bis du „ende“ eingibst. Probier Sprechernamen wie „MEPHISTOPHELES:“ als Anfang.
+
+## Hier geht es weiter
+Boss besiegt, dein GPT schreibt. In [[L43 Speichern]] lernst du, was in der Modelldatei steckt und wie du sie klein und sicher machst.
