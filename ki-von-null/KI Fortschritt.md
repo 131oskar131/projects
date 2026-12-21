@@ -35,7 +35,7 @@ Dein Rang hängt an den gewonnenen Bosskämpfen:
 
 ## M0 Boot · 55 Minuten
 - [ ] [[L00 Systemstart]] · 15 Min · bauen
-- [ ] [[L01 Werkbank]] · 20 Min · bauen
+- [ ] [[L01 Werkbank]] · 20 Min · vorhersagen
 - [ ] [[B0 Zugangscode]] · 20 Min · fehler jagen · Bosskampf
 
 ## M1 NumPy · 110 Minuten

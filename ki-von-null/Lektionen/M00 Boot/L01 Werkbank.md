@@ -5,7 +5,7 @@ titel: Werkbank
 modul: 0
 modulname: Boot
 art: lektion
-aufgabe: bauen
+aufgabe: vorhersagen
 minuten: 20
 kurzversion: K1
 mathe: nein
@@ -15,11 +15,11 @@ weiter: B0
 # L01 Werkbank
 
 > [!info] Mission
-> Dein erstes Kursprogramm rechnet drei Zahlen aus und lässt den Prüfstand grün leuchten.
+> Du sagst voraus, welche drei Zahlen dein erstes Kursprogramm druckt. Dann baust du es, und der Prüfstand leuchtet grün.
 
 > [!kurz]- ⚡ 5-Minuten-Version
 > 1. Doppelklick auf `Website/Terminal hier.command`.
-> 2. Datei `l01_werkbank.py` anlegen, nur K1 ausrechnen und drucken.
+> 2. K1 im Kopf vorhersagen, dann Datei `l01_werkbank.py` anlegen, nur K1 ausrechnen und drucken.
 > 3. Ausgabe in den Prüfstand kopieren.
 
 ## Wozu?
@@ -44,6 +44,9 @@ Das Programm importiert NumPy und druckt drei Kontrollzeilen:
 - **K2:** die Anzahl der Einträge einer Nullmatrix mit 3 Zeilen und 4 Spalten.
 - **K3:** die Hauptversion von NumPy, als Zahl.
 
+> [!vorhersage] Vorhersage (1 Min)
+> Bevor du tippst: Welche drei Zahlen wird dein Programm drucken? K1 schaffst du mit dem kleinen Gauß im Kopf, K3 darfst du raten. Schreib alle drei auf einen Zettel.
+
 So sieht die Syntax aus (nicht die Lösung):
 ```python
 import numpy as np
@@ -52,7 +55,7 @@ print("K9", a.max())       # so sieht eine Kontrollzeile aus
 ```
 
 > [!todo] ▶ Tu das: Bauen (10 Min)
-> Schreib das Programm. Starte es mit `python3 l01_werkbank.py`. Drei Zeilen erscheinen.
+> Schreib das Programm. Starte es mit `python3 l01_werkbank.py`. Drei Zeilen erscheinen. Vergleich sie mit deinem Zettel.
 
 ## Hinweise
 > [!tip]- Stufe 1 · Tipp
