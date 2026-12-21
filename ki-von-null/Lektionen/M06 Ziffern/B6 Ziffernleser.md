@@ -67,7 +67,7 @@ Dann speichern: alle vier Arrays als `float32` unter genau den Namen `W1`, `b1`,
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
 > rng = default_rng(0); p = mlp_init(rng, [784, 128, 10])
-> trainiere(p, Xtr, ytr, rng, 3, 0.001, adam)
+> trainiere(p, Xtr, ytr, rng, 3, 0.001, adam=True)
 > K3 = genauigkeit(validierung);  K1 = genauigkeit(test)
 > np.savez("../modelle/ziffern.npz", jedes array von p als float32 unter seinem namen)
 > K2 = anzahl bytes der datei / 1000

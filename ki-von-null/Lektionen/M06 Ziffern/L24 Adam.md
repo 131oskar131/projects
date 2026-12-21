@@ -39,6 +39,9 @@ m = 0.4   v = 0.016   m̂ = 0.4 / 0.1 = 4   v̂ = 0.016 / 0.001 = 16
 Schritt = lr · 4 / √16 = lr · 1
 ```
 
+> [!warum]- Was sind m und v, und warum die Korrektur?
+> lr ist die Lernrate, in L15 hieß sie η. m ist ein gleitender Mittelwert der Gradienten g, v einer von g². Jeder neue Gradient zählt mit (1 − β), die alten werden mit β schwächer. Am Start sind m und v gleich 0 und darum zu klein: Nach t Schritten summieren sich die Gewichte nur zu 1 − βᵗ. Die Division durch 1 − βᵗ gleicht das aus. Bei t = 1 ist m̂ genau g, siehe Rechenbeispiel. Ergebnis: Jedes Gewicht macht Schritte der Größe etwa lr, egal wie groß sein Gradient ist.
+
 > [!vorhersage] Vorhersage (2 Min)
 > Auf der Schüssel aus L15 ist der Gradient am Start (−6, 20). Wie weit bewegt der erste Adam-Schritt mit lr = 0.1 jedes der beiden Gewichte, und in welche Richtung?
 

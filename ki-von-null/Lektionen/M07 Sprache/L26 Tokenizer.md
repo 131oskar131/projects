@@ -29,7 +29,7 @@ Dein Mini-GPT liest und schreibt Text. Intern sieht es nur Nummern: „Faust“ 
 ## Bild
 ```bild
  "Faust"  ──kodiere──▶  [18, 39, 59, 57, 58]  ──dekodiere──▶  "Faust"
- Zeichenliste (sortiert):  "\n", " ", "!", … , "a", "b", … , "ä", "ö", "ü", "ß"
+ Zeichenliste (sortiert):  "\n", " ", "!", … , "a", "b", … , "z", "Ä", "Ö", "Ü", "ß", "ä", "ö", "ü"
  Nummer = Platz in der sortierten Liste
 ```
 
@@ -51,8 +51,8 @@ d.get("z", 99)                               # 99, weil "z" fehlt
 
 In `l26_token.py`: Lies `faust.txt` und nimm die ersten 90 % als Training (wie in L12). Baue den Tokenizer nur aus dem Training.
 - **K1:** Anzahl der Zeichen. **K2:** Nummer von `"a"`. **K3:** `kodiere("Faust", stoi)`.
-- **K4:** Ergibt `dekodiere(kodiere("Hallo Welt!"))` wieder genau den Text? 1 oder 0.
-- **K5:** `repr(dekodiere(kodiere("Hack3r")))`. **K6:** Nummer des Zeilenumbruchs `"\n"`.
+- **K4:** Ergibt `dekodiere(kodiere("Hallo Welt!", stoi), itos)` wieder genau den Text? 1 oder 0.
+- **K5:** `repr(dekodiere(kodiere("Hack3r", stoi), itos))`. **K6:** Nummer des Zeilenumbruchs `"\n"`.
 
 > [!todo] ▶ Tu das: Testen (4 Min)
 > Drucke K1 bis K6. Stimmte deine Schätzung aus der Vorhersage?
@@ -85,7 +85,7 @@ In `l26_token.py`: Lies `faust.txt` und nimm die ersten 90 % als Training (wie i
 > Ausgabe in den Prüfstand. K5: Die 3 kommt im Faust nicht vor und wird zum Leerzeichen. Was der Tokenizer nicht kennt, kann das Modell nie schreiben.
 
 > [!bug]- Pannenhilfe
-> - **K1 ist 73 oder mehr:** Du hast den Tokenizer aus dem ganzen Text gebaut. Nur die ersten 90 %.
+> - **Tokenizer aus dem ganzen Text gebaut?** Nimm nur die ersten 90 % (`text[:n]`). K1 merkt diesen Fehler nicht: Hier hat auch der ganze Text genau 72 Zeichen. Bei anderen Texten wäre K1 größer.
 > - **`KeyError: '3'`:** `kodiere` nutzt `stoi[c]` statt `stoi.get(c, …)`.
 > - **K3 hat andere Zahlen:** Die Zeichenliste ist nicht sortiert. Ohne `sorted` ist die Reihenfolge zufällig.
 

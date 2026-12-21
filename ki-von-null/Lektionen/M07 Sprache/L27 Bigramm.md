@@ -37,6 +37,11 @@ Rechenbeispiel mit V = 3 Zeichen {a, q, u}: nach „q“ kam 9-mal „u“, nie 
 P(u | q) = (9 + 1) / (9 + 3) = 0.8333        P(a | q) = (0 + 1) / 12 = 0.0833
 ```
 
+> [!warum]- Was bedeuten P(b | a) und die Perplexität?
+> P(b | a) ist eine bedingte Wahrscheinlichkeit: b unter der Bedingung a. In der Schule schreibt man P_a(b).
+>
+> Perplexität = e^Verlust = e^(−(1/N) · Σ ln pᵢ) = (1/p₁ · 1/p₂ · … · 1/p_N)^(1/N), das geometrische Mittel der Kehrwerte. Gibt ein Modell jedem richtigen Zeichen p = 1/k, ist die Perplexität genau k: Es rät so gut, als würde es blind zwischen k Zeichen wählen.
+
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > Wie groß ist P(q | q) im Rechenbeispiel? Ergeben alle drei zusammen 1?
 

@@ -18,7 +18,7 @@ weiter: L23
 > Dein Netz aus B5, jetzt mit 128 versteckten Neuronen, lernt alle 50 000 Ziffern. In zwei Runden steigt es von Raten (10 %) auf über 94 % Treffer.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Netz anlegen, nur K1 (Verlust vor dem Training) prüfen.
+> Netz anlegen, nur K1 (Verlust vor dem Training) prüfen. Dann im Ziffern-Kasten unten eine Ziffer malen: So gut liest dein Netz nach dem Training.
 
 ## Wozu?
 Bisher hast du immer mit allen Daten auf einmal gerechnet. Bei 50 000 Bildern wäre jeder Schritt langsam. Darum nimmt man pro Schritt nur einen kleinen Stapel (Mini-Batch) von 64 Bildern. Einmal durch alle Daten heißt eine Epoche.

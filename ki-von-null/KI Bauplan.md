@@ -40,7 +40,7 @@ Deine `ki.py` beginnt mit `import numpy as np` und `import math`. Deine Skripte 
 | `mlp_verlust(p, X, y, mit_dx=False)` | `(verlust, g)`, mit `mit_dx=True` zusätzlich dx, den Gradienten nach X | [[L20 ReLU und Netz]], [[L56 Sicherheit]] |
 | `mlp_init(rng, groessen, art="he")` | dict mit W1, b1, W2, b2, …; art: `"he"`, `"null"` oder `"gross"` | [[B5 Gradienten-Prüfstand]], [[L23 Initialisierung]] |
 | `genauigkeit(p, X, y)` | Anteil richtig erkannter Bilder, zwischen 0 und 1 | [[L22 Ziffern-Netz]] |
-| `trainiere(p, X, y, rng, epochen, lr, batch=64, max_schritte=None)` | nichts, ändert p direkt | [[L22 Ziffern-Netz]] |
+| `trainiere(p, X, y, rng, epochen, lr, batch=64, max_schritte=None, adam=False)` | nichts, ändert p direkt | [[L22 Ziffern-Netz]], Schalter `adam` ab [[L24 Adam]] |
 | `adam_init(p)` | Zustand mit `t = 0` und Nullen-Arrays m und v je Name | [[L24 Adam]] |
 | `adam_schritt(p, g, zustand, lr)` | nichts, ändert p und den Zustand direkt | [[L24 Adam]] |
 

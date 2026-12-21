@@ -33,6 +33,14 @@ Rechenbeispiel:
 Schicht 1:  din = 784  ->  √(2/784) = 0.0505        Schicht 2:  din = 128  ->  √(2/128) = 0.125
 ```
 
+> [!warum]- Varianz-Regeln: Woher kommt √(2 / din)?
+> Drei Regeln für unabhängige Zufallszahlen:
+> - Var(X + Y) = Var(X) + Var(Y). Also hat eine Summe aus din gleichartigen Teilen die din-fache Varianz.
+> - Var(w · x) = Var(w) · E[x²], wenn E[w] = 0 ist. Damit gilt für z = Σ wᵢ·xᵢ: Var(z) = din · Var(w) · E[x²].
+> - ReLU lässt von einem um 0 symmetrischen z nur die positive Hälfte durch: E[relu(z)²] = Var(z) / 2.
+>
+> Die nächste Schicht bekommt also E[x²] = Var(z) / 2. Mit Var(w) = 2 / din wird Var(z) = din · (2 / din) · E[x²] = 2 · E[x²], und nach ReLU wieder E[x²]. Die Größe bleibt von Schicht zu Schicht gleich. Die Wurzel kommt daher, dass rng.normal eine Standardabweichung will, nicht die Varianz.
+
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > Welchen Faktor bekommt eine Schicht mit nur 2 Eingängen? Und eine mit 200?
 

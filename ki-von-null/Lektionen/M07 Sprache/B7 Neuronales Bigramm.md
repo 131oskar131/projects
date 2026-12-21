@@ -84,7 +84,8 @@ st = adam_init(p); adam_schritt(p, g, st, 0.01)
 > [!bug]- Pannenhilfe
 > - **K2 bleibt bei etwa 4.28:** Das Netz lernt nicht. Prüf, ob `adam_schritt` wirklich `p` ändert und ob x und y verschoben sind (`tr[ix + 1]`).
 > - **K2 ist deutlich unter 2.4:** Du misst auf dem Training statt auf der Validierung.
-> - **`IndexError: index 72 is out of bounds`:** `ix` darf höchstens `len(tr) - 2` sein, sonst gibt es kein nächstes Zeichen.
+> - **`IndexError: index 444996 is out of bounds for axis 0 with size 444996`:** `ix` ist zu groß. Es darf höchstens `len(tr) - 2` sein, sonst gibt es kein nächstes Zeichen.
+> - **`IndexError: index 72 is out of bounds`:** Eine Zeichennummer ist 72 oder größer, etwa weil E nur 72 Zeilen hat, du aber mit einem anderen Tokenizer kodiert hast. Nimm `stoi` aus L26.
 
 > [!nebenquest]- Nebenquest: Ähnliche Zeichen
 > Jetzt hast du gelernte Embeddings. Miss mit `np.linalg.norm` den Abstand von „a“ zu „e“ und von „a“ zu „!“. In der Referenz liegt „e“ fast doppelt so nah an „a“ wie „!“.
