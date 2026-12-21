@@ -21,13 +21,13 @@ weiter: L48
 > Vorhersage aufschreiben, dann nur K1 und K4 rechnen.
 
 ## Wozu?
-Ein RNN (Recurrent Neural Network) trägt einen Zustand h von Schritt zu Schritt. Jeder Schritt mischt die neue Eingabe mit dem alten h. Das Problem: Was am Anfang stand, verblasst mit jedem Schritt. Der Transformer von 2017 löst das mit Attention: Jede Stelle schaut direkt auf jede frühere, wie in L30.
+Ein RNN (Recurrent Neural Network) trägt einen Zustand h von Schritt zu Schritt und mischt ihn mit jeder neuen Eingabe. Das Problem: Was am Anfang stand, verblasst. Der Transformer (2017) löst das mit Attention: Jede Stelle schaut direkt auf jede frühere, wie in L30.
 
 ## Formel
 ```formel
-h_t = tanh(w_x · x_t + w_h · h_(t−1))          hier: w_x = 0.5,  w_h = 0.8,  h_0 = 0
+h_t = tanh(w_x · x_t + w_h · h_(t−1))
 ```
-Rechenbeispiel mit den Eingaben 2, 0: h_1 = tanh(0.5 · 2) = tanh(1) ≈ 0.7616. Dann h_2 = tanh(0.8 · 0.7616) = tanh(0.6093) ≈ 0.5436.
+Rechenbeispiel mit w_x = 0.5, w_h = 0.8, h_0 = 0 und den Eingaben 2, 0: h_1 = tanh(1) ≈ 0.7616, h_2 = tanh(0.8 · 0.7616) ≈ 0.5436.
 
 > [!vorhersage] Vorhersage (1 Min)
 > Eingabe: eine 1, danach nur Nullen. Wie viel ist nach 5 Schritten noch übrig? Nach wie vielen Schritten ist h kleiner als 0.01?
@@ -41,7 +41,7 @@ Rechenbeispiel mit den Eingaben 2, 0: h_1 = tanh(0.5 · 2) = tanh(1) ≈ 0.7616.
 ```
 
 ## Aufgabe
-In `l47_rnn.py`: Die Eingaben sind eine 1 und danach 39 Nullen. Rechne h Schritt für Schritt und sammle alle Werte in einer Liste.
+In `l47_rnn.py`: w_x = 0.5, w_h = 0.8, h_0 = 0. Die Eingaben sind eine 1 und danach 39 Nullen. Rechne h Schritt für Schritt und sammle alle Werte in einer Liste.
 - **K1:** h_1. **K2:** h_3. **K3:** h_5.
 - **K4:** Bei welchem Schritt ist h zum ersten Mal kleiner als 0.01? Der erste Schritt heißt 1.
 

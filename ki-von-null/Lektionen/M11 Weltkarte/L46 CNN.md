@@ -25,13 +25,13 @@ Dein Ziffern-Netz aus M6 sieht jedes Pixel einzeln. Verschiebst du die Ziffer um
 
 ## Bild
 ```bild
- Bild 6×6: links 0, rechts 1        Filter 3×3: senkrechte Kante
- 0 0 0 1 1 1                         -1  0  1
- 0 0 0 1 1 1                         -1  0  1
- 0 0 0 1 1 1                         -1  0  1
- 0 0 0 1 1 1
- 0 0 0 1 1 1          Filter wandert Schritt für Schritt ──▶ Ergebnis 4×4
- 0 0 0 1 1 1
+ Bild 6×6          Filter 3×3: senkrechte Kante
+ 000111            -1  0  1
+ 000111            -1  0  1
+ 000111            -1  0  1
+ 000111
+ 000111            wandert über das Bild ──▶ Ergebnis ?×?
+ 000111
 ```
 
 > [!todo] ▶ Tu das: Kopfrechnen (2 Min)
@@ -43,8 +43,11 @@ aus[i, j] = Σₐ Σ_b bild[i + a, j + b] · filter[a, b]          Ausgabegröß
 ```
 Rechenbeispiel: Ein 28×28-Bild mit einem 3×3-Filter ergibt 28 − 3 + 1 = 26, also 26×26 Werte.
 
+> [!vorhersage] Vorhersage (1 Min)
+> Der 3×3-Filter wandert über das 6×6-Bild. Wie viele Zeilen hat das Ergebnis? Und wo wird es groß?
+
 ## Aufgabe
-In `l46_cnn.py`: `img` ist 6×6 aus Nullen, die Spalten 3 bis 5 sind 1. `ker` ist der Filter aus dem Bild. Fülle mit einer Doppelschleife das Ergebnis `aus` (4×4).
+In `l46_cnn.py`: `img` ist 6×6 aus Nullen, die Spalten 3 bis 5 sind 1. `ker` ist der Filter aus dem Bild. Fülle mit einer Doppelschleife das Ergebnis `aus`, Größe nach der Formel.
 - **K1:** `aus[0, 1]`. **K2:** Summe von `aus`. **K3:** Anzahl der Zeilen von `aus`.
 - **K4:** Wie viele Gewichte hätte eine normale Schicht von 36 Eingängen auf 16 Ausgänge, ohne Bias? Der Filter hat 9.
 
