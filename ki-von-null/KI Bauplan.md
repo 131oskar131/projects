@@ -67,7 +67,7 @@ Deine `ki.py` beginnt mit `import numpy as np` und `import math`. Deine Skripte 
 | `layernorm_rueck(dy, cache)` | `(dx, dg, db)` | [[L35 LayerNorm]] |
 | `block_init(rng, d, pre, std=0.02)` | dict mit allen Namen eines Blocks, pre davor | [[L37 Transformer-Block]] |
 | `block_vor(x, p, pre, h)` | `(y, cache)` | [[L37 Transformer-Block]] |
-| `block_rueck(dy, cache, g, pre)` | dx; Gradienten landen in g | [[L37 Transformer-Block]] |
+| `block_rueck(dy, cache, g, pre)` | dx; Gradienten landen in g | [[B8 Transformer-Turm]] |
 | `gpt_init(rng, V, T, d, n_layer, std=0.02)` | dict mit allen Parametern | [[L38 Mini-GPT]] |
 | `gpt_vor(p, idx, n_layer, h)` | `(logits, cache)`; idx hat die Form (B, t) mit t ≤ T | [[L38 Mini-GPT]] |
 | `gpt_verlust(p, idx, ziel, n_layer, h)` | `(verlust, g)` | [[L38 Mini-GPT]] |

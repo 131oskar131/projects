@@ -18,7 +18,7 @@ weiter: L35
 > Attention ist blind für die Reihenfolge. Du beweist es, indem du zwei Zeichen vertauschst. Dann reparierst du es mit einem Vektor für jede Stelle.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur die Vertauschung ohne Position messen: K3.
+> Daten wie unter „Kaputt machen“. Nur die Vertauschung ohne Position messen: K3. Die Positionen kommen beim nächsten Mal dazu.
 
 ## Wozu?
 „Login fehlgeschlagen, dann Login erfolgreich“ ist ein Brute-Force-Muster. Umgekehrt ist es harmlos. Gleiche Einträge, andere Bedeutung. Attention mischt aber nur nach Ähnlichkeit: Für das letzte Zeichen ist egal, in welcher Reihenfolge die früheren stehen. Die Lösung: Zu jedem Zeichen-Vektor kommt ein Vektor für seine Stelle dazu. Dein GPT lernt diese Positions-Vektoren selbst, als Tabelle mit einer Zeile pro Stelle. Das Original von 2017 nahm feste Sinuswellen.
@@ -49,7 +49,7 @@ Rechne genauso mit `math.sin` und `math.cos` bei d = 4: **K1** ist PE(3, 1), als
 ```
 
 ## Aufgabe
-Daten: `rng = np.random.default_rng(1)`, dann `E = rng.normal(0, 1, (10, 4))`, dann p wie in L32 (Wq, Wk, Wv, Wo, bo), zuletzt `Pos = rng.normal(0, 1, (4, 4))`. Folgen: `s1 = [3, 7, 1, 5]` und `s2 = [7, 3, 1, 5]`, h = 2.
+Zwei Folgen mit denselben Zeichen, nur vertauscht. Ohne Position sieht die Attention am letzten Zeichen keinen Unterschied.
 
 Syntax (nicht die Lösung):
 ```python
@@ -59,6 +59,13 @@ np.abs(a - b).max()        # größter Unterschied
 ```
 
 > [!todo] ▶ Tu das: Kaputt machen (6 Min)
+> Daten in `l34_position.py`, genau in dieser Reihenfolge:
+> 1. `rng = np.random.default_rng(1)`
+> 2. `E = rng.normal(0, 1, (10, 4))`
+> 3. dict p wie in L32: Wq, Wk, Wv, Wo, je `rng.normal(0, 0.5, (4, 4))`, dazu `"bo": np.zeros(4)`
+> 4. `Pos = rng.normal(0, 1, (4, 4))`
+> 5. Folgen `s1 = [3, 7, 1, 5]` und `s2 = [7, 3, 1, 5]`, h = 2
+>
 > Schick beide Folgen ohne Position durch `mha_vor`. **K3:** größter Unterschied der Ausgaben am letzten Zeichen. Dann mit `E[s] + Pos`: **K4**, dieselbe Messung.
 
 ## Hinweise

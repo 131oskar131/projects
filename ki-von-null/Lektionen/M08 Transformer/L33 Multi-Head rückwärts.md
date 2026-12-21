@@ -6,7 +6,7 @@ modul: 8
 modulname: Transformer
 art: lektion
 aufgabe: bauen
-minuten: 15
+minuten: 22
 kurzversion: K1
 mathe: nein
 weiter: L34
@@ -15,10 +15,10 @@ weiter: L34
 # L33 Multi-Head rückwärts
 
 > [!info] Mission
-> Der Gradient soll durch alle Köpfe zurückfließen. Du baust `mha_rueck` nur aus Teilen, die du schon hast.
+> Der Gradient soll durch alle Köpfe zurückfließen. Du machst `linear_rueck` fit für 3D und baust dann `mha_rueck` nur aus Teilen, die du schon hast.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur den Wo-Teil rückwärts rechnen und K1 prüfen.
+> Nur das Werkbank-Upgrade bauen und K1 prüfen. `mha_rueck` kommt beim nächsten Mal.
 
 ## Wozu?
 Wq, Wk, Wv und Wo lernen nur mit Gradienten. Rückwärts gehst du jeden Vorwärts-Schritt in umgekehrter Reihenfolge. Der Trick: Teilen und Vereinen sortieren nur um, sie rechnen nichts. Darum ist Vereinen das Rückwärts von Teilen und Teilen das Rückwärts von Vereinen.
@@ -34,6 +34,19 @@ Wq, Wk, Wv und Wo lernen nur mit Gradienten. Rückwärts gehst du jeden Vorwärt
  rückwärts:  dx = Summe der drei Wege ◀── vereinen ◀── attention_rueck ◀── teilen ◀── dy
 ```
 
+> [!warum]- Warum die Summe?
+> f hängt über drei Wege von x ab: f(q(x), k(x), v(x)). Die Kettenregel mit mehreren Wegen sagt: Jeder Weg liefert seinen Beitrag, und die Beiträge addieren sich.
+> ```formel
+> df/dx = ∂f/∂q · dq/dx  +  ∂f/∂k · dk/dx  +  ∂f/∂v · dv/dx
+> ```
+> Kennst du schon als Produktregel: f(x) = x · x = g(x) · h(x) mit g = h = x. Weg über g gibt h, Weg über h gibt g, zusammen f'(x) = h + g = 2x.
+
+## Werkbank-Upgrade
+Ab jetzt sind Daten 3D. Vorwärts klappt `x @ W` schon. Rückwärts nicht: `x.T` dreht alle Achsen, und `sum(axis=0)` summiert nur über B. Mach `linear_vor` und `linear_rueck` darum flach: `x.reshape(-1, x.shape[-1])`, am Ende zurück in die alte Form.
+
+> [!todo] ▶ Tu das: Upgrade (4 Min)
+> `out, c = linear_vor(np.ones((2, 3, 4)), np.ones((4, 5)), np.zeros(5))`, dann `dx, dW, db = linear_rueck(np.ones((2, 3, 5)), c)`. Drucke **K1** `db[0]`. Lass danach `l20` noch einmal laufen: Die alten Werte müssen bleiben.
+
 ## Aufgabe
 Schreib in `ki.py` die Funktion `mha_rueck(dy, cache, g, pre)`. Sie bekommt den Cache aus `mha_vor`. Die Gradienten schreibt sie in das dict g unter `pre + "Wq"`, `pre + "Wk"`, `pre + "Wv"`, `pre + "Wo"` und `pre + "bo"`. Zurück gibt sie dx.
 
@@ -45,19 +58,19 @@ t = dict(p, x=x)           # Kopie von p plus Eintrag "x"
 ```
 
 > [!todo] ▶ Tu das: Bauen (6 Min)
-> Schreib `mha_rueck`. In `l33_mha_rueck.py`: x, p und cache wie bei K5 in L32, dann `g = {}` und `dx = mha_rueck(np.ones((1, 3, 4)), cache, g, "")`. Drucke **K1** `g["bo"][0]`, **K2** `dx[0, 2, 1]` und **K3** `g["Wq"][1, 2]`.
+> Schreib `mha_rueck`. In `l33_mha_rueck.py`: x, p und cache wie bei K4 in L32, dann `g = {}` und `dx = mha_rueck(np.ones((1, 3, 4)), cache, g, "")`. Drucke **K2** `g["bo"][0]`, **K3** `dx[0, 2, 1]` und **K4** `g["Wq"][1, 2]`.
 
-**K4, der Beweis:** `R = np.random.default_rng(5).normal(size=(1, 3, 4))`. Rechne `mha_rueck(R, cache, g, "")` und setz `g["x"] = dx`. Mit `t = dict(p, x=x)` und f = Summe von `mha_vor(t["x"], t, "", 2)[0] * R` prüft `grad_check` alle sechs Arrays auf einmal.
+**K5, der Beweis:** `R = np.random.default_rng(5).normal(size=(1, 3, 4))`. Rechne `mha_rueck(R, cache, g, "")` und setz `g["x"] = dx`. Mit `t = dict(p, x=x)` und f = Summe von `mha_vor(t["x"], t, "", 2)[0] * R` prüft `grad_check` alle sechs Arrays auf einmal.
 
 > [!todo] ▶ Tu das: Beweisen (3 Min)
-> K4 messen. Unter 1e-6? Dann lernen alle Köpfe richtig.
+> K5 messen. Unter 1e-6? Dann lernen alle Köpfe richtig.
 
 ## Hinweise
 > [!tip]- Stufe 1 · Tipp
-> Geh den Cache rückwärts durch: erst Wo, dann die Köpfe, dann Wq, Wk und Wv. Bei den Formen hilft: Was 4D ist, muss vereint werden, bevor es in `linear_rueck` geht.
+> Upgrade: In `linear_vor` x flach machen und die alte Form im Cache merken. In `linear_rueck` dout flach machen, rechnen, dx in die alte Form zurück. `mha_rueck`: Geh den Cache rückwärts durch: erst Wo, dann die Köpfe, dann Wq, Wk und Wv. Bei den Formen hilft: Was 4D ist, muss vereint werden, bevor es in `linear_rueck` geht.
 
 > [!example]- Stufe 2 · Ansatz
-> `linear_rueck(dy, co)` gibt do, dWo und dbo. do wird geteilt und geht in `attention_rueck`. Die drei Ergebnisse vereinst du und gibst sie je in `linear_rueck` mit cq, ck und cv. Die drei dx addierst du.
+> Upgrade: Die neue Ausgabeform ist `x.shape[:-1] + (W.shape[1],)`. `mha_rueck`: `linear_rueck(dy, co)` gibt do, dWo und dbo. do wird geteilt und geht in `attention_rueck`. Die drei Ergebnisse vereinst du und gibst sie je in `linear_rueck` mit cq, ck und cv. Die drei dx addierst du.
 
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
@@ -72,19 +85,21 @@ t = dict(p, x=x)           # Kopie von p plus Eintrag "x"
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|
-| K1 | Gradient von bo, Stelle 0 | 3.0 | ± 0.000001 |
-| K2 | `dx[0, 2, 1]` | 0.456554 | ± 0.000001 |
-| K3 | `g["Wq"][1, 2]` | -0.043124 | ± 0.000001 |
-| K4 | Gradientencheck, alle sechs Arrays | ≤ 1e-6 | Grenze |
+| K1 | `db[0]` aus dem 3D-Test | 6.0 | ± 0.000001 |
+| K2 | Gradient von bo, Stelle 0 | 3.0 | ± 0.000001 |
+| K3 | `dx[0, 2, 1]` | 0.456554 | ± 0.000001 |
+| K4 | `g["Wq"][1, 2]` | -0.043124 | ± 0.000001 |
+| K5 | Gradientencheck, alle sechs Arrays | ≤ 1e-6 | Grenze |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. K1 ist 3, weil bo bei allen drei Zeichen addiert wird: Jedes Zeichen gibt seinen Gradienten dazu.
+> Ausgabe in den Prüfstand. K1 ist 6, weil 2 · 3 = 6 Zeichen ihren Gradienten 1 zu db geben. K2 ist 3, weil bo bei allen drei Zeichen addiert wird: Jedes Zeichen gibt seinen Gradienten dazu.
 
 > [!bug]- Pannenhilfe
-> - **K4 ist etwa 1:** Du gibst nur einen der drei dx-Beiträge zurück. Es ist die Summe aller drei.
+> - **K1 ist ein ganzes Array `[2. 2. 2. 2. 2.]`:** `linear_rueck` summiert db nur über die erste Achse. Erst flach machen.
+> - **K5 ist etwa 1:** Du gibst nur einen der drei dx-Beiträge zurück. Es ist die Summe aller drei.
 > - **`too many values to unpack (expected 3)`:** Du hast `teile_koepfe` auf ein 4D-Array angewandt. Die Gradienten der Köpfe sind 4D und werden vereint.
-> - **K1 ist ein Array statt 3.0:** Dein `linear_rueck` ist noch nicht 3D-fähig. Siehe K4 in L32.
-> - **K2 weicht ab, K4 stimmt:** dy muss `np.ones((1, 3, 4))` sein und der Cache aus dem K5-Lauf von L32 stammen.
+> - **K2 ist ein Array statt 3.0:** Dein `linear_rueck` ist noch nicht 3D-fähig. Mach zuerst das Upgrade (K1).
+> - **K3 weicht ab, K5 stimmt:** dy muss `np.ones((1, 3, 4))` sein und der Cache aus dem K4-Lauf von L32 stammen.
 
 > [!nebenquest]- Nebenquest: Der nutzlose Key-Bias
 > Nimm q, k, v und R aus K4 von L31. Gib k einen Bias b (3 Zahlen) und miss mit `num_gradient` dessen Gradienten. Er ist genau 0: q · (k + b) addiert zu jeder Zeile von S dieselbe Zahl, und softmax bleibt gleich. Beim Key ist ein Bias also nutzlos. Bei Q und V lassen wir ihn der Einfachheit halber weg.

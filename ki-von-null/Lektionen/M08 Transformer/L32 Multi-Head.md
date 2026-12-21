@@ -6,7 +6,7 @@ modul: 8
 modulname: Transformer
 art: lektion
 aufgabe: fehler jagen
-minuten: 25
+minuten: 20
 kurzversion: K1, K2
 mathe: nein
 weiter: L33
@@ -51,15 +51,16 @@ a.transpose(0, 2, 1).shape           # (2, 4, 3): Achsen 1 und 2 getauscht
 
 Bei der Kollegen-Version steht in Kopf 1 an Stelle 0 der Wert [6, 7]. Das gehört zu Zeichen 1. Zeichen 0 sieht also die Zukunft, die Maske wird umgangen.
 
-Werkbank-Upgrade: Ab jetzt sind Daten 3D. Vorwärts klappt `x @ W` schon. Rückwärts nicht: `x.T` dreht alle Achsen, und `sum(axis=0)` summiert nur über B. Mach `linear_vor` und `linear_rueck` darum flach: `x.reshape(-1, x.shape[-1])`, am Ende zurück in die alte Form.
-
-> [!todo] ▶ Tu das: Upgrade (4 Min)
-> `out, c = linear_vor(np.ones((2, 3, 4)), np.ones((4, 5)), np.zeros(5))`, dann `dx, dW, db = linear_rueck(np.ones((2, 3, 5)), c)`. **K4:** `db[0]`. Lass danach `l20` noch einmal laufen: Die alten Werte müssen bleiben.
-
 Jetzt `mha_vor(x, p, pre, h)`: Q, K und V sind `linear_vor` mit `p[pre + "Wq"]` usw. und Bias 0.0. Dann teilen, `attention_vor`, vereinen, `linear_vor` mit `p[pre + "Wo"]` und `p[pre + "bo"]`. Rückgabe: `(y, cache)`. In den Cache gehören alle fünf Caches und h.
 
 > [!todo] ▶ Tu das: Multi-Head (7 Min)
-> `rng = np.random.default_rng(0)`, dann x mit `rng.normal(0, 1, (1, 3, 4))`. Danach das dict p: Wq, Wk, Wv, Wo in dieser Reihenfolge, je `rng.normal(0, 0.5, (4, 4))`, und `"bo": np.zeros(4)`. `y, cache = mha_vor(x, p, "", 2)`: **K5** `y.sum()`, **K6** `y[0, 2, 3]`.
+> Schreib `mha_vor`. In `l32_mha.py` die Daten genau in dieser Reihenfolge:
+> 1. `rng = np.random.default_rng(0)`
+> 2. x mit `rng.normal(0, 1, (1, 3, 4))`
+> 3. dict p: Wq, Wk, Wv, Wo, je `rng.normal(0, 0.5, (4, 4))`, dazu `"bo": np.zeros(4)`
+> 4. `y, cache = mha_vor(x, p, "", 2)`
+>
+> Drucke **K4** `y.sum()` und **K5** `y[0, 2, 3]`.
 
 > [!interaktiv] attention
 > Auf der Website schaltest du hier die Köpfe eines trainierten Mini-GPT durch. Schaut jeder Kopf woanders hin? http://127.0.0.1:1337/#/l/L32
@@ -69,7 +70,7 @@ Jetzt `mha_vor(x, p, pre, h)`: Q, K und V sind `linear_vor` mit `p[pre + "Wq"]` 
 > Erst die letzte Achse zerlegen: (B, T, h, d/h). Dann die Kopf-Achse vor die Zeit-Achse holen. `vereine_koepfe` macht beide Schritte rückwärts, in umgekehrter Reihenfolge.
 
 > [!example]- Stufe 2 · Ansatz
-> `teile_koepfe`: reshape auf (B, T, h, d // h), dann transpose so, dass die Kopf-Achse (Nummer 2) an Stelle 1 rückt. `vereine_koepfe`: wieder dieselben zwei Achsen tauschen, dann reshape auf (B, T, h · dh). Für `linear_vor`: Die neue Form ist `x.shape[:-1] + (W.shape[1],)`.
+> `teile_koepfe`: reshape auf (B, T, h, d // h), dann transpose so, dass die Kopf-Achse (Nummer 2) an Stelle 1 rückt. `vereine_koepfe`: wieder dieselben zwei Achsen tauschen, dann reshape auf (B, T, h · dh). Vorwärts klappt `linear_vor` mit 3D schon: `x @ W` rechnet für jedes Zeichen einzeln.
 
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
@@ -86,19 +87,17 @@ Jetzt `mha_vor(x, p, pre, h)`: Q, K und V sind `linear_vor` mit `p[pre + "Wq"]` 
 | K1 | Kopf 0, Zeichen 1, Zahl 1 | 5.0 | ± 0.000001 |
 | K2 | dieselbe Stelle, Kollegen-Version | 3.0 | ± 0.000001 |
 | K3 | hin und zurück identisch | 1 | exakt |
-| K4 | `db[0]` aus dem 3D-Test | 6.0 | ± 0.000001 |
-| K5 | `y.sum()` | 1.649752 | ± 0.000001 |
-| K6 | `y[0, 2, 3]` | -0.194094 | ± 0.000001 |
+| K4 | `y.sum()` | 1.649752 | ± 0.000001 |
+| K5 | `y[0, 2, 3]` | -0.194094 | ± 0.000001 |
 
 > [!todo] ▶ Prüfen (1 Min)
 > Ausgabe in den Prüfstand. K1 und K2 zeigen den Unterschied: Die Kollegen-Version mischt Zahlen verschiedener Zeichen in einen Kopf.
 
 > [!bug]- Pannenhilfe
-> - **K1 ist 3.0 oder K5 ist 0.701762:** Dein Teilen ist die Kollegen-Version. Das transpose fehlt.
+> - **K1 ist 3.0 oder K4 ist 0.701762:** Dein Teilen ist die Kollegen-Version. Das transpose fehlt.
 > - **K3 ist False:** `vereine_koepfe` muss erst transponieren und dann reshapen.
-> - **K4 ist ein ganzes Array `[2. 2. 2. 2. 2.]`:** `linear_rueck` summiert db nur über die erste Achse. Erst flach machen.
 > - **`cannot reshape array of size 12 into shape (1,3,3,1)`:** d muss durch h teilbar sein. 4 Zahlen lassen sich nicht auf 3 Köpfe verteilen.
-> - **K5 weicht ab, K1 bis K4 stimmen:** Prüf die Reihenfolge der Zufallszahlen: erst x, dann Wq, Wk, Wv, Wo.
+> - **K4 weicht ab, K1 bis K3 stimmen:** Prüf die Reihenfolge der Zufallszahlen: erst x, dann Wq, Wk, Wv, Wo.
 
 > [!nebenquest]- Nebenquest: Ein Kopf ist ein Spezialfall
 > Rechne `mha_vor` mit h = 1 und vergleiche mit `attention_vor(x @ Wq, x @ Wk, x @ Wv)`, danach mal Wo plus bo. Der größte Unterschied muss 0 sein.

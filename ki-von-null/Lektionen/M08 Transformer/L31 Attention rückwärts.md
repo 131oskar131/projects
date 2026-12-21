@@ -28,11 +28,21 @@ Gleich bekommen Query, Key und Value eigene lernbare Matrizen. Die lernen nur, w
 
 ## Formel
 ```formel
-vorwärts:   S = Q·Kᵀ·s        A = softmax(S)        out = A·V
+vorwärts:   S = s·Q·Kᵀ        A = softmax(S)        out = A·V            s = 1/√d
 rückwärts:  dV = Aᵀ·dout      dA = dout·Vᵀ
-            dS = A ⊙ (dA − Zeilensumme(dA ⊙ A)) · s           ⊙ = Eintrag mal Eintrag
-            dQ = dS·K         dK = dSᵀ·Q
+            dS = A ⊙ (dA − Zeilensumme(dA ⊙ A))           ⊙ = Eintrag mal Eintrag
+            dQ = s·dS·K       dK = s·dSᵀ·Q
 ```
+> [!warum]- Woher kommt die dS-Zeile?
+> Nimm eine Zeile a = softmax(u), also aⱼ = e^(uⱼ) / Σₖ e^(uₖ). Mit der Quotientenregel:
+> ```formel
+> ∂aⱼ/∂uᵢ = aⱼ · (δᵢⱼ − aᵢ)        δᵢⱼ = 1 für i = j, sonst 0
+> ```
+> Für i = j kommt aⱼ − aⱼ² heraus, für i ≠ j kommt −aⱼ · aᵢ heraus. Jetzt die Kettenregel über alle j:
+> ```formel
+> duᵢ = Σⱼ daⱼ · aⱼ · (δᵢⱼ − aᵢ) = aᵢ · daᵢ − aᵢ · Σⱼ daⱼ · aⱼ = aᵢ · (daᵢ − Σⱼ daⱼ · aⱼ)
+> ```
+> Für jede Zeile von S gleichzeitig ist das genau dS = A ⊙ (dA − Zeilensumme(dA ⊙ A)). Der Faktor s kommt erst danach: S = s · (Q·Kᵀ), also bekommen dQ und dK ein s.
 Rechenbeispiel mit A aus L30 und dout = lauter Einsen: dV[0, 0] ist die Summe der Spalte 0 von A.
 ```formel
 dV[0, 0] = 1 + 0.3302 + 0.2483 ≈ 1.5785
@@ -62,9 +72,14 @@ t = {"q": q, "k": k, "v": v}           # grad_check prüft jedes Array im dict
 > [!todo] ▶ Tu das: Bauen (8 Min)
 > Schreib `attention_rueck`. In `l31_rueck.py`: X und `cache` wie in L30, dann `dq, dk, dv = attention_rueck(np.ones((3, 2)), cache)`. Drucke **K1** `dv[0, 0]`, **K2** `dq[0, 0]` und **K3** `dq[2, 0]`.
 
-**K4, der Beweis:** `rng = np.random.default_rng(0)`, dann in dieser Reihenfolge q, k, v und R mit `rng.normal(size=(2, 4, 3))`. Steck q, k, v in das dict `t`. Die Testfunktion ist f = Summe von `out * R`. Prüf mit deinem `grad_check` aus L21.
+**K4, der Beweis:** Die Testfunktion ist f = Summe von `out * R`. Prüf mit deinem `grad_check` aus L21.
 
 > [!todo] ▶ Tu das: Beweisen (4 Min)
+> Daten in `l31_rueck.py`, genau in dieser Reihenfolge:
+> 1. `rng = np.random.default_rng(0)`
+> 2. q, k, v und R, jedes mit `rng.normal(size=(2, 4, 3))`
+> 3. q, k, v in das dict `t` stecken
+>
 > K4 messen. Unter 1e-6 heißt: Deine Attention ist lernfähig.
 
 ## Hinweise
@@ -72,15 +87,15 @@ t = {"q": q, "k": k, "v": v}           # grad_check prüft jedes Array im dict
 > Geh die Vorwärts-Zeilen von unten nach oben. Aus `out = A @ v` folgen dv und dA genau wie bei `linear_rueck`. Aus `S = q @ kᵀ` folgen dq und dk ebenso.
 
 > [!example]- Stufe 2 · Ansatz
-> Nach dv und dA kommt Softmax rückwärts mit der Formel, danach mal s. Für K4: `f = lambda: np.sum(attention_vor(t["q"], t["k"], t["v"])[0] * R)` und `g = {"q": dq, "k": dk, "v": dv}` aus `attention_rueck(R, cache)`.
+> Nach dv und dA kommt Softmax rückwärts mit der Formel. Das s kommt erst in dq und dk dazu. Für K4: `f = lambda: np.sum(attention_vor(t["q"], t["k"], t["v"])[0] * R)` und `g = {"q": dq, "k": dk, "v": dv}` aus `attention_rueck(R, cache)`.
 
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
 > funktion attention_rueck(dout, cache):
 >     q, k, v, A, s = cache                     (ᵀ heißt: letzte zwei achsen tauschen)
 >     dv = Aᵀ @ dout;   dA = dout @ vᵀ
->     dS = A * (dA − zeilensumme(dA * A)) * s
->     gib dS @ k, dSᵀ @ q, dv zurück
+>     dS = A * (dA − zeilensumme(dA * A))
+>     gib s * dS @ k,  s * dSᵀ @ q,  dv zurück
 > ```
 
 ## Kontrollwerte
@@ -96,12 +111,12 @@ t = {"q": q, "k": k, "v": v}           # grad_check prüft jedes Array im dict
 
 > [!bug]- Pannenhilfe
 > - **K3 ist 0.124994:** Das `* s` fehlt im Rückweg.
-> - **K4 ist etwa 1:** dK ohne Transponieren. Es heißt dSᵀ·Q, nicht dS·Q.
+> - **K4 ist etwa 1:** dK ohne Transponieren. Es heißt s·dSᵀ·Q, nicht s·dS·Q.
 > - **`matmul: Input operand 1 has a mismatch in its core dimension`:** Du hast `.T` bei einem 3D-Array benutzt. `.T` dreht alle Achsen um. Nimm `np.swapaxes(…, -1, -2)`.
 > - **K4 klappt nicht, K1 bis K3 aber schon:** Prüf, ob `f` wirklich `t["q"]`, `t["k"]` und `t["v"]` benutzt und nicht alte Variablen.
 
-> [!nebenquest]- Nebenquest: Softmax von Hand ableiten
-> Zeig für a = softmax(s): ∂aⱼ/∂sᵢ = aⱼ(δᵢⱼ − aᵢ). Daraus folgt die dS-Formel oben in zwei Zeilen. Mathe-LK reicht dafür völlig.
+> [!nebenquest]- Nebenquest: Die Zeilen von dS summieren sich zu 0
+> Zeig mit der Formel aus dem Warum-Kasten: Σᵢ duᵢ = 0. Tipp: Σᵢ aᵢ = 1. Prüf es dann mit `dS.sum(axis=-1)`. Bedeutung: Addierst du zu einer ganzen Zeile von S dieselbe Zahl, ändert sich nichts. Das brauchst du in L33 noch einmal.
 
 ## Hier geht es weiter
 Ein Kopf kann vorwärts und rückwärts. In [[L32 Multi-Head]] schauen mehrere Köpfe gleichzeitig, jeder auf etwas anderes.

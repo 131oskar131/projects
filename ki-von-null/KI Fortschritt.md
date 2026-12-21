@@ -90,12 +90,12 @@ Dein Rang hängt an den gewonnenen Bosskämpfen:
 ## M8 Transformer · 195 Minuten
 - [ ] [[L30 Attention]] · 25 Min · vorhersagen
 - [ ] [[L31 Attention rückwärts]] · 20 Min · bauen
-- [ ] [[L32 Multi-Head]] · 25 Min · fehler jagen
-- [ ] [[L33 Multi-Head rückwärts]] · 15 Min · bauen
+- [ ] [[L32 Multi-Head]] · 20 Min · fehler jagen
+- [ ] [[L33 Multi-Head rückwärts]] · 22 Min · bauen
 - [ ] [[L34 Position]] · 20 Min · kaputt machen
 - [ ] [[L35 LayerNorm]] · 20 Min · bauen
 - [ ] [[L36 Residuals]] · 20 Min · kaputt machen
-- [ ] [[L37 Transformer-Block]] · 25 Min · bauen
+- [ ] [[L37 Transformer-Block]] · 20 Min · bauen
 - [ ] [[B8 Transformer-Turm]] · 25 Min · fehler jagen · Bosskampf
 
 ## M9 Mini-GPT · 135 Minuten

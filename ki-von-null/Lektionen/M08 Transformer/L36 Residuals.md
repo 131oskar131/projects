@@ -18,7 +18,7 @@ weiter: L37
 > Ein tiefes Netz verschluckt seinen Gradienten. Du misst das an 30 Schichten und rettest es mit einem einzigen Plus.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur den Turm ohne Umgehung bauen und K1 messen.
+> Daten wie unter „Aufgabe“. Nur ohne Umgehung: vorwärts die y-Liste füllen, rückwärts `d` durchreichen, K1 drucken. Stufe 3 der Hinweise zeigt den Ablauf. Das Plus holst du beim nächsten Mal nach.
 
 ## Wozu?
 Jede Schicht multipliziert den Gradienten mit ihrer Ableitung (Kettenregel, L07). Sind die Faktoren kleiner als 1, schrumpft er Schicht für Schicht. Die frühen Schichten lernen dann nichts mehr. Die Rettung: h_neu = h + f(h). Rückwärts lässt das Plus den Gradienten ungebremst durch. Wie eine Direktleitung neben einer langen Kette von Proxys: Selbst wenn jeder Proxy dämpft, kommt über die Direktleitung alles an. Eingeführt wurde das 2015 mit ResNet.
@@ -28,10 +28,18 @@ Jede Schicht multipliziert den Gradienten mit ihrer Ableitung (Kettenregel, L07)
 
 ## Formel
 ```formel
+tanh(z) = (eᶻ − e⁻ᶻ) / (eᶻ + e⁻ᶻ)                liegt zwischen −1 und 1, in NumPy: np.tanh
 ohne Umgehung:  h_neu = tanh(h · W)              mit Umgehung:  h_neu = h + tanh(h · W)
 rückwärts:      dz = (dh_neu ⊙ (1 − y²)) · Wᵀ    mit y = tanh(h · W), denn tanh' = 1 − tanh²
                 ohne: dh = dz                    mit: dh = dh_neu + dz
 ```
+> [!warum]- Warum tanh' = 1 − tanh²?
+> Quotientenregel mit u = eᶻ − e⁻ᶻ und v = eᶻ + e⁻ᶻ. Es gilt u' = v und v' = u:
+> ```formel
+> tanh'(z) = (u'·v − u·v') / v² = (v² − u²) / v² = 1 − (u/v)² = 1 − tanh²(z)
+> ```
+> Wie bei σ in L07 brauchst du rückwärts also nur den Wert von vorwärts.
+
 Rechenbeispiel mit Zahlen statt Matrizen, jede Schicht hat die Ableitung 0.1: Ohne Umgehung bleibt 0.1³⁰ = 1e-30. Mit Umgehung ist jeder Faktor 1 + 0.1, also 1.1³⁰ ≈ 17.
 
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
@@ -41,7 +49,7 @@ Rechenbeispiel mit Zahlen statt Matrizen, jede Schicht hat die Ableitung 0.1: Oh
 ```bild
  ohne:  x ──▶ [tanh] ──▶ [tanh] ──▶ … 30 × … ──▶ Ausgang      Gradient: 4 → 2.3 → … → 0.0000000025
  mit:   x ──┬─▶ [tanh] ──(+)──┬─▶ [tanh] ──(+)── … ──▶ Ausgang
-            └───────────────┘  └───────────────┘              Gradient: 4 → 4.8 → … → 16
+            └───────────────┘  └───────────────┘              Gradient: 4 → 4.2 → … → 16
 ```
 
 ## Aufgabe
