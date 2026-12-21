@@ -60,7 +60,7 @@ In `l22_ziffern.py`: `rng = np.random.default_rng(0)`, `p = mlp_init(rng, [784, 
 > `mlp_verlust` liefert für einen Stapel Verlust und Gradienten. Mehr brauchst du nicht. Ändere die Arrays in `p` direkt.
 
 > [!example]- Stufe 2 · Ansatz
-> Für jeden Namen in `p`: `p[name] -= lr * g[name]`. So ändert sich das Array im Dictionary. Für `genauigkeit` reicht `mlp_vor` aus deiner `ki.py`, oder du rechnest die zwei Schichten direkt.
+> Für jeden Namen in `p`: `p[name] -= lr * g[name]`. So ändert sich das Array im Dictionary. Für `genauigkeit` rechnest du die zwei Schichten vorwärts wie in `mlp_verlust`, ohne Rückweg.
 
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text

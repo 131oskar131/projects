@@ -1,0 +1,95 @@
+---
+kurs: KI von Null
+art: seite
+titel: KI Pannenhilfe
+---
+# KI Pannenhilfe
+
+Etwas klemmt? Such hier die Überschrift, die passt, und geh die Schritte der Reihe nach durch. Jede Lektion hat zusätzlich unten ihre eigene Pannenhilfe für typische Fehler genau dieser Aufgabe.
+
+> [!tip] Erst atmen, dann lesen
+> Lies bei einer Fehlermeldung die **letzte** Zeile zuerst. Dort steht der Typ des Fehlers, etwa `ValueError`, und meist auch der Grund.
+
+## Port 1337 belegt
+Das Terminal meldet `FEHLER: Port 1337 ist von einem anderen Programm belegt.`
+1. Öffne im Browser `http://127.0.0.1:1337`. Siehst du die Level-Karte, läuft der Kurs-Server schon in einem anderen Fenster. Dann ist alles in Ordnung.
+2. Sonst tippe im Terminal `lsof -i :1337` und Enter. In der Spalte COMMAND steht das Programm, in der Spalte PID seine Nummer.
+3. Ist es ein altes Terminal-Fenster des Kurses: Schließ es. Ist es ein anderes Programm: Beende es normal, zum Beispiel über sein Menü.
+4. Nur wenn du sicher weißt, was es ist: `kill` und die PID, etwa `kill 12345`.
+5. Doppelklick auf `Website/Start.command`.
+
+Der Port bleibt immer 1337, denn der Prüfstand und alle Links der Notizen zeigen dorthin.
+
+## python3 fehlt
+`Start.command` meldet `python3 wurde nicht gefunden`, oder macOS zeigt das Fenster „Befehlszeilen-Entwicklerwerkzeuge erforderlich“.
+1. Entweder im Fenster auf „Installieren“ klicken. Das sind Apples Entwicklerwerkzeuge, ein großer Download.
+2. Oder bei knapper SSD den Installer von python.org nehmen.
+3. Danach das Terminal schließen und neu öffnen, dann `python3 --version` testen.
+4. Weiter mit Schritt 3 aus [[L00 Systemstart]]: die Kurs-Umgebung `~/.ki-venv` mit NumPy.
+
+## Die Website lädt nicht
+- Läuft der Server? Das Terminal-Fenster von `Start.command` muss offen bleiben, solange du lernst. Schließt du es, ist die Website weg.
+- Die Adresse ist genau `http://127.0.0.1:1337`. Der Server ist nur auf deinem Mac erreichbar, nicht von anderen Geräten.
+- „Start.command kann nicht geöffnet werden“: Rechtsklick auf die Datei, „Öffnen“, nochmal „Öffnen“. Ab macOS 15 unter Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“.
+- „Permission denied“: Im Terminal `chmod +x ` tippen, mit Leerzeichen am Ende, die Datei ins Fenster ziehen, Enter.
+
+## Die Website zeigt einen alten Stand
+Die Website lädt Notizen live neu, sobald du sie in Obsidian speicherst. Klappt das einmal nicht, lade die Seite mit ⌘R neu. Hilft das nicht, starte den Server neu: Terminal-Fenster schließen, `Start.command` doppelklicken. Dein Fortschritt bleibt erhalten.
+
+## Der Prüfstand bleibt rot
+- Kopiere die Zeilen genau so, wie dein Programm sie druckt: `K1 55`, eine Kontrolle pro Zeile.
+- Lies den Hinweis neben dem roten Feld. Er sagt, ob eine Zahl, ein Text oder ein Bereich erwartet wird.
+- Liegt dein Wert knapp daneben, prüfe Rundung und Datentyp: `float32` rechnet ungenauer als `float64`.
+- Stimmt ein ganzes Paket nicht, prüfe den Zufall: Gleicher Seed, aber andere Reihenfolge der Zufallszüge gibt andere Zahlen. Die Lektion nennt die Reihenfolge immer genau.
+- Steht als Sollwert ein Bereich wie `0.40 … 0.58`, hängt der Wert vom trainierten Modell ab. Dann zählt nur, dass du im Bereich landest.
+
+## ModuleNotFoundError
+- `No module named 'numpy'`: Dein Terminal nutzt nicht die Kurs-Umgebung. Öffne es mit `Website/Terminal hier.command` oder tippe `source ~/.ki-venv/bin/activate`. Vorn in der Zeile steht dann `(.ki-venv)`.
+- `No module named 'ki'`: `ki.py` muss im selben Ordner liegen wie dein Skript, also in `mein-code`. Prüf mit `pwd` und `ls`.
+
+## SyntaxError mit Anführungszeichen
+`SyntaxError: invalid character '“'` heißt: Dein Editor hat schöne Anführungszeichen gesetzt. Im Code gilt nur `"` oder `'`. In TextEdit: Einstellungen → „Intelligente Anführungszeichen“ aus, und Format → „In reinen Text umwandeln“.
+
+## Formen passen nicht
+`ValueError: matmul: Input operand 1 has a mismatch …` oder `operands could not be broadcast together with shapes …`:
+1. Druck vor der Zeile die Formen: `print(a.shape, b.shape)`.
+2. Bei `a @ b` muss die letzte Achse von a so lang sein wie die erste von b.
+3. Vergleich mit den Formen in der Lektion oder im [[KI Bauplan]].
+
+## nan oder inf
+- In `softmax`: Zieh vor `exp` das Maximum ab, wie in [[L17 Softmax]].
+- Im Log-Verlust: `log(0)` ist minus unendlich. Begrenze p wie in [[L14 Verlust messen]].
+- Im Training: Die Lernrate ist zu groß, der Verlust springt immer höher. Teil sie durch 10.
+
+## Mein Skript ist sehr langsam
+- Schleifen über einzelne Pixel oder Zeichen sind langsam. Rechne mit ganzen Arrays, wie in [[L03 Rechnen ohne Schleifen]].
+- Training dauert: Das GPT-Training aus [[L39 Training]] lief in der Referenz knapp 2 Minuten, auf einem Cloud-Rechner. Dein Mac kann schneller oder langsamer sein.
+- Der Mac wird zäh: Ein riesiges Zwischenergebnis frisst den Speicher, etwa `X / 255` für alle Bilder auf einmal. Rechne in Paketen.
+- Abbrechen kannst du jederzeit mit Ctrl+C im Terminal.
+
+## Mein Fortschritt ist weg
+Der Fortschritt liegt doppelt: im Browser und in `Website/fortschritt.json`. Beim Start gewinnt der neuere Stand.
+- Anderer Browser oder privates Fenster: Der Stand kommt trotzdem aus `fortschritt.json`, solange der Server läuft.
+- Zum Sichern: Seite Fortschritt → „Fortschritt als Datei sichern“. Zurückholen mit „Fortschritt aus Datei laden“.
+
+## Mein Modell erscheint nicht auf der Website
+- Die Datei muss in `KI von Null/modelle/` liegen oder im Ordner aus den Einstellungen.
+- Ein GPT braucht „gpt“ im Dateinamen, ein Ziffern-Modell „ziffer“, „mlp“ oder „mnist“.
+- Die Namen der Arrays müssen genau stimmen. Die Liste steht im [[KI Bauplan]].
+- Ein GPT braucht die vier Bauplan-Arrays `vocab`, `n_layer`, `n_head` und `block_size`. Speichere wie in [[L39 Training]].
+
+## Die Time Capsule ist nicht erreichbar
+1. Ist sie verbunden? Im Terminal `ls /Volumes`. Fehlt sie: Finder, ⌘K, `afp://Name.local`, bis macOS 26. Ab macOS 27 gibt es kein AFP mehr, dann `smb://Name.local` probieren. Details in [[L45 Time Capsule]].
+2. Fragt macOS, ob das Terminal auf ein Netzwerkvolume zugreifen darf: „Erlauben“ klicken. Ändern geht unter Systemeinstellungen → Datenschutz & Sicherheit → Dateien und Ordner.
+3. Stimmt der Pfad in den Einstellungen der Website? Ordner im Finder auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“.
+4. Klappt nichts davon: Plan B aus [[L45 Time Capsule]]. Die zweite Kopie kommt auf einen USB-Stick oder in iCloud Drive. Das Finale nimmt dann die Kopie auf dem Mac.
+
+## Der Gradientencheck schlägt fehl
+- Rechne beim Check mit `float64`, nicht mit `float32`.
+- Nimm h = 1e-5 wie in [[L08 Gradient]].
+- Prüfe Schicht für Schicht: erst `linear_rueck` allein wie in [[L19 Lineare Schicht]], dann das ganze Netz wie in [[L21 Gradientencheck]].
+
+## Ich komme bei einer Aufgabe nicht weiter
+1. Klapp die Hinweise auf, eine Stufe nach der anderen. Stufe 3 ist Pseudocode.
+2. Mach die ⚡ 5-Minuten-Version. Sie zählt auch als Fortschritt.
+3. Pause, Wasser, kurz bewegen. Danach liest sich die Aufgabe oft anders.
