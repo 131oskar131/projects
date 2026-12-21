@@ -23,10 +23,11 @@ weiter: B0
 > 3. Ausgabe in den Prüfstand kopieren.
 
 ## Wozu?
-So läuft jede Lektion: Du schreibst ein kleines Programm, es druckt Zeilen wie `K1 55`, du kopierst sie in den Prüfstand. Grün heißt: Deine Rechnung stimmt mit der echten Referenz überein.
+So läuft jede Lektion: Du schreibst ein kleines Programm, es druckt Zeilen wie `K7 42`, du kopierst sie in den Prüfstand. Grün heißt: Deine Rechnung stimmt mit der echten Referenz überein.
 
 > [!todo] ▶ Tu das: Terminal am richtigen Ort (1 Min)
 > Doppelklick auf `Website/Terminal hier.command`. Das Terminal steht dann in `KI von Null/mein-code` und nutzt deine Kurs-Umgebung. Vorn in der Zeile steht `(.ki-venv)`.
+> Meldet macOS „nicht geöffnet“: wie in L00 „Fertig“, dann Datenschutz & Sicherheit → „Dennoch öffnen“.
 
 ## Bild
 ```bild
@@ -84,6 +85,7 @@ print("K9", a.max())       # so sieht eine Kontrollzeile aus
 > [!bug]- Pannenhilfe
 > - **`ModuleNotFoundError: No module named 'numpy'`:** Das Terminal nutzt nicht deine Kurs-Umgebung. Öffne es über `Terminal hier.command` oder tippe `source ~/.ki-venv/bin/activate`.
 > - **`SyntaxError: invalid character '“'`:** Dein Editor macht schöne Anführungszeichen. TextEdit: Einstellungen → „Intelligente Anführungszeichen“ aus. Im Code nur `"` nutzen.
+> - **`Terminal hier.command` geht gar nicht auf:** Normales Terminal öffnen, `cd ` tippen (mit Leerzeichen), den Ordner `mein-code` ins Fenster ziehen, Enter. Dann `source ~/.ki-venv/bin/activate`.
 > - **`can't open file … l01_werkbank.py`:** Du stehst im falschen Ordner. `pwd` zeigt, wo du bist. Es muss auf `mein-code` enden.
 > - **K3 ist 1:** Deine NumPy ist alt. `python -m pip install --upgrade numpy` im Kurs-Terminal.
 

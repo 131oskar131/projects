@@ -25,8 +25,8 @@ Eine Netzschicht nimmt viele Eingaben, gewichtet jede und addiert. Für viele Be
 
 ## Formel
 ```formel
-C = A · B        C[i, j] = Σₖ A[i, k] · B[k, j]
-Formen:  (n × k) · (k × m)  =  (n × m)     die inneren k müssen gleich sein
+C = A · B        C[i, j] = Σₖ A[i, k] · B[k, j]      k läuft über die p inneren Einträge
+Formen:  (n × p) · (p × m)  =  (n × m)     die inneren p müssen gleich sein
 ```
 Rechenbeispiel:
 ```formel
@@ -93,7 +93,7 @@ M = np.array([[1, 0], [0, 1]])   # 2×2-Matrix
 > Ausgabe in den Prüfstand. Server 2 hat 30 fehlgeschlagene Logins: Dein Score hat ihn gefunden.
 
 > [!bug]- Pannenhilfe
-> - **`matmul: Input operand 1 has a mismatch in its core dimension 0 … (size 2 is different from 3)`:** Die inneren Größen passen nicht. Reihenfolge prüfen: `H @ w`, nicht `w @ H`.
+> - **`matmul: Input operand 1 has a mismatch in its core dimension 0 … (size 4 is different from 3)`:** Die inneren Größen passen nicht. Reihenfolge prüfen: `H @ w`, nicht `w @ H`.
 > - **K6 ist 2.6999999999999997:** Kommazahlen sind im Rechner nie ganz exakt. Der Prüfstand rechnet mit Toleranz, das ist grün.
 > - **`*` statt `@`:** `*` multipliziert Eintrag für Eintrag. Für das Matrixprodukt immer `@`.
 

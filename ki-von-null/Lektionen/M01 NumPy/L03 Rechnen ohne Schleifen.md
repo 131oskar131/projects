@@ -91,7 +91,8 @@ m[2, 5]                        # Zeile 2, Spalte 5
 
 > [!bug]- Pannenhilfe
 > - **`operands could not be broadcast together with shapes (7,24) (7,)`:** Genau das ist der Absturz aus K6. Von hinten verglichen: 24 gegen 7 passt nicht.
-> - **K4 falsch, aber kein Fehler:** Ohne `keepdims` hat der Höchstwert Form `(7,)` und es kracht, oder du hast über `axis=0` geteilt.
+> - **Absturz bei K4 mit `(7,24) (7,)`:** Ohne `keepdims=True` hat der Höchstwert die Form `(7,)`. Mit `keepdims=True` wird es `(7, 1)`, und das passt zu `(7, 24)`.
+> - **K4 falsch, aber kein Absturz:** Du hast über `axis=0` geteilt, also durch den Höchstwert jeder Stunde statt jedes Tages.
 > - **K5 positiv:** Du hast andersherum abgezogen.
 
 > [!nebenquest]- Nebenquest: Wochenende

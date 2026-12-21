@@ -6,7 +6,7 @@ modul: 0
 modulname: Boot
 art: boss
 aufgabe: fehler jagen
-minuten: 20
+minuten: 24
 kurzversion: K1, K2
 mathe: nein
 weiter: L02
@@ -46,15 +46,21 @@ Schreib `b0_zugang.py`. Es liest `../daten/faust.txt` als Text (Kodierung `utf-8
 Syntax (nicht die Lösung):
 ```python
 text = open("datei.txt", encoding="utf-8").read()
-"abcabc".count("bc")       # 2
+"abcabc".count("bc")                # 2
+for zeile in text.split("\n"):      # Zeile für Zeile durchgehen
 ```
 
-> [!todo] ▶ Tu das: Bauen und stoppen (10 Min)
+> [!todo] ▶ Tu das: Bauen und stoppen (8 Min)
 > Starte dein Programm mit Stoppuhr: `time python3 b0_zugang.py`. Der Wert hinter `real` ist K6 in Sekunden. Notiere nur die Sekunden, zum Beispiel `0.08` für `0m0.080s`.
+
+Ein Kollege zählt die Faust-Reden mit `text.count("FAUST")` und meldet 352. Zwei zu viel. Irgendwo steht „FAUST“, ohne dass eine Rede von Faust allein beginnt.
+
+> [!todo] ▶ Tu das: Fehler jagen (5 Min)
+> Rechne die 352 nach. Dann such die Zeilen, die „FAUST“ enthalten, aber nicht genau `FAUST:` sind. **K7:** der Text dieser Zeile.
 
 ## Hinweise
 > [!tip]- Stufe 1 · Tipp
-> Der Zeilenumbruch heißt in Python `"\n"`. Er gehört mit in den Suchtext, sonst zählst du auch Erwähnungen mitten im Satz.
+> Der Zeilenumbruch heißt in Python `"\n"`. Mit Doppelpunkt und Zeilenumbruch im Suchtext triffst du nur Zeilen, auf denen genau ein Name steht.
 
 > [!example]- Stufe 2 · Ansatz
 > `len(text)` zählt Zeichen. Für K4 und K5 suchst du jeweils den Namen plus Doppelpunkt plus `"\n"`.
@@ -65,6 +71,7 @@ text = open("datei.txt", encoding="utf-8").read()
 > K3 = länge von text
 > K4 = zähle "MEPHISTOPHELES:" + zeilenumbruch in text
 > K5 = zähle "FAUST:" + zeilenumbruch in text
+> für jede zeile im text: wenn "FAUST" in zeile und zeile ist nicht "FAUST:" -> K7 = zeile
 > ```
 
 ## Kontrollwerte
@@ -76,6 +83,7 @@ text = open("datei.txt", encoding="utf-8").read()
 | K4 | Reden von Mephisto | 444 | exakt |
 | K5 | Reden von Faust | 350 | exakt |
 | K6 | Laufzeit `real` in Sekunden | ≤ 5 | Grenze |
+| K7 | Zeile mit „FAUST“, die keine Faust-Rede ist | "HELENA, FAUST UND CHOR:" | exakt |
 
 > [!todo] ▶ Prüfen (1 Min)
 > Füg deine Ausgabe in den Prüfstand ein, K1, K2 und K6 tippst du von Hand. Alles grün? Boss besiegt.
@@ -84,7 +92,8 @@ text = open("datei.txt", encoding="utf-8").read()
 > - **K1 passt nicht:** Die Datei wurde verändert, vielleicht beim Öffnen in einem Editor gespeichert. Hol sie neu aus dem Kurs-ZIP. Nie Trainingsdaten von Hand bearbeiten.
 > - **`UnicodeDecodeError`:** `encoding="utf-8"` vergessen.
 > - **`FileNotFoundError`:** Der Pfad gilt ab `mein-code`. `../` heißt: einen Ordner nach oben.
-> - **K4 ist 445 oder mehr:** Du zählst ohne `"\n"` und erwischst Erwähnungen im Text.
+> - **K4 ist 445:** Du suchst ohne Doppelpunkt. Dann zählt `MEPHISTOPHELES UND DIE DREIE:` mit, eine gemeinsame Rede.
+> - **K7 erscheint zweimal:** Richtig, die Zeile steht zweimal im Text. Druck sie einmal.
 
 > [!nebenquest]- Nebenquest: Ein Zeichen ändern
 > Kopier `faust.txt` nach `mein-code/test.txt`, änder dort ein einziges Zeichen und bilde den Fingerabdruck. Wie viele der 64 Zeichen sind anders? Danach `test.txt` löschen.

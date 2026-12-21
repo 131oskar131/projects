@@ -88,7 +88,7 @@ round(3.14159, 2)         # 3.14
 > [!bug]- Pannenhilfe
 > - **`NameError: name 'np' is not defined`:** `import numpy as np` fehlt ganz oben.
 > - **K5 ist `np.float64(8.0417)`:** Das ist richtig, nur anders gedruckt. Der Prüfstand versteht beides.
-> - **K6 ist 6:** Du zählst „mindestens 10“ statt „mehr als 10“.
+> - **K6 ist 24:** Du hast `len(fehl > 10)` genommen. Das zählt alle Einträge, auch die `False`. Summier das True/False-Array stattdessen.
 
 > [!nebenquest]- Nebenquest: Nachtschicht
 > Wie viele Fehlversuche gab es zwischen 0 und 5 Uhr? Mit Slicing `fehl[0:6]` geht das in einer Zeile.

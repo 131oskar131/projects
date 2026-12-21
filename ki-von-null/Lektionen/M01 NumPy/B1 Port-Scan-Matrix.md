@@ -18,7 +18,7 @@ weiter: L06
 > Ein Port-Scan im Firmennetz hat 6 Server auf 8 Ports geprüft. Du baust daraus ein Risiko-Ranking, nur mit NumPy, ohne eine einzige Schleife beim Rechnen.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Matrix eintippen, K1 und K2 ausrechnen. Ranking später.
+> Matrix aus dem Kasten „Daten“ kopieren, K1 und K2 ausrechnen. Ranking später.
 
 ## Wozu?
 Hier kommt alles aus M1 zusammen: Arrays, Achsen, Matrixprodukt. Genau so sieht später eine Netzschicht aus, nur mit gelernten statt erfundenen Gewichten.
@@ -37,9 +37,15 @@ Hier kommt alles aus M1 zusammen: Arrays, Achsen, Matrixprodukt. Genau so sieht 
  Server 5 [0, 1, 0, 1,  1,  0,   0,   0]
 ```
 
-> [!todo] ▶ Tu das: Daten (4 Min)
-> Leg `b1_portscan.py` an. Tipp die Matrix aus dem Bild als `S = np.array([...])` mit 6 Zeilen ab (Zeile = Server, Spalte = Port, 1 = offen). Dazu:
+> [!todo] ▶ Tu das: Daten (1 Min)
+> Leg `b1_portscan.py` an und kopier diese Daten hinein. Zeile = Server, Spalte = Port, 1 = offen:
 > ```python
+> S = np.array([[0, 1, 0, 1, 1, 0, 0, 0],
+>               [1, 1, 1, 1, 0, 1, 1, 0],
+>               [0, 1, 0, 0, 0, 0, 0, 1],
+>               [0, 0, 0, 1, 1, 1, 0, 0],
+>               [1, 0, 1, 1, 1, 1, 1, 1],
+>               [0, 1, 0, 1, 1, 0, 0, 0]])
 > ports = np.array([21, 22, 23, 80, 443, 445, 3389, 8080])
 > risiko = np.array([3, 1, 5, 1, 0.5, 4, 4, 2])
 > ```
