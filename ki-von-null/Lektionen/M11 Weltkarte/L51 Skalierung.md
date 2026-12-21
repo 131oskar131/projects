@@ -75,7 +75,7 @@ Syntax (nicht die Lösung):
 | K5 | Fehlerfaktor des Kollegen | 64 | exakt |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. Dein GPT sah etwa das 1.36-Fache der Chinchilla-Menge, das passt. GPT-3 sah nur 1.7 Tokens pro Parameter: Nach Chinchilla hatte es viel zu wenig Daten für seine Größe.
+> Ausgabe in den Prüfstand. Dein GPT sah etwa das 1.36-Fache der Chinchilla-Menge. Aber Achtung: Das sind rund 7 Runden über denselben Faust-Text. Chinchilla rechnet mit frischen Tokens, Wiederholungen bringen weniger. GPT-3 sah nur 1.7 Tokens pro Parameter: Nach Chinchilla hatte es viel zu wenig Daten für seine Größe.
 
 > [!bug]- Pannenhilfe
 > - **K2 ist 0.7363:** Der Bruch ist umgedreht. Deine Tokens stehen oben.

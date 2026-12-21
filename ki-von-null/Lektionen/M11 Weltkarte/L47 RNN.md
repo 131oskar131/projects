@@ -25,7 +25,7 @@ Ein RNN (Recurrent Neural Network) trägt einen Zustand h von Schritt zu Schritt
 
 ## Formel
 ```formel
-h_t = tanh(w_x · x_t + w_h · h_(t−1))
+h_t = tanh(w_x · x_t + w_h · h_(t−1))          tanh (L36): Werte zwischen −1 und 1
 ```
 Rechenbeispiel mit w_x = 0.5, w_h = 0.8, h_0 = 0 und den Eingaben 2, 0: h_1 = tanh(1) ≈ 0.7616, h_2 = tanh(0.8 · 0.7616) ≈ 0.5436.
 

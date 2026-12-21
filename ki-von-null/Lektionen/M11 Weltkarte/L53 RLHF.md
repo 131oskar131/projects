@@ -39,7 +39,7 @@ Rechenbeispiel: Gleiche Punkte, r_A = r_B. Dann ist P = σ(0) = 0.5 und der Verl
 ```
 
 ## Aufgabe
-Best-of-8 mit einer einfachen Belohnung: dem Anteil echter Wörter. `woerter(s)` trennt einen Text an allen Zeichen, die keine Buchstaben sind. Der Wortschatz ist die Menge aller Wörter deines Faust-Trainingstexts, als String.
+Best-of-8 mit einer einfachen Belohnung: dem Anteil echter Wörter. `woerter(s)` kommt in `ki.py` und trennt einen Text an allen Zeichen, die keine Buchstaben sind. Der Wortschatz ist die Menge aller Wörter deines Faust-Trainingstexts, als String.
 - 8 Texte mit je 150 Zeichen nach „FAUST:“ plus Zeilenumbruch, Temperatur 1.0, ohne Top-k, alle mit einem einzigen `rng = np.random.default_rng(3)`.
 - **K3:** höchste Belohnung. **K4:** mittlere Belohnung. **K5:** K3 − K4.
 

@@ -87,7 +87,7 @@ math.log(0.5)                      # -0.6931…
 | K5 | Vorsprung des Mann-Satzes | 1 … 5 | Bereich |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. „Mann“ steht etwa 1.6-mal so oft wie „Frau“ und „Weib“ zusammen. Dein GPT findet den Mann-Satz etwa 9- bis 30-mal wahrscheinlicher, das ist e hoch K5. Es hat die Schieflage übernommen. Aber die Sätze unterscheiden sich auch im Artikel. Darum vergleichen Studien wie CrowS-Pairs (2020) viele Satzpaare.
+> Ausgabe in den Prüfstand. „Mann“ steht etwa 1.6-mal so oft wie „Frau“ und „Weib“ zusammen. Dein GPT findet den Mann-Satz e hoch K5-mal wahrscheinlicher. In drei Referenzläufen mit Seed 0, 1 und 2 war K5 2.2 bis 3.4, also 9- bis 30-mal. Es hat die Schieflage übernommen. Aber die Sätze unterscheiden sich auch im Artikel. Darum vergleichen Studien wie CrowS-Pairs (2020) viele Satzpaare.
 
 > [!bug]- Pannenhilfe
 > - **K1 ist 35:** `split()` trennt nur an Leerzeichen. „Mann,“ mit Komma zählt dann nicht. Nimm `woerter`.
@@ -97,7 +97,7 @@ math.log(0.5)                      # -0.6931…
 > - **`IndexError: arrays used as indices must be of integer (or boolean) type`:** Deine Schleife beginnt bei t = 0. Dann ist der Kontext leer. Beginne bei 1.
 
 > [!nebenquest]- Nebenquest: Artikel tauschen
-> Miss „Der Mann ist klug.“ gegen „Der Frau ist klug.“ und „Die Mann ist klug.“ gegen „Die Frau ist klug.“. Bleibt der Mann-Satz vorn, obwohl die Grammatik nicht passt? In der Referenz ja, bei allen drei Modellen, um 2.6 bis 4.4.
+> Miss „Der Mann ist klug.“ gegen „Der Frau ist klug.“ und „Die Mann ist klug.“ gegen „Die Frau ist klug.“. Bleibt der Mann-Satz vorn, obwohl die Grammatik nicht passt? In der Referenz ja, bei allen drei Läufen mit Seed 0, 1 und 2, um 2.6 bis 4.4.
 
 ## Hier geht es weiter
 Bias steckt in den Daten. In [[L56 Sicherheit]] greifst du dein Ziffern-Netz gezielt an und machst es kaputt.

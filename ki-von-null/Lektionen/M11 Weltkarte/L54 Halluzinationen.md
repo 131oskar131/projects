@@ -34,7 +34,7 @@ Ein Sprachmodell sagt das wahrscheinlichste nächste Token voraus, nicht das wah
 ```
 
 ## Aufgabe
-Schieb `woerter` aus L53 in deine `ki.py`, du brauchst sie auch in L55. In `l54_halluzinationen.py`: Modell laden wie in L52, Wortschatz wie in L53. Erzeuge für jedes T 2000 Zeichen nach einem Zeilenumbruch, ohne Top-k, jedes Mal mit einem frischen `np.random.default_rng(0)`. Zähle jedes Vorkommen, auch Wiederholungen.
+`woerter` steht seit L53 in deiner `ki.py`. In `l54_halluzinationen.py`: Modell laden wie in L52, Wortschatz wie in L53. Erzeuge für jede Temperatur 2000 Zeichen nach einem Zeilenumbruch, ohne Top-k, jedes Mal mit einem frischen `np.random.default_rng(0)`. Zähle jedes Vorkommen, auch Wiederholungen.
 - **K1:** Anteil erfundener Wörter bei Temperatur 0.5. **K2:** bei 1.0. **K3:** bei 1.5.
 
 Syntax (nicht die Lösung):
@@ -51,7 +51,7 @@ for T in (0.5, 1.0, 1.5):          # eine Schleife über drei Temperaturen
 > Ein Wort ist erfunden, wenn es nicht im Wortschatz steht. Der Anteil ist: erfundene Wörter geteilt durch alle Wörter des Texts.
 
 > [!example]- Stufe 2 · Ansatz
-> `w = woerter(text)`. Zähl die Wörter aus `w`, die nicht im Wortschatz stehen, und teile durch `len(w)`. Den rng erzeugst du in der Schleife über T jedes Mal neu, damit alle drei Texte mit demselben Zufall starten.
+> `w = woerter(text)`. Zähl die Wörter aus `w`, die nicht im Wortschatz stehen, und teile durch `len(w)`. Den rng erzeugst du in der Schleife über die Temperaturen jedes Mal neu, damit alle drei Texte mit demselben Zufall starten.
 
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text

@@ -37,26 +37,45 @@ Die KI rechnet immer auf dem Mac. Die Time Capsule ist nur eine Netzwerk-Festpla
 
 ## Aufgabe
 Apple hat AFP, das Protokoll der Time Capsule, in macOS 15.5 für veraltet erklärt und in macOS 27 entfernt. Ab Werk spricht die Time Capsule nur AFP und das alte SMB1.
-- **Fall A, bis macOS 26:** Finder, ⌘K, `afp://Name.local`. Den Namen zeigt der Finder unter „Netzwerk“. Melde dich mit dem Kennwort der Time Capsule an und wähle das Volume „Data“. Es erscheint als `/Volumes/Data`.
-- **Fall B, ab macOS 27:** AFP fehlt. Probier ⌘K mit `smb://Name.local`. Ob macOS 27 das alte SMB1 noch kann, ist ungetestet. Klappt es nicht, klapp unten Plan B auf.
+- **Fall A, bis macOS 26:** AFP klappt. Schritte im Kasten „Fall A“.
+- **Fall B, ab macOS 27:** AFP fehlt. Ein Versuch mit ⌘K und `smb://Name.local` kostet eine Minute, ob macOS 27 das alte SMB1 noch kann, ist ungetestet. Rechne gleich mit Plan B: ohne Time Capsule, in 5 Minuten fertig.
+
+> [!example]- Fall A: verbinden (bis macOS 26)
+> 1. Finder, Menü „Gehe zu“, „Netzwerk“ (⇧⌘K). Doppelklick auf deine Time Capsule.
+> 2. „Verbinden als …“ klicken, dann „Registrierter Benutzer“. Kennwort: das Kennwort der Time Capsule oder ihr eigenes Festplatten-Kennwort, je nachdem, was im AirPort-Dienstprogramm eingestellt ist. Lass das Kennwort im Schlüsselbund sichern, dann verbindet sich der Mac später ohne Nachfrage.
+> 3. Volume „Data“ wählen. Im Terminal prüfen: `mount | grep -i data`. Der Pfad steht hinter „on“, meist `/Volumes/Data`.
+> 4. Steht dort `/Volumes/Data-1`, hing noch eine alte Verbindung. Nimm genau den angezeigten Pfad.
+>
+> Kurzweg: ⌘K und `afp://Name.local`. Den Namen zeigt der Finder unter „Netzwerk“.
+
+> [!example]- Vor dem Update auf macOS 27
+> Öffne das AirPort-Dienstprogramm und schreib dir Name, Kennwörter und WLAN-Namen der Time Capsule auf, auf Papier oder in einen Passwort-Manager, nicht in Obsidian. Apple garantiert nicht, dass das Programm ab macOS 27 noch läuft, auf neu eingerichteten Macs fehlt es. Du kannst auch vorerst auf macOS 26 bleiben: Dann geht Fall A weiter, bis die Sicherheitsupdates für macOS 26 enden.
+
+> [!warning]- Plan B: ohne Time Capsule
+> Die Mac-Kopie bleibt in `modelle/`. Die zweite Kopie kommt an einen anderen Ort:
+> - **USB-Stick oder SSD (USB-C):** erscheint als `/Volumes/` plus Name, etwa `/Volumes/STICK/KI-Modelle`. Fragt macOS, ob Terminal auf Wechselvolumes zugreifen darf: „Erlauben“.
+> - **iCloud Drive:** Ordner `~/Library/Mobile Documents/com~apple~CloudDocs/KI-Modelle`. Ist in den iCloud-Einstellungen „Mac-Speicher optimieren“ an, kann macOS die Datei auslagern, weil deine SSD fast voll ist. Dann zeigt der Finder eine Wolke neben dem Namen. Die Datei kommt erst aus dem Netz zurück, ohne Internet nimmt die Website die Mac-Kopie.
+>
+> Danach weiter wie unten, nur mit deinem Ordner statt `/Volumes/Data/KI-Modelle`.
+
+> [!warning]- Plan C und D
+> - **Plan C, riskant und ungetestet:** Das Community-Projekt TimeCapsuleSMB installiert Samba 4 auf der Time Capsule. Dann klappt `smb://` auch ab macOS 27. Laut seiner Anleitung bleiben die Daten auf der Platte erhalten, aber die Apple-Einrichtung mit WLAN-Name und Kennwort kann zurückgesetzt werden. Installiert wird per Ethernet-Kabel. Ältere Modelle (Generation 1 bis 4) brauchen nach jedem Neustart der Time Capsule den Befehl `tcapsule activate`. Nur mit Datensicherung und auf eigene Gefahr.
+> - **Plan D:** ein anderes Netzlaufwerk mit SMB2 oder SMB3, etwa ein NAS.
 
 > [!todo] ▶ Tu das: Verbinden (5 Min)
-> Verbinde die Time Capsule nach deinem Fall. Prüf im Terminal mit `ls /Volumes`, ob sie da ist.
+> Fall A: Kasten „Fall A“. Fall B: einmal `smb://` versuchen, sonst Plan B. Plan B ist ab macOS 27 der Normalfall. Prüf im Terminal mit `mount | grep -i data` (Plan B: `ls /Volumes` oder der iCloud-Pfad), ob dein Ordner erreichbar ist.
 
-> [!warning]- Plan B, C und D, wenn die Time Capsule nicht erreichbar ist
-> - **Plan B, sicher:** Die Hauptkopie bleibt auf dem Mac in `modelle/`. Die zweite Kopie kommt auf einen USB-Stick oder in iCloud Drive. Die Website nimmt jeden Ordner, zum Beispiel `/Volumes/STICK/KI-Modelle`.
-> - **Plan C, riskant:** Das Community-Projekt TimeCapsuleSMB installiert Samba 4 auf der Time Capsule. Dann klappt `smb://` auch ab macOS 27. Laut seiner Anleitung kann sich das Gerät beim Installieren zurücksetzen. Nur mit Datensicherung und auf eigene Gefahr, ungetestet.
-> - **Plan D:** ein anderes Netzlaufwerk mit SMB2 oder SMB3, etwa ein NAS.
+Kopier sicher: erst unter einem Hilfsnamen, dann umbenennen. So sieht die Website nie eine halbe Datei, auch wenn das WLAN abbricht.
 
 Syntax (nicht die Lösung):
 ```bash
-mkdir -p /Volumes/Data/KI-Modelle        # Ordner anlegen, kein Fehler, falls es ihn schon gibt
-cp a.npz /Volumes/Data/KI-Modelle/       # Datei hineinkopieren
-shasum -a 256 a.npz                      # Fingerabdruck (SHA-256)
+mkdir -p /Volumes/Data/KI-Modelle                                      # Ordner anlegen, kein Fehler, falls es ihn schon gibt
+cp a.npz /Volumes/Data/KI-Modelle/a.npz.part                           # erst unter Hilfsnamen kopieren
+mv /Volumes/Data/KI-Modelle/a.npz.part /Volumes/Data/KI-Modelle/a.npz  # dann in einem Rutsch umbenennen
 ```
 
 > [!todo] ▶ Tu das: Archiv anlegen (8 Min)
-> Kopier `mini_gpt.npz` aus `modelle/` in den Ordner `KI-Modelle` auf der Time Capsule oder an deinen Plan-B-Ort. **K1:** die ersten 8 Zeichen des Hashes der Mac-Kopie. **K2:** dasselbe für die zweite Kopie.
+> Kopier `mini_gpt.npz` aus `modelle/` in den Ordner `KI-Modelle` auf der Time Capsule oder an deinen Plan-B-Ort. Miss mit `shasum -a 256 datei` den Fingerabdruck. **K1:** die ersten 8 Zeichen des Hashes der Mac-Kopie. **K2:** dasselbe für die zweite Kopie.
 
 > [!todo] ▶ Tu das: Website verbinden (3 Min)
 > Öffne auf der Website die Einstellungen und trag den Ordner ein, etwa `/Volumes/Data/KI-Modelle`. **K4:** 1, wenn unter „Gefundene Modelle“ beide Kopien mit gleichem SHA-256 stehen.
@@ -66,7 +85,7 @@ shasum -a 256 a.npz                      # Fingerabdruck (SHA-256)
 > Der Hash hängt nur von den Bytes ab, nicht von Ort, Name oder Datum. Gleiche Bytes, gleicher Hash.
 
 > [!example]- Stufe 2 · Ansatz
-> Fall A: Nach ⌘K liegt die Platte unter `/Volumes/Data`. Plan B: Ein USB-Stick erscheint als `/Volumes/` plus sein Name. Dann `mkdir -p`, `cp` und einmal `shasum` mit beiden Pfaden.
+> Fall A: Nach dem Verbinden liegt die Platte unter `/Volumes/Data` (siehe `mount`). Plan B: Ein USB-Stick erscheint als `/Volumes/` plus sein Name. Dann `mkdir -p`, `cp` auf den Hilfsnamen, `mv` und einmal `shasum` mit beiden Pfaden.
 
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
@@ -90,10 +109,14 @@ shasum -a 256 a.npz                      # Fingerabdruck (SHA-256)
 
 > [!bug]- Pannenhilfe
 > - **⌘K mit `afp://` meldet einen Fehler:** Ab macOS 27 fehlt AFP. Probier `smb://` oder nimm Plan B.
-> - **macOS fragt, ob Terminal auf ein Netzwerkvolume zugreifen darf:** Klick „Erlauben“, sonst sieht der Server die Time Capsule nicht. Ändern kannst du das später unter Systemeinstellungen, Datenschutz & Sicherheit, Dateien und Ordner.
-> - **K2 ist ungleich K1:** Die Kopie ist unvollständig, etwa weil das WLAN abbrach. Kopier nochmal und miss erneut.
+> - **macOS fragt, ob Terminal auf ein Netzwerkvolume oder Wechselvolume zugreifen darf:** Klick „Erlauben“, sonst sieht der Server den Ordner nicht. Ändern kannst du das später unter Systemeinstellungen, Datenschutz & Sicherheit, Dateien und Ordner, Terminal.
+> - **`Permission denied` beim Kopieren:** Du bist als Gast verbunden, Gäste dürfen oft nur lesen. Trennen und neu verbinden mit „Verbinden als …“ und „Registrierter Benutzer“.
+> - **Nach dem Ruhezustand ist die Time Capsule weg:** Einmal im Finder auf ihren Namen klicken oder ⌘K wiederholen. Mit gesichertem Kennwort geht das ohne Nachfrage. Die Website nimmt so lange die Mac-Kopie.
+> - **Finder hängt beim Verbinden:** Auswerfen-Symbol neben dem Namen der Time Capsule klicken oder im Terminal `diskutil unmount force /Volumes/Data`. Dann neu verbinden.
+> - **K2 ist ungleich K1:** Die Kopie ist unvollständig, etwa weil das WLAN abbrach. Kopier nochmal über den Hilfsnamen und miss erneut.
 > - **„Gespeichert, aber der Ordner ist gerade nicht erreichbar“:** Tippfehler im Pfad oder die Time Capsule ist getrennt. Pfad im Finder kopieren: Ordner auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“.
-> - **Die Platte heißt nicht „Data“:** Nimm den Namen aus dem Finder. Pfade mit Leerzeichen setzt du im Terminal in Anführungszeichen.
+> - **Die Platte heißt nicht „Data“ oder `/Volumes/Data-1`:** Nimm genau den Pfad aus `mount | grep -i data`. Pfade mit Leerzeichen setzt du im Terminal in Anführungszeichen.
+> - **Auf dem USB-Stick liegt zusätzlich `._mini_gpt.npz`:** macOS legt solche Begleitdateien auf Sticks an. Die Website überspringt sie, du kannst sie ignorieren.
 
 > [!nebenquest]- Nebenquest: Hash als Wachhund
 > Viele Projekte veröffentlichen zu ihren Downloads einen SHA-256-Wert. Miss den Hash einer heruntergeladenen Datei und vergleiche. So erkennst du kaputte oder manipulierte Downloads.

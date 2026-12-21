@@ -51,11 +51,11 @@ Jetzt dein Python. In `b10_finale.py` lädst du das Modell direkt von der Time C
 > [!todo] ▶ Tu das: Python gegen Website (8 Min)
 > Bau das Skript und vergleiche Zeichen für Zeichen mit dem Text im Finale.
 
-Der Ernstfall: Wirf die Time Capsule im Finder aus, mit dem Auswerfen-Symbol neben „Data“, bei Plan B den Stick. Warte etwa 5 Sekunden.
+Der Ernstfall: Wirf die Time Capsule im Finder aus, mit dem Auswerfen-Symbol neben ihrem Namen, oder im Terminal mit `diskutil unmount /Volumes/Data`. Bei Plan B wirfst du den Stick aus. Bei iCloud gibt es nichts auszuwerfen: Benenn den Ordner kurz um, etwa in `KI-Modelle-weg`. Warte etwa 5 Sekunden.
 - **K6:** Welche Kopie nimmt das Finale jetzt? Antworte mit „Mac“ oder „Time Capsule“.
 
 > [!todo] ▶ Tu das: Ausfall (3 Min)
-> K6 ablesen. Danach die Time Capsule wieder verbinden wie in L45.
+> K6 ablesen. Danach wieder verbinden wie in L45, bei iCloud den alten Namen zurückgeben.
 
 ## Hinweise
 > [!tip]- Stufe 1 · Tipp

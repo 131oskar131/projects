@@ -32,6 +32,13 @@ x_t = √ᾱ · x_0 + √(1 − ᾱ) · ε          ε: Rauschen aus der Normalv
 ```
 Rechenbeispiel: ᾱ = 0.64 heißt √0.64 = 0.8 vom Bild und √0.36 = 0.6 vom Rauschen.
 
+> [!warum]- Warum Wurzeln?
+> Die Varianz-Regeln aus L23: Var(a · X) = a² · Var(X), und bei unabhängigen X und Y gilt Var(X + Y) = Var(X) + Var(Y). Haben Bild und Rauschen beide die Varianz 1, dann ist
+> ```formel
+> Var(x_t) = (√ᾱ)² · 1 + (√(1 − ᾱ))² · 1 = ᾱ + 1 − ᾱ = 1
+> ```
+> Die Streuung bleibt bei jeder Rauschstärke gleich. Nur das Mischverhältnis ändert sich.
+
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > Wie viel vom Bild bleibt bei ᾱ = 0.5? Rechne √0.5. Das ist **K1**.
 
