@@ -302,6 +302,11 @@ def beobachte():
             geaendert = [k for k in set(neu) | set(alt) if neu.get(k) != alt.get(k)]
             # Modelle zuerst melden, sonst die erste geänderte Datei
             geaendert.sort(key=lambda k: 0 if k[0] == "modell" else 1)
+            if geaendert[0][0] == "modell":
+                # Frischer Blick aufs Laufwerk: Gemerkte Antworten zur Time Capsule sind jetzt
+                # veraltet. Sonst sähe die Seite nach der Rückkehr noch bis zu 5 s „nicht erreichbar“.
+                with _tc_sperre:
+                    _tc_cache.clear()
             art, pfad = geaendert[0]
             sende_ereignis(art, os.path.basename(pfad))
             alt = neu
