@@ -3,6 +3,7 @@ import { modellListe, lade, vergiss } from '../modelle.js';
 import { generator } from './textgen.js';
 import { gptVorwaerts, kodiere, argmax, dekodiere } from '../nn.js';
 import { esc } from '../md.js';
+import { naechstesBild } from './gemeinsam.js';
 
 const PROMPT = 'Habe nun, ach! ';
 
@@ -10,10 +11,15 @@ function waehle(liste) {
   return liste.find(m => m.name === 'mini_gpt.npz') || liste.find(m => /gpt/i.test(m.name)) || null;
 }
 
-function gierig(m, start, n) {
-  const ids = kodiere(m, start);
-  for (let i = 0; i < n; i++) ids.push(argmax(gptVorwaerts(m, ids).logits));
-  return dekodiere(m, ids.slice(kodiere(m, start).length));
+// Gierig fortsetzen. Nach spätestens 30 ms Rechnen kurz Luft holen, damit die Seite bedienbar bleibt.
+async function gierig(m, start, n, fortschritt = () => {}) {
+  const ids = kodiere(m, start), anfang = ids.length;
+  let seit = performance.now();
+  for (let i = 0; i < n; i++) {
+    ids.push(argmax(gptVorwaerts(m, ids).logits));
+    if (performance.now() - seit > 30) { fortschritt(i + 1); await naechstesBild(); seit = performance.now(); }
+  }
+  return dekodiere(m, ids.slice(anfang));
 }
 
 export async function mount(el) {
@@ -51,18 +57,22 @@ export async function mount(el) {
     const vk = el.querySelector('#fin-vergleich');
     vk.addEventListener('click', async () => {
       const box = el.querySelector('#fin-vergleich-aus');
-      box.innerHTML = '<p class="status-zeile">Lade beide Dateien und rechne …</p>';
+      box.innerHTML = '<p class="status-zeile" aria-live="polite">Lade beide Dateien …</p>';
+      const meldung = box.querySelector('p');
+      vk.disabled = true;
       try {
         const a = (await lade('tc:' + tc.name, 'gpt', true)).modell;
         const b = (await lade('mac:' + mac.name, 'gpt', true)).modell;
         const la = gptVorwaerts(a, kodiere(a, PROMPT)).logits, lb = gptVorwaerts(b, kodiere(b, PROMPT)).logits;
         let maxd = 0;
         for (let i = 0; i < la.length; i++) maxd = Math.max(maxd, Math.abs(la[i] - lb[i]));
-        const ta = gierig(a, PROMPT, 120), tb = gierig(b, PROMPT, 120);
+        const ta = await gierig(a, PROMPT, 120, n => { meldung.textContent = `Time Capsule: ${n} von 120 Zeichen …`; });
+        const tb = await gierig(b, PROMPT, 120, n => { meldung.textContent = `Mac: ${n} von 120 Zeichen …`; });
         box.innerHTML = `<div class="werte"><span>größte Abweichung der Logits: <b>${maxd}</b></span><span>Texte gleich: <b>${ta === tb ? 'ja ✓' : 'nein ✗'}</b></span></div>
           <div class="zweispaltig"><div><span class="hinweis-zeile">Time Capsule</span><div class="ausgabe-text"><span class="prompt">${esc(PROMPT)}</span>${esc(ta)}</div></div>
           <div><span class="hinweis-zeile">Mac</span><div class="ausgabe-text"><span class="prompt">${esc(PROMPT)}</span>${esc(tb)}</div></div></div>`;
       } catch (e) { box.innerHTML = `<p class="status-zeile fehler">${esc(e.message)}</p>`; }
+      vk.disabled = false;
     });
 
     const quelle = tc ? 'tc:' + tc.name : mac ? 'mac:' + mac.name : 'demo:mini_gpt.npz';

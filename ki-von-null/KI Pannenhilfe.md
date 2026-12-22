@@ -13,7 +13,7 @@ Etwas klemmt? Such hier die Überschrift, die passt, und geh die Schritte der Re
 ## Port 1337 belegt
 Das Terminal meldet `FEHLER: Port 1337 ist von einem anderen Programm belegt.`
 1. Öffne im Browser `http://127.0.0.1:1337`. Siehst du die Level-Karte, läuft der Kurs-Server schon in einem anderen Fenster. Dann ist alles in Ordnung.
-2. Sonst tippe im Terminal `lsof -i :1337` und Enter. In der Spalte COMMAND steht das Programm, in der Spalte PID seine Nummer.
+2. Sonst tippe im Terminal `lsof -nP -iTCP:1337 -sTCP:LISTEN` und Enter. In der Spalte COMMAND steht das Programm, in der Spalte PID seine Nummer.
 3. Ist es ein altes Terminal-Fenster des Kurses: Schließ es. Ist es ein anderes Programm: Beende es normal, zum Beispiel über sein Menü.
 4. Nur wenn du sicher weißt, was es ist: `kill` und die PID, etwa `kill 12345`.
 5. Doppelklick auf `Website/Start.command`.
@@ -25,19 +25,25 @@ Der Port bleibt immer 1337, denn der Prüfstand und alle Links der Notizen zeige
 1. Entweder im Fenster auf „Installieren“ klicken. Das sind Apples Entwicklerwerkzeuge, ein großer Download.
 2. Oder bei knapper SSD den Installer von python.org nehmen.
 3. Danach das Terminal schließen und neu öffnen, dann `python3 --version` testen.
+   Achtung: Auch ohne Python zeigt `which python3` oft `/usr/bin/python3`. Das ist dann nur ein Platzhalter von Apple, der das Installationsfenster öffnet. Ob Python wirklich da ist, zeigt erst `python3 --version`.
 4. Weiter mit Schritt 3 aus [[L00 Systemstart]]: die Kurs-Umgebung `~/.ki-venv` mit NumPy.
 
 ## Die Website lädt nicht
 - Läuft der Server? Das Terminal-Fenster von `Start.command` muss offen bleiben, solange du lernst. Schließt du es, ist die Website weg.
 - Die Adresse ist genau `http://127.0.0.1:1337`. Der Server ist nur auf deinem Mac erreichbar, nicht von anderen Geräten.
-- „Start.command kann nicht geöffnet werden“: Rechtsklick auf die Datei, „Öffnen“, nochmal „Öffnen“. Ab macOS 15 unter Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“.
+- „Start.command kann nicht geöffnet werden“ oder „Apple konnte nicht überprüfen …“:
+  1. Im Fenster „Fertig“ klicken, nicht „In den Papierkorb legen“.
+  2. Systemeinstellungen → Datenschutz & Sicherheit, ganz nach unten scrollen.
+  3. Bei „Start.command“ auf „Dennoch öffnen“ klicken und mit deinem Mac-Passwort bestätigen. Das brauchst du einmal pro `.command`-Datei.
+  4. Alternative im Terminal: `xattr -dr com.apple.quarantine ` mit Leerzeichen am Ende tippen, den Ordner „KI von Null“ ins Fenster ziehen, Enter.
+- „Terminal möchte auf Dateien in deinem Ordner Schreibtisch zugreifen“: „Erlauben“ klicken. Hast du abgelehnt, meldet Python `Operation not permitted`. Dann: Systemeinstellungen → Datenschutz & Sicherheit → Dateien und Ordner → Terminal → „Schreibtischordner“ einschalten.
 - „Permission denied“: Im Terminal `chmod +x ` tippen, mit Leerzeichen am Ende, die Datei ins Fenster ziehen, Enter.
 
 ## Die Website zeigt einen alten Stand
 Die Website lädt Notizen live neu, sobald du sie in Obsidian speicherst. Klappt das einmal nicht, lade die Seite mit ⌘R neu. Hilft das nicht, starte den Server neu: Terminal-Fenster schließen, `Start.command` doppelklicken. Dein Fortschritt bleibt erhalten.
 
 ## Der Prüfstand bleibt rot
-- Kopiere die Zeilen genau so, wie dein Programm sie druckt: `K1 55`, eine Kontrolle pro Zeile.
+- Kopiere die Zeilen genau so, wie dein Programm sie druckt: `K1 55`, eine Kontrolle pro Zeile. Die Zeile muss mit K und der Nummer beginnen. `K1: 55` und `K1 = 55` gehen auch, alles hinter `#` gilt als Kommentar.
 - Lies den Hinweis neben dem roten Feld. Er sagt, ob eine Zahl, ein Text oder ein Bereich erwartet wird.
 - Liegt dein Wert knapp daneben, prüfe Rundung und Datentyp: `float32` rechnet ungenauer als `float64`.
 - Stimmt ein ganzes Paket nicht, prüfe den Zufall: Gleicher Seed, aber andere Reihenfolge der Zufallszüge gibt andere Zahlen. Die Lektion nennt die Reihenfolge immer genau.
@@ -63,7 +69,7 @@ Die Website lädt Notizen live neu, sobald du sie in Obsidian speicherst. Klappt
 
 ## Mein Skript ist sehr langsam
 - Schleifen über einzelne Pixel oder Zeichen sind langsam. Rechne mit ganzen Arrays, wie in [[L03 Rechnen ohne Schleifen]].
-- Training dauert: Das GPT-Training aus [[L39 Training]] lief in der Referenz knapp 2 Minuten, auf einem Cloud-Rechner. Dein Mac kann schneller oder langsamer sein.
+- Training dauert: Das GPT-Training aus [[L39 Training]] lief in mehreren Testläufen etwa 2 bis 3 Minuten, auf einem Cloud-Rechner. Dein Mac kann schneller oder langsamer sein. Über 5 Minuten: abbrechen und 1000 Schritte nehmen, wie in der Pannenhilfe von L39.
 - Der Mac wird zäh: Ein riesiges Zwischenergebnis frisst den Speicher, etwa `X / 255` für alle Bilder auf einmal. Rechne in Paketen.
 - Abbrechen kannst du jederzeit mit Ctrl+C im Terminal.
 
@@ -79,10 +85,15 @@ Der Fortschritt liegt doppelt: im Browser und in `Website/fortschritt.json`. Bei
 - Ein GPT braucht die vier Bauplan-Arrays `vocab`, `n_layer`, `n_head` und `block_size`. Speichere wie in [[L39 Training]].
 
 ## Die Time Capsule ist nicht erreichbar
-1. Ist sie verbunden? Im Terminal `ls /Volumes`. Fehlt sie: Finder, ⌘K, `afp://Name.local`, bis macOS 26. Ab macOS 27 gibt es kein AFP mehr, dann `smb://Name.local` probieren. Details in [[L45 Time Capsule]].
-2. Fragt macOS, ob das Terminal auf ein Netzwerkvolume zugreifen darf: „Erlauben“ klicken. Ändern geht unter Systemeinstellungen → Datenschutz & Sicherheit → Dateien und Ordner.
-3. Stimmt der Pfad in den Einstellungen der Website? Ordner im Finder auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“.
-4. Klappt nichts davon: Plan B aus [[L45 Time Capsule]]. Die zweite Kopie kommt auf einen USB-Stick oder in iCloud Drive. Das Finale nimmt dann die Kopie auf dem Mac.
+Die Website nimmt in der Zwischenzeit automatisch die Kopie auf dem Mac. Du verlierst also nichts.
+1. Ist sie verbunden? Im Terminal `mount | grep -i data`. Der Pfad steht hinter „on“, etwa `/Volumes/Data` oder `/Volumes/Data-1`. Nimm genau diesen Pfad.
+2. Nicht verbunden: bis macOS 26 Finder → „Gehe zu“ → „Netzwerk“ (⇧⌘K), Time Capsule doppelklicken, „Verbinden als …“, „Registrierter Benutzer“. Ab macOS 27 gibt es kein AFP mehr, dann `smb://Name.local` probieren oder Plan B. Alles in [[L45 Time Capsule]].
+3. Nach dem Ruhezustand weg: einmal im Finder auf ihren Namen klicken. Hast du das Kennwort im Schlüsselbund gesichert, verbindet sie sich ohne Nachfrage.
+4. `Permission denied` beim Kopieren: Du bist als Gast verbunden. Trennen und als registrierter Benutzer neu verbinden.
+5. Der Finder hängt: Auswerfen-Symbol neben ihrem Namen oder `diskutil unmount force /Volumes/Data`, dann neu verbinden.
+6. Fragt macOS, ob das Terminal auf ein Netzwerkvolume zugreifen darf: „Erlauben“. Ändern geht unter Systemeinstellungen → Datenschutz & Sicherheit → Dateien und Ordner → Terminal.
+7. Stimmt der Pfad in den Einstellungen der Website? Ordner im Finder auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“.
+8. Plan B mit iCloud Drive: Zeigt der Finder eine Wolke neben `mini_gpt.npz`, hat macOS die Datei ausgelagert, weil die SSD voll ist. Sie kommt beim nächsten Zugriff aus dem Netz zurück, ohne Internet nimmt die Website die Mac-Kopie.
 
 ## Der Gradientencheck schlägt fehl
 - Rechne beim Check mit `float64`, nicht mit `float32`.
@@ -93,3 +104,4 @@ Der Fortschritt liegt doppelt: im Browser und in `Website/fortschritt.json`. Bei
 1. Klapp die Hinweise auf, eine Stufe nach der anderen. Stufe 3 ist Pseudocode.
 2. Mach die ⚡ 5-Minuten-Version. Sie zählt auch als Fortschritt.
 3. Pause, Wasser, kurz bewegen. Danach liest sich die Aufgabe oft anders.
+4. Immer noch fest? Der Notausgang unten in jeder Lektion: Frag Claude nach der Referenz für genau diese Lektion, tipp sie ab und markier die Lektion auf der Website als „Geliehen“. Später baust du sie noch einmal selbst.

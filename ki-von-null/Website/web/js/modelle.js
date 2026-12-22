@@ -1,6 +1,7 @@
 // Modelle laden: Demo (vom Kurs trainiert), Kopie auf dem Mac oder Kopie auf der Time Capsule.
 import { ladeNpz } from './npz.js';
 import { baueGPT, baueMLP } from './nn.js';
+import { esc } from './md.js';
 
 const cache = new Map();
 
@@ -27,7 +28,7 @@ export async function quellen(art) {
   const passt = n => (art === 'gpt' ? /gpt/i.test(n) : /ziffer|mlp|mnist/i.test(n));
   const q = [{ wert: art === 'gpt' ? 'demo:mini_gpt.npz' : 'demo:ziffern.npz', text: 'Demo-Modell (vom Kurs trainiert)' }];
   for (const m of liste.mac || []) if (passt(m.name)) q.push({ wert: 'mac:' + m.name, text: 'Mein Modell auf dem Mac: ' + m.name, info: m });
-  for (const m of liste.timecapsule || []) if (passt(m.name)) q.push({ wert: 'tc:' + m.name, text: 'Mein Modell auf der Time Capsule: ' + m.name, info: m });
+  for (const m of liste.timecapsule || []) if (passt(m.name)) q.push({ wert: 'tc:' + m.name, text: 'Mein Modell auf der zweiten Kopie (Time Capsule oder Plan B): ' + m.name, info: m });
   return q;
 }
 
@@ -52,7 +53,8 @@ window.addEventListener('modell-geaendert', () => vergiss());
 export async function fuelleAuswahl(select, art) {
   const alt = select.value || localStorage.getItem('kivn.modell.' + art) || '';
   const q = await quellen(art);
-  select.innerHTML = q.map(x => `<option value="${x.wert}">${x.text}</option>`).join('');
+  // Dateinamen kommen von der Festplatte: immer maskieren
+  select.innerHTML = q.map(x => `<option value="${esc(x.wert)}">${esc(x.text)}</option>`).join('');
   if (q.some(x => x.wert === alt)) select.value = alt;
   select.addEventListener('change', () => localStorage.setItem('kivn.modell.' + art, select.value), { once: false });
   return q;

@@ -3,6 +3,7 @@
 import { esc } from './md.js';
 
 const NS = 'http://www.w3.org/2000/svg';
+const STATUS_TEXT = { fertig: ', geschafft', kurz: ', nur Kurzversion', geliehen: ', geliehen' };
 
 function el(tag, attrs = {}, eltern) {
   const e = document.createElementNS(NS, tag);
@@ -77,18 +78,19 @@ export function zeichneKarte(rahmen, module, status, aktuelleId) {
   for (const l of reihe) {
     const p = pos.get(l.id);
     const st = status(l.id);
-    const klassen = ['knoten', l.art === 'boss' ? 'boss' : '', st === 'fertig' ? 'fertig' : '', st === 'kurz' ? 'kurz' : '', l.id === aktuelleId ? 'jetzt' : ''].filter(Boolean).join(' ');
-    const a = el('a', { href: '#/l/' + l.id, class: klassen, style: `animation-delay:${p.spalte * 70}ms`, 'aria-label': `${l.id} ${l.titel}${st === 'fertig' ? ', geschafft' : ''}` }, svg);
+    const klassen = ['knoten', l.art === 'boss' ? 'boss' : '', st, l.id === aktuelleId ? 'jetzt' : ''].filter(Boolean).join(' ');
+    const a = el('a', { href: '#/l/' + l.id, class: klassen, style: `animation-delay:${p.spalte * 70}ms`, 'aria-label': `${l.id} ${l.titel}${STATUS_TEXT[st] || ''}` }, svg);
     if (l.id === aktuelleId) {
       if (l.art === 'boss') el('polygon', { points: sechseck(p.x, p.y, 21), class: 'halo' }, a);
       else el('circle', { cx: p.x, cy: p.y, r: 19, class: 'halo' }, a);
     }
-    if (l.art === 'boss') el('polygon', { points: sechseck(p.x, p.y, 19) }, a);
-    else el('circle', { cx: p.x, cy: p.y, r: 16, ...(st === 'kurz' ? { 'stroke-dasharray': '4 3' } : {}) }, a);
+    const strich = st === 'kurz' ? { 'stroke-dasharray': '4 3' } : st === 'geliehen' ? { 'stroke-dasharray': '2 3' } : {};
+    if (l.art === 'boss') el('polygon', { points: sechseck(p.x, p.y, 19), ...strich }, a);
+    else el('circle', { cx: p.x, cy: p.y, r: 16, ...strich }, a);
     const t = el('text', { x: p.x, y: p.y + 0.5 }, a);
     t.textContent = l.id;
     const zeige = () => {
-      tipp.innerHTML = `<b>${esc(l.id)} · ${esc(l.titel)}</b><span>${esc(l.minuten || '?')} Min · ${esc(l.aufgabe || '')}${st === 'fertig' ? ' · geschafft' : ''}</span>`;
+      tipp.innerHTML = `<b>${esc(l.id)} · ${esc(l.titel)}</b><span>${esc(l.minuten || '?')} Min · ${esc(l.aufgabe || '')}${esc(STATUS_TEXT[st] || '').replace(/^,/, ' ·')}</span>`;
       const r = rahmen.getBoundingClientRect();
       const skala = r.width / breite;
       let x = p.x * skala + 14, y = p.y * skala + 14;
@@ -110,7 +112,7 @@ export function modulListe(module, status, aktuelleId) {
   return '<div class="modul-liste">' + module.map(m => `<section><h3>M${m.nr} ${esc(m.name)}</h3><div class="chips">` +
     m.lektionen.map(l => {
       const st = status(l.id);
-      const kl = ['chip', l.art === 'boss' ? 'boss' : '', st === 'fertig' ? 'fertig' : '', l.id === aktuelleId ? 'id' : ''].join(' ');
-      return `<a class="${kl}" href="#/l/${l.id}">${esc(l.id)}</a>`;
+      const kl = ['chip', l.art === 'boss' ? 'boss' : '', st, l.id === aktuelleId ? 'id jetzt' : ''].filter(Boolean).join(' ');
+      return `<a class="${kl}" href="#/l/${l.id}" aria-label="${esc(l.id + ' ' + l.titel + (STATUS_TEXT[st] || '') + (l.id === aktuelleId ? ', du bist hier' : ''))}">${esc(l.id)}</a>`;
     }).join('') + '</div></section>').join('') + '</div>';
 }

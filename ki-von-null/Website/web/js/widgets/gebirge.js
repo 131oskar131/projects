@@ -52,10 +52,10 @@ export function mount(el) {
       ${VERFAHREN.map((v, i) => `<label class="knopf klein" style="border-color:${v.farbe}"><input type="checkbox" data-v="${v.key}" ${i === 0 ? 'checked' : ''}> ${v.name}</label>`).join('')}
     </div>
     <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
-      <canvas id="${u}-3d" style="cursor:grab;touch-action:none;flex:1 1 420px;max-width:560px" aria-label="Fehlergebirge in 3D"></canvas>
+      <canvas id="${u}-3d" tabindex="0" style="cursor:grab;touch-action:none;flex:1 1 420px;max-width:560px" aria-label="Fehlergebirge in 3D. Ziehen oder Pfeiltasten drehen."></canvas>
       <div style="display:grid;gap:8px">
-        <canvas id="${u}-karte" style="cursor:crosshair" aria-label="Draufsicht, klicken setzt den Startpunkt"></canvas>
-        <span class="hinweis-zeile">Draufsicht: Klick = Startpunkt</span>
+        <canvas id="${u}-karte" tabindex="0" style="cursor:crosshair" aria-label="Draufsicht. Klick oder Pfeiltasten setzen den Startpunkt."></canvas>
+        <span class="hinweis-zeile">Draufsicht: Klick oder Pfeiltasten = Startpunkt</span>
       </div>
     </div>
     <div class="regler">
@@ -106,30 +106,37 @@ export function mount(el) {
     return `rgb(${Math.round(r * licht)},${Math.round(g * licht)},${Math.round(bl * licht)})`;
   }
 
-  function zeichneFlaeche() {
-    const off = document.createElement('canvas');
-    off.width = c3.width; off.height = c3.height;
+  // Fläche als Bild vorbereiten. grob = beim Drehen nur jeder zweite Gitterpunkt (4× weniger Vierecke), danach wieder fein.
+  const off = document.createElement('canvas');
+  function zeichneFlaeche(grob = false) {
+    if (off.width !== c3.width || off.height !== c3.height) { off.width = c3.width; off.height = c3.height; }
     const o = off.getContext('2d');
+    o.setTransform(1, 0, 0, 1, 0, 0);
+    o.clearRect(0, 0, off.width, off.height);
     o.setTransform(c3.width / B, 0, 0, c3.height / H, 0, 0);
+    const st = grob ? 2 : 1, M = N / st;
     const P = [];
-    for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) {
-      const h = hoeheVon(gitter.f[i * (N + 1) + j]);
-      P.push(proj(i / N * 2 - 1, j / N * 2 - 1, h).concat([h]));
+    for (let i = 0; i <= M; i++) for (let j = 0; j <= M; j++) {
+      const h = hoeheVon(gitter.f[i * st * (N + 1) + j * st]);
+      P.push(proj(i / M * 2 - 1, j / M * 2 - 1, h).concat([h]));
     }
     const quads = [];
-    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
-      const a = P[i * (N + 1) + j], b = P[(i + 1) * (N + 1) + j], c = P[(i + 1) * (N + 1) + j + 1], d = P[i * (N + 1) + j + 1];
+    for (let i = 0; i < M; i++) for (let j = 0; j < M; j++) {
+      const a = P[i * (M + 1) + j], b = P[(i + 1) * (M + 1) + j], c = P[(i + 1) * (M + 1) + j + 1], d = P[i * (M + 1) + j + 1];
       quads.push([a, b, c, d, (a[2] + b[2] + c[2] + d[2]) / 4, (a[3] + b[3] + c[3] + d[3]) / 4, (b[3] - a[3]) - (d[3] - a[3])]);
     }
     quads.sort((p, q) => p[4] - q[4]);
     for (const q of quads) {
       o.beginPath(); o.moveTo(q[0][0], q[0][1]); o.lineTo(q[1][0], q[1][1]); o.lineTo(q[2][0], q[2][1]); o.lineTo(q[3][0], q[3][1]); o.closePath();
-      o.fillStyle = farbe(q[5], 0.85 + Math.max(-0.25, Math.min(0.25, q[6] * 3)));
+      o.fillStyle = farbe(q[5], 0.85 + Math.max(-0.25, Math.min(0.25, q[6] * 3 / st)));
       o.fill();
       o.strokeStyle = 'rgba(218,228,242,0.09)'; o.lineWidth = 0.6; o.stroke();
     }
     flaeche = off;
-    // Draufsicht
+  }
+
+  // Draufsicht: nur beim Wechsel der Landschaft neu rechnen (sie dreht sich nicht mit)
+  function zeichneDraufsicht() {
     const img = kctx.createImageData(K, K);
     const [a0, a1, b0, b1] = land.bereich;
     for (let py = 0; py < K; py++) for (let px = 0; px < K; px++) {
@@ -227,7 +234,7 @@ export function mount(el) {
   el.querySelector('#' + u + '-land').addEventListener('change', e => {
     stopp(); land = LANDSCHAFTEN[e.target.value]; start = land.start.slice();
     etaR.value = Math.log10(land.eta); zeigeEta();
-    berechneGitter(); zeichneFlaeche(); neueBaelle(); zeichne();
+    berechneGitter(); zeichneFlaeche(); zeichneDraufsicht(); neueBaelle(); zeichne();
   });
   ck.addEventListener('click', e => {
     const r = ck.getBoundingClientRect();
@@ -238,14 +245,39 @@ export function mount(el) {
   // Drehen per Ziehen
   let zieht = null;
   c3.addEventListener('pointerdown', e => { zieht = { x: e.clientX, y: e.clientY, phi, elev }; c3.setPointerCapture(e.pointerId); c3.style.cursor = 'grabbing'; });
+  // Höchstens ein Neuzeichnen pro Bild, egal wie viele Mausereignisse kommen
+  let geplant = 0;
+  const plane = () => {
+    if (geplant) return;
+    geplant = requestAnimationFrame(() => { geplant = 0; zeichneFlaeche(!!zieht); zeichne(); });
+  };
   c3.addEventListener('pointermove', e => {
     if (!zieht) return;
     phi = zieht.phi + (e.clientX - zieht.x) * 0.01;
     elev = Math.max(0.3, Math.min(1.35, zieht.elev + (e.clientY - zieht.y) * 0.006));
-    zeichneFlaeche(); zeichne();
+    plane();
   });
-  c3.addEventListener('pointerup', () => { zieht = null; c3.style.cursor = 'grab'; });
+  c3.addEventListener('pointerup', () => { zieht = null; c3.style.cursor = 'grab'; plane(); });
+  // Tastatur: Pfeiltasten drehen das Gebirge
+  c3.addEventListener('keydown', e => {
+    const d = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, -0.08], ArrowDown: [0, 0.08] }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    phi += d[0];
+    elev = Math.max(0.3, Math.min(1.35, elev + d[1]));
+    plane();
+  });
+  // Tastatur: Pfeiltasten verschieben den Startpunkt in der Draufsicht
+  ck.addEventListener('keydown', e => {
+    const [a0, a1, b0, b1] = land.bereich;
+    const sx = (a1 - a0) / 30, sy = (b1 - b0) / 30;
+    const d = { ArrowLeft: [-sx, 0], ArrowRight: [sx, 0], ArrowUp: [0, sy], ArrowDown: [0, -sy] }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    start = [Math.max(a0, Math.min(a1, start[0] + d[0])), Math.max(b0, Math.min(b1, start[1] + d[1]))];
+    stopp(); neueBaelle(); zeichne();
+  });
   zeigeEta();
-  berechneGitter(); zeichneFlaeche(); neueBaelle(); zeichne();
-  return () => cancelAnimationFrame(anim);
+  berechneGitter(); zeichneFlaeche(); zeichneDraufsicht(); neueBaelle(); zeichne();
+  return () => { cancelAnimationFrame(anim); cancelAnimationFrame(geplant); };
 }

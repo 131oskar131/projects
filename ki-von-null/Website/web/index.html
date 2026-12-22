@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="sr-only" href="#inhalt">Zum Inhalt springen</a>
+<a class="sprung-link" href="#inhalt">Zum Inhalt springen</a>
 <header class="kopf">
   <a class="marke" href="#/" aria-label="KI von Null, zur Level-Karte">
     <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -35,9 +35,11 @@
     <a href="#/fortschritt" data-nav="fortschritt">Fortschritt</a>
     <a href="#/einstellungen" data-nav="einstellungen" aria-label="Einstellungen">⚙</a>
   </nav>
+  <button class="kopf-timer" id="kopf-timer" type="button" hidden></button>
   <div class="rang" id="rang" aria-live="polite">
     <span><strong id="rang-name">Ruhendes Neuron</strong> <span id="rang-xp">0 XP</span></span>
-    <div class="xp-balken" title="Fortschritt im aktuellen Modul"><span id="rang-balken"></span></div>
+    <div class="xp-balken" aria-hidden="true"><span id="rang-balken"></span></div>
+    <span class="rang-modul" id="rang-modul"></span>
   </div>
 </header>
 <main id="inhalt" tabindex="-1">

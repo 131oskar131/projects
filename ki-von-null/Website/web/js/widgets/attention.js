@@ -7,7 +7,7 @@ import { esc } from '../md.js';
 export function mount(el) {
   const u = eindeutig('att');
   el.innerHTML = `<div class="widget">
-    <div class="widget-kopf"><h3>Attention-Heatmap</h3><p>Echte Gewichte aus dem Mini-GPT. Fahr mit der Maus über eine Zeile.</p></div>
+    <div class="widget-kopf"><h3>Attention-Heatmap</h3><p>Echte Gewichte aus dem Mini-GPT. Fahr mit der Maus über eine Zeile oder wähle sie mit ↑ und ↓.</p></div>
     <div class="eingabe-zeile">
       <select class="feld" id="${u}-modell" aria-label="Modell"></select>
     </div>
@@ -16,8 +16,8 @@ export function mount(el) {
       <select class="feld" id="${u}-schicht" aria-label="Schicht" style="flex:0 0 auto;min-width:0"></select>
       <select class="feld" id="${u}-kopf" aria-label="Kopf" style="flex:0 0 auto;min-width:0"></select>
     </div>
-    <canvas id="${u}-karte" aria-label="Attention-Matrix"></canvas>
-    <div class="ausgabe-text" id="${u}-zeile" style="min-height:0"></div>
+    <div class="leinwand-scroll"><canvas id="${u}-karte" tabindex="0" aria-label="Attention-Matrix. Pfeiltasten hoch und runter wählen eine Zeile." aria-describedby="${u}-zeile"></canvas></div>
+    <div class="ausgabe-text" id="${u}-zeile" style="min-height:0" aria-live="polite"></div>
     <p class="hinweis-zeile">Rechts oben bleibt alles dunkel: Ein Zeichen darf nicht in die Zukunft schauen (kausale Maske). Jede Zeile summiert sich zu 1.</p>
     <p class="status-zeile" id="${u}-status"></p>
   </div>`;
@@ -59,7 +59,7 @@ export function mount(el) {
     const L = ids.length;
     const platz = Math.min(560, (el.clientWidth || 600) - 40);
     const rand = 18;
-    const zelle = Math.max(4, Math.floor((platz - rand) / L));
+    const zelle = Math.max(9, Math.floor((platz - rand) / L)); // mindestens 9 px, sonst seitlich scrollen
     groesse = rand + zelle * L;
     const ctx = leinwand(canvas, groesse, groesse);
     const A = matrix();
@@ -90,7 +90,7 @@ export function mount(el) {
         return `<span style="background:rgba(73,230,255,${Math.sqrt(w).toFixed(3)});${stil}">${esc(anzeige)}</span>`;
       }).join('') + `<br><span class="prompt">Zeichen ${aktiv + 1} „${esc(zeichenListe[aktiv])}“ schaut am meisten auf: ${rang.map(([w, s]) => `„${esc(zeichenListe[s])}“ (Pos. ${s + 1}, ${w.toFixed(2)})`).join(', ')}</span>`;
     } else {
-      q('zeile').innerHTML = '<span class="prompt">Fahr über eine Zeile der Heatmap (oder tippe darauf), um zu sehen, wohin dieses Zeichen schaut.</span>';
+      q('zeile').innerHTML = '<span class="prompt">Fahr über eine Zeile der Heatmap, tippe darauf oder nimm ↑ und ↓, um zu sehen, wohin dieses Zeichen schaut.</span>';
     }
   }
 
@@ -103,6 +103,15 @@ export function mount(el) {
   canvas.addEventListener('pointermove', e => { if (modell && erg) zeichne(zeileAus(e)); });
   canvas.addEventListener('pointerleave', () => { if (modell && erg) zeichne(fest); });
   canvas.addEventListener('click', e => { if (modell && erg) { fest = zeileAus(e); zeichne(fest); } });
+  canvas.addEventListener('keydown', e => {
+    if (!modell || !erg) return;
+    const L = ids.length;
+    const ziel = { ArrowDown: fest + 1, ArrowUp: fest < 0 ? L - 1 : fest - 1, Home: 0, End: L - 1 }[e.key];
+    if (ziel === undefined) return;
+    e.preventDefault();
+    fest = Math.max(0, Math.min(L - 1, ziel));
+    zeichne(fest);
+  });
   let tippTimer = 0;
   textEl.addEventListener('input', () => { clearTimeout(tippTimer); tippTimer = setTimeout(rechne, 120); });
   schichtEl.addEventListener('change', () => zeichne(fest));

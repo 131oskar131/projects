@@ -40,8 +40,16 @@ export function mount(el) {
     </details>
   </div>`;
   const canvas = el.querySelector('#' + u + '-bild');
-  const breite = Math.min(640, el.clientWidth - 32 || 600), hoehe = 250;
-  const ctx = leinwand(canvas, breite, hoehe);
+  const hoehe = 292; // unten 40 px für die Verlustkurve beim Lernen
+  let breite = 0, ctx = null;
+  // Breite folgt dem Fenster (auch schmal neben dem Terminal oder am Handy)
+  function passe() {
+    const neu = Math.max(280, Math.min(640, (el.clientWidth || 632) - 32));
+    if (Math.abs(neu - breite) < 4) return false;
+    breite = neu; ctx = leinwand(canvas, breite, hoehe);
+    return true;
+  }
+  passe();
   const f2 = v => v.toFixed(2), f1 = v => v.toFixed(1), f0 = v => String(v);
   const R = {};
   for (const [k, f] of [['x1', f0], ['x2', f0], ['x3', f0], ['w1', f2], ['w2', f2], ['w3', f2], ['b', f1]]) R[k] = verbindeRegler(el, u + '-' + k, f, zeichne);
@@ -68,8 +76,10 @@ export function mount(el) {
   function zeichne() {
     const s = zustand();
     ctx.clearRect(0, 0, breite, hoehe);
-    const ex = 70, sx = breite * 0.42, sy = hoehe / 2;
+    const eng = breite < 420; // schmal: Eingänge weiter links, Summe weiter rechts, kleinere Schrift
+    const ex = eng ? 40 : 70, sx = breite * (eng ? 0.5 : 0.42), sy = 125;
     const ys = [55, 125, 195];
+    const klein = eng ? '10px ui-monospace, Menlo, monospace' : '11px ui-monospace, Menlo, monospace';
     const namen = ['Links', 'Drängeln', 'fremd'];
     for (let i = 0; i < 3; i++) {
       const w = s.w[i];
@@ -78,8 +88,8 @@ export function mount(el) {
       ctx.lineWidth = 1 + Math.abs(w) * 2.2;
       ctx.beginPath(); ctx.moveTo(ex + 16, ys[i]); ctx.lineTo(sx - 24, sy); ctx.stroke();
       ctx.globalAlpha = 1;
-      ctx.fillStyle = FARBE.nebel; ctx.font = '11px ui-monospace, Menlo, monospace';
-      const mx = ex + 30, my = ys[i] + (i === 0 ? -10 : i === 1 ? -8 : 20);
+      ctx.fillStyle = FARBE.nebel; ctx.font = klein;
+      const mx = ex + (eng ? 24 : 30), my = ys[i] + (i === 0 ? -10 : i === 1 ? -8 : 20);
       ctx.fillText('w' + (i + 1) + ' = ' + w.toFixed(2), mx, my);
       ctx.beginPath(); ctx.arc(ex, ys[i], 16, 0, Math.PI * 2);
       ctx.fillStyle = FARBE.platine; ctx.fill(); ctx.strokeStyle = FARBE.bahnHell; ctx.lineWidth = 1.5; ctx.stroke();
@@ -96,7 +106,7 @@ export function mount(el) {
     ctx.fillText('Σ+b', sx, sy - 2); ctx.font = '11px ui-monospace, Menlo, monospace'; ctx.fillStyle = FARBE.nebel;
     ctx.fillText('z=' + s.z.toFixed(2), sx, sy + 13); ctx.textAlign = 'left';
     // Sigmoid-Kurve
-    const gx = sx + 50, gw = breite - gx - 16, gy = 30, gh = hoehe - 70;
+    const gx = sx + (eng ? 36 : 50), gw = breite - gx - 16, gy = 30, gh = 180;
     ctx.strokeStyle = FARBE.bahn; ctx.lineWidth = 1;
     ctx.strokeRect(gx, gy, gw, gh);
     ctx.beginPath(); ctx.moveTo(gx, gy + gh / 2); ctx.lineTo(gx + gw, gy + gh / 2); ctx.stroke();
@@ -113,9 +123,12 @@ export function mount(el) {
     ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2);
     ctx.fillStyle = s.p > 0.5 ? FARBE.gradient : FARBE.mint; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 12; ctx.fill(); ctx.shadowBlur = 0;
     ctx.fillStyle = FARBE.nebel; ctx.font = '11px ui-monospace, Menlo, monospace';
-    ctx.fillText('σ(z)', gx + 4, gy + 12); ctx.fillText('z: −8 … 8', gx + gw - 66, gy + gh + 14);
-    ctx.fillStyle = FARBE.papier; ctx.font = '600 15px ui-monospace, Menlo, monospace';
-    ctx.fillText((s.p * 100).toFixed(1) + ' % Phishing', gx, hoehe - 10);
+    ctx.fillText('σ(z)', gx + 4, gy + 12);
+    ctx.fillText('z: −8 … 8', gx + 2, gy + gh + 14);
+    ctx.fillStyle = FARBE.papier; ctx.font = `600 ${breite < 400 ? 12 : 15}px ui-monospace, Menlo, monospace`;
+    ctx.textAlign = 'right';
+    ctx.fillText((s.p * 100).toFixed(1) + ' % Phishing', breite - 8, 240);
+    ctx.textAlign = 'left';
     ctx.beginPath(); ctx.moveTo(sx + 24, sy); ctx.lineTo(gx, sy); ctx.strokeStyle = FARBE.signal; ctx.lineWidth = 1.5; ctx.stroke();
 
     const d = datensatz(s.w, s.b);
@@ -127,10 +140,11 @@ export function mount(el) {
     zeichneVerlauf();
   }
 
+  // Verlustkurve in einem eigenen Streifen unten, über die ganze Breite
   function zeichneVerlauf() {
-    if (!verlauf.length) return;
-    const gx = 16, gy = hoehe - 46, gw = breite * 0.42 - 70, gh = 34;
-    ctx.fillStyle = FARBE.tinte; ctx.fillRect(gx - 4, gy - 4, gw + 8, gh + 18);
+    const gx = 16, gy = 252, gw = breite - 32, gh = 24;
+    ctx.fillStyle = FARBE.nebel; ctx.font = '10px ui-monospace, Menlo, monospace';
+    if (!verlauf.length) { ctx.fillText('Verlust beim Lernen: erscheint mit „Lernen lassen“', gx, gy + gh + 12); return; }
     const max = Math.max(...verlauf), min = Math.min(...verlauf);
     ctx.beginPath();
     verlauf.forEach((v, i) => {
@@ -139,7 +153,7 @@ export function mount(el) {
     });
     ctx.strokeStyle = FARBE.bernstein; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.fillStyle = FARBE.nebel; ctx.font = '10px ui-monospace, Menlo, monospace';
-    ctx.fillText('Verlust beim Lernen', gx, gy + gh + 12);
+    ctx.fillText('Verlust beim Lernen: ' + fmt(verlauf[0], 3) + ' → ' + fmt(verlauf[verlauf.length - 1], 3), gx, gy + gh + 12);
   }
 
   function lernSchritt() {
@@ -180,5 +194,7 @@ export function mount(el) {
     R.w1.wert = 0; R.w2.wert = 0; R.w3.wert = 0; R.b.wert = 0; schritte = 0; verlauf = []; zeichne();
   });
   zeichne();
-  return () => cancelAnimationFrame(anim);
+  const beobachter = new ResizeObserver(() => { if (passe()) zeichne(); });
+  beobachter.observe(el);
+  return () => { cancelAnimationFrame(anim); beobachter.disconnect(); };
 }

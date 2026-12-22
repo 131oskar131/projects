@@ -16,6 +16,7 @@ import os
 import queue
 import re
 import sys
+import tempfile
 import threading
 import time
 import urllib.parse
@@ -37,7 +38,9 @@ EINSTELLUNGEN = os.path.join(BASIS, "einstellungen.json")
 ERLAUBTE_HOSTS = {"%s:%d" % (HOST, PORT), "localhost:%d" % PORT}
 ERLAUBTE_ORIGINS = {"http://%s:%d" % (HOST, PORT), "http://localhost:%d" % PORT}
 KURS_ENDUNGEN = {".md", ".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"}
-NICHT_DURCHSUCHEN = {"Website", "daten", "mein-code", "modelle", "node_modules", "__pycache__"}
+NICHT_DURCHSUCHEN = {"website", "daten", "mein-code", "modelle", "node_modules", "__pycache__"}  # klein: macOS unterscheidet Groß/klein nicht
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+       "connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 MIME = {".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
         ".css": "text/css; charset=utf-8", ".html": "text/html; charset=utf-8",
         ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml",
@@ -47,6 +50,10 @@ MIME = {".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; chars
 _sse_kunden = []
 _sse_sperre = threading.Lock()
 _hash_cache = {}
+_schreib_sperre = threading.Lock()
+_fortschritt_sperre = threading.Lock()
+_tc_cache = {}          # Ergebnisse vom Netzlaufwerk, kurz gemerkt
+_tc_sperre = threading.Lock()
 
 
 def melde(text):
@@ -73,10 +80,86 @@ def lies_json(pfad, standard):
 
 
 def schreibe_json(pfad, daten):
-    tmp = pfad + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(daten, f, ensure_ascii=False, indent=1)
-    os.replace(tmp, pfad)
+    """Schreibt atomar: erst in eine eigene Temp-Datei, dann umbenennen. Die Sperre verhindert,
+    dass zwei gleichzeitige Anfragen (zwei Tabs) sich gegenseitig die Datei zerschießen."""
+    with _schreib_sperre:
+        fd, tmp = tempfile.mkstemp(prefix=".tmp-", suffix=".json", dir=os.path.dirname(pfad))
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump(daten, f, ensure_ascii=False, indent=1)
+            os.replace(tmp, pfad)
+        except BaseException:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+            raise
+
+
+def fortschritt_gueltig(d):
+    return isinstance(d, dict) and d.get("version") == 1 and isinstance(d.get("lektionen"), dict)
+
+
+def fortschritt_zusammen(a, b):
+    """Wie zusammenfuehren() in fortschritt.js: pro Lektion gewinnt der neuere Zeitstempel t."""
+    if not fortschritt_gueltig(a):
+        return b if fortschritt_gueltig(b) else a
+    if not fortschritt_gueltig(b):
+        return a
+    zahl = lambda x: x if isinstance(x, (int, float)) else 0
+    basis = max(zahl(a.get("basis")), zahl(b.get("basis")))
+    erg = {"version": 1, "geaendert": max(zahl(a.get("geaendert")), zahl(b.get("geaendert"))), "basis": basis,
+           "letzte": None, "lektionen": {},
+           "einstellungen": (b if zahl(b.get("geaendert")) > zahl(a.get("geaendert")) else a).get("einstellungen") or {}}
+    for lid in set(a["lektionen"]) | set(b["lektionen"]):
+        x, y = a["lektionen"].get(lid), b["lektionen"].get(lid)
+        tx = zahl(x.get("t")) if isinstance(x, dict) else -1
+        ty = zahl(y.get("t")) if isinstance(y, dict) else -1
+        w = x if tx >= ty else y
+        if isinstance(w, dict) and zahl(w.get("t")) >= basis:
+            erg["lektionen"][lid] = w
+    la, lb = a.get("letzte"), b.get("letzte")
+    la = la if isinstance(la, dict) else None
+    lb = lb if isinstance(lb, dict) else None
+    l = lb if (la is None or (lb is not None and zahl(lb.get("zeit")) > zahl(la.get("zeit")))) else la
+    erg["letzte"] = l if l is not None and zahl(l.get("zeit")) >= basis else None
+    return erg
+
+
+def mit_zeitlimit(fn, standard, sekunden, schluessel=None, merken=5.0):
+    """Fragt das Netzlaufwerk in einem eigenen Thread. Hängt die Time Capsule (WLAN weg,
+    Ruhezustand), wartet der Server höchstens `sekunden` und antwortet mit `standard`."""
+    jetzt = time.time()
+    if schluessel is not None:
+        with _tc_sperre:
+            alt = _tc_cache.get(schluessel)
+        if alt and jetzt - alt[0] < merken:
+            return alt[1]
+    ergebnis = {}
+
+    def arbeit():
+        try:
+            ergebnis["wert"] = fn()
+        except Exception:
+            ergebnis["wert"] = standard
+    t = threading.Thread(target=arbeit, daemon=True)
+    t.start()
+    t.join(sekunden)
+    wert = ergebnis.get("wert", standard)
+    if schluessel is not None:
+        with _tc_sperre:
+            _tc_cache[schluessel] = (time.time(), wert)
+    return wert
+
+
+def tc_erreichbar(tc):
+    return bool(tc) and mit_zeitlimit(lambda: os.path.isdir(tc), False, 2.0, ("isdir", tc))
+
+
+def tc_modelle(tc):
+    if not tc:
+        return []
+    return mit_zeitlimit(lambda: modell_infos(tc, "timecapsule"), [], 4.0, ("modelle", tc))
 
 
 def frontmatter(text):
@@ -99,7 +182,7 @@ def kurs_notizen():
     """Alle Notizen des Kurses (erkennbar an 'kurs: KI von Null')."""
     liste = []
     for wurzel, ordner, dateien in os.walk(KURS):
-        ordner[:] = sorted(o for o in ordner if not o.startswith(".") and o not in NICHT_DURCHSUCHEN)
+        ordner[:] = sorted(o for o in ordner if not o.startswith(".") and o.lower() not in NICHT_DURCHSUCHEN)
         for name in sorted(dateien):
             if not name.endswith(".md"):
                 continue
@@ -137,6 +220,9 @@ def modell_infos(ordner, quelle):
         return infos
     for name in sorted(os.listdir(ordner)):
         pfad = os.path.join(ordner, name)
+        # „._mini_gpt.npz“ legt macOS auf USB-Sticks und Netzlaufwerken an: keine Modelle
+        if name.startswith("."):
+            continue
         if name.endswith(".npz") and os.path.isfile(pfad):
             st = os.stat(pfad)
             try:
@@ -168,7 +254,7 @@ def beobachte():
                 except OSError:
                     pass
         for wurzel, ordner, dateien in os.walk(KURS):
-            ordner[:] = [o for o in ordner if not o.startswith(".") and o not in NICHT_DURCHSUCHEN]
+            ordner[:] = [o for o in ordner if not o.startswith(".") and o.lower() not in NICHT_DURCHSUCHEN]
             for name in dateien:
                 if os.path.splitext(name)[1].lower() in KURS_ENDUNGEN:
                     p = os.path.join(wurzel, name)
@@ -183,7 +269,7 @@ def beobachte():
         stand = {}
         if ordner and os.path.isdir(ordner):
             for name in os.listdir(ordner):
-                if name.endswith(".npz"):
+                if name.endswith(".npz") and not name.startswith("."):
                     p = os.path.join(ordner, name)
                     try:
                         stand[("modell", p)] = os.stat(p).st_mtime
@@ -192,11 +278,12 @@ def beobachte():
         return stand
 
     def tc_stand():
-        # Netzlaufwerk nur alle ~5 s fragen, damit die Time Capsule nicht ständig arbeitet
-        try:
-            return npz_stand(lies_json(EINSTELLUNGEN, {}).get("timecapsule", ""))
-        except OSError:
+        # Netzlaufwerk nur alle ~5 s fragen und höchstens 2 s warten, damit eine hängende
+        # Time Capsule das Live-Reload nicht blockiert
+        tc = lies_json(EINSTELLUNGEN, {}).get("timecapsule", "")
+        if not tc:
             return {}
+        return mit_zeitlimit(lambda: npz_stand(tc), {}, 2.0)
 
     tc = tc_stand()
     # Schlüssel sind Tupel wie ("modell", pfad): dict(a, **b) ginge hier nicht
@@ -248,6 +335,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", typ)
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Security-Policy", CSP)
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
         if laenge is not None:
             self.send_header("Content-Length", str(laenge))
         self.end_headers()
@@ -262,26 +352,61 @@ class Handler(BaseHTTPRequestHandler):
         self.kopf(code, "application/json; charset=utf-8", len(daten))
         self.wfile.write(daten)
 
-    def antwort_datei(self, pfad):
-        if not os.path.isfile(pfad):
-            self.antwort_text(404, "Nicht gefunden: " + os.path.basename(pfad))
-            return
+    def antwort_datei(self, pfad, netz=False):
         endung = os.path.splitext(pfad)[1].lower()
         typ = MIME.get(endung) or mimetypes.guess_type(pfad)[0] or "application/octet-stream"
-        try:
+
+        def lesen():
+            if not os.path.isfile(pfad):
+                return None
             with open(pfad, "rb") as f:
-                daten = f.read()
+                return f.read()
+        try:
+            daten = mit_zeitlimit(lesen, "zeit", 15.0) if netz else lesen()
         except OSError as e:
             self.antwort_text(500, "Datei nicht lesbar: %s" % e)
+            return
+        if daten == "zeit":
+            self.antwort_text(504, "Die Time Capsule antwortet nicht. Verbindung im Finder prüfen (KI Pannenhilfe).")
+            return
+        if daten is None:
+            self.antwort_text(404, "Nicht gefunden: " + os.path.basename(pfad))
             return
         self.kopf(200, typ, len(daten))
         self.wfile.write(daten)
 
-    # --- GET
+    # --- Fehler abfangen: eine kaputte Anfrage darf den Server nie mit einem Traceback stören
     def do_GET(self):
+        try:
+            self.get()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        except Exception as e:  # noqa: BLE001
+            melde("Fehler bei GET %s: %s" % (self.path[:80], e))
+            try:
+                self.antwort_text(500, "Interner Fehler. Details stehen im Terminal.")
+            except OSError:
+                pass
+
+    def do_PUT(self):
+        try:
+            self.put()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        except Exception as e:  # noqa: BLE001
+            melde("Fehler bei PUT %s: %s" % (self.path[:80], e))
+            try:
+                self.antwort_text(500, "Interner Fehler. Details stehen im Terminal.")
+            except OSError:
+                pass
+
+    # --- GET
+    def get(self):
         if not self.pruefe_herkunft():
             return
         weg = urllib.parse.unquote(urllib.parse.urlparse(self.path).path)
+        if "\x00" in weg or "\\" in weg:
+            return self.antwort_text(400, "Ungültiger Pfad.")
         if weg == "/api/ping":
             return self.antwort_json(200, {"ok": True, "app": APP})
         if weg == "/api/kurs":
@@ -292,12 +417,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.antwort_json(200, lies_json(EINSTELLUNGEN, {"timecapsule": ""}))
         if weg == "/api/modelle":
             tc = lies_json(EINSTELLUNGEN, {}).get("timecapsule", "")
+            erreichbar = tc_erreichbar(tc)
             return self.antwort_json(200, {
                 "mac": modell_infos(MODELLE, "mac"),
                 "mac_ordner": MODELLE,
-                "timecapsule": modell_infos(tc, "timecapsule"),
+                "timecapsule": tc_modelle(tc) if erreichbar else [],
                 "timecapsule_ordner": tc,
-                "timecapsule_erreichbar": bool(tc) and os.path.isdir(tc)})
+                "timecapsule_erreichbar": erreichbar})
         if weg == "/api/live":
             return self.live()
         if weg.startswith("/kurs/"):
@@ -305,22 +431,22 @@ class Handler(BaseHTTPRequestHandler):
             pfad = os.path.join(KURS, *rel.split("/"))
             teile = rel.split("/")
             if (os.path.splitext(pfad)[1].lower() not in KURS_ENDUNGEN or not innerhalb(KURS, pfad)
-                    or any(t.startswith(".") for t in teile) or (teile and teile[0] in NICHT_DURCHSUCHEN)):
+                    or any(t.startswith(".") for t in teile) or (teile and teile[0].lower() in NICHT_DURCHSUCHEN)):
                 return self.antwort_text(404, "Nicht erlaubt.")
             return self.antwort_datei(pfad)
         if weg.startswith("/modelle/"):
             name = weg[len("/modelle/"):]
             pfad = os.path.join(MODELLE, name)
-            if not name.endswith(".npz") or "/" in name or not innerhalb(MODELLE, pfad):
+            if not name.endswith(".npz") or "/" in name or name.startswith(".") or not innerhalb(MODELLE, pfad):
                 return self.antwort_text(404, "Nicht erlaubt.")
             return self.antwort_datei(pfad)
         if weg.startswith("/timecapsule/"):
             tc = lies_json(EINSTELLUNGEN, {}).get("timecapsule", "")
             name = weg[len("/timecapsule/"):]
             pfad = os.path.join(tc, name)
-            if not tc or not name.endswith(".npz") or "/" in name or not innerhalb(tc, pfad):
-                return self.antwort_text(404, "Keine Kopie auf der Time Capsule. Ordner in den Einstellungen prüfen.")
-            return self.antwort_datei(pfad)
+            if not tc or not name.endswith(".npz") or "/" in name or name.startswith(".") or not innerhalb(tc, pfad):
+                return self.antwort_text(404, "Keine zweite Kopie gefunden. Ordner in den Einstellungen prüfen.")
+            return self.antwort_datei(pfad, netz=True)
         # statische Website
         if weg in ("", "/"):
             weg = "/index.html"
@@ -330,7 +456,7 @@ class Handler(BaseHTTPRequestHandler):
         return self.antwort_datei(pfad)
 
     # --- PUT
-    def do_PUT(self):
+    def put(self):
         if not self.pruefe_herkunft(schreibend=True):
             return
         weg = urllib.parse.urlparse(self.path).path
@@ -344,15 +470,20 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(daten, dict):
             return self.antwort_text(400, "Erwarte ein JSON-Objekt.")
         if weg == "/api/fortschritt":
-            schreibe_json(FORTSCHRITT, daten)
-            return self.antwort_json(200, {"ok": True})
+            if not fortschritt_gueltig(daten):
+                return self.antwort_text(400, "Kein Fortschritt dieses Kurses.")
+            with _fortschritt_sperre:
+                stand = fortschritt_zusammen(lies_json(FORTSCHRITT, {}), daten)
+                schreibe_json(FORTSCHRITT, stand)
+            return self.antwort_json(200, {"ok": True, "stand": stand})
         if weg == "/api/einstellungen":
             tc = str(daten.get("timecapsule", "")).strip()
             if tc:
                 tc = os.path.abspath(os.path.expanduser(tc))
             schreibe_json(EINSTELLUNGEN, {"timecapsule": tc})
-            return self.antwort_json(200, {"ok": True, "timecapsule": tc,
-                                           "erreichbar": bool(tc) and os.path.isdir(tc)})
+            with _tc_sperre:
+                _tc_cache.clear()
+            return self.antwort_json(200, {"ok": True, "timecapsule": tc, "erreichbar": tc_erreichbar(tc)})
         return self.antwort_text(404, "Unbekannt.")
 
     def do_POST(self):
@@ -404,9 +535,9 @@ def main():
             melde("Der Kurs-Server läuft schon. Ich öffne nur den Browser: " + adresse)
             if browser:
                 webbrowser.open(adresse)
-            return 0
+            return 3
         melde("FEHLER: Port %d ist von einem anderen Programm belegt." % PORT)
-        melde("Pannenhilfe: Im Terminal 'lsof -i :%d' eingeben, Programm beenden, neu starten." % PORT)
+        melde("Pannenhilfe: Im Terminal 'lsof -nP -iTCP:%d -sTCP:LISTEN' eingeben, Programm beenden, neu starten." % PORT)
         return 1
     server.daemon_threads = True
     threading.Thread(target=beobachte, daemon=True).start()

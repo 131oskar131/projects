@@ -127,7 +127,31 @@ export function kodiere(m, text) {
 
 export function dekodiere(m, ids) { return ids.map(i => m.vocab[i]).join(''); }
 
+// Ein Attention-Kopf (kausal): für jede Position t ab t0 die Gewichte über s ≤ t und die gewichtete Summe der v.
+// A bekommt die Gewichte, wenn es groß genug ist (für die Heatmap).
+function kopf(q, k, v, o, A, zeile, t0, L, d, ho, dh, skala) {
+  const mitA = A.length > 0;
+  for (let t = t0; t < L; t++) {
+    const qo = (t - t0) * d + ho;
+    let mx = -Infinity;
+    for (let s = 0; s <= t; s++) {
+      const ko = s * d + ho;
+      let sc = 0;
+      for (let j = 0; j < dh; j++) sc += q[qo + j] * k[ko + j];
+      sc *= skala; zeile[s] = sc; if (sc > mx) mx = sc;
+    }
+    let sum = 0;
+    for (let s = 0; s <= t; s++) { const e = Math.exp(zeile[s] - mx); zeile[s] = e; sum += e; }
+    for (let s = 0; s <= t; s++) {
+      const w = zeile[s] / sum, vo = s * d + ho;
+      if (mitA) A[t * L + s] = w;
+      for (let j = 0; j < dh; j++) o[qo + j] += w * v[vo + j];
+    }
+  }
+}
+
 // Vorwärtslauf über die letzten ≤ T Zeichen. Liefert Logits der letzten Position und optional Attention.
+// Ohne Heatmap rechnet der letzte Block nur die letzte Position fertig: gleiche Zahlen, etwa doppelt so schnell.
 export function gptVorwaerts(m, ids, mitAttention = false) {
   const ctx = ids.slice(-m.T);
   const L = ctx.length, d = m.d, H = m.nHead, dh = d / H, skala = 1 / Math.sqrt(dh);
@@ -137,41 +161,35 @@ export function gptVorwaerts(m, ids, mitAttention = false) {
     for (let i = 0; i < d; i++) x[t * d + i] = m.tok[to + i] + m.pos[po + i];
   }
   const attention = [];
-  for (const b of m.bloecke) {
+  const nB = m.bloecke.length;
+  for (let bi = 0; bi < nB; bi++) {
+    const b = m.bloecke[bi];
+    const t0 = !mitAttention && bi === nB - 1 ? L - 1 : 0; // erste Position, die eine Ausgabe braucht
+    const R = L - t0;
     const a = layernorm(x, L, d, b.ln1_g, b.ln1_b);
-    const q = linear(a, L, d, b.Wq, null, d), k = linear(a, L, d, b.Wk, null, d), v = linear(a, L, d, b.Wv, null, d);
-    const o = new Float64Array(L * d);
+    const k = linear(a, L, d, b.Wk, null, d), v = linear(a, L, d, b.Wv, null, d);
+    const q = linear(a.subarray(t0 * d), R, d, b.Wq, null, d);
+    const o = new Float64Array(R * d);
     const schicht = [];
+    const zeile = new Float64Array(L);
     for (let h = 0; h < H; h++) {
-      const A = mitAttention ? new Float64Array(L * L) : null;
-      const zeile = new Float64Array(L);
-      for (let t = 0; t < L; t++) {
-        let mx = -Infinity;
-        for (let s = 0; s <= t; s++) {
-          let sc = 0;
-          for (let j = 0; j < dh; j++) sc += q[t * d + h * dh + j] * k[s * d + h * dh + j];
-          sc *= skala; zeile[s] = sc; if (sc > mx) mx = sc;
-        }
-        let sum = 0;
-        for (let s = 0; s <= t; s++) { zeile[s] = Math.exp(zeile[s] - mx); sum += zeile[s]; }
-        for (let s = 0; s <= t; s++) {
-          const w = zeile[s] / sum;
-          if (A) A[t * L + s] = w;
-          for (let j = 0; j < dh; j++) o[t * d + h * dh + j] += w * v[s * d + h * dh + j];
-        }
-      }
-      if (A) schicht.push(A);
+      const A = new Float64Array(mitAttention ? L * L : 0);
+      kopf(q, k, v, o, A, zeile, t0, L, d, h * dh, dh, skala);
+      if (mitAttention) schicht.push(A);
     }
     if (mitAttention) attention.push(schicht);
-    const proj = linear(o, L, d, b.Wo, b.bo, d);
-    for (let i = 0; i < x.length; i++) x[i] += proj[i];
-    const n2 = layernorm(x, L, d, b.ln2_g, b.ln2_b);
-    const hid = linear(n2, L, d, b.W1, b.b1, 4 * d);
+    const proj = linear(o, R, d, b.Wo, b.bo, d);
+    const xn = t0 ? x.slice(t0 * d) : x;
+    for (let i = 0; i < xn.length; i++) xn[i] += proj[i];
+    const n2 = layernorm(xn, R, d, b.ln2_g, b.ln2_b);
+    const hid = linear(n2, R, d, b.W1, b.b1, 4 * d);
     for (let i = 0; i < hid.length; i++) if (hid[i] < 0) hid[i] = 0;
-    const mlp = linear(hid, L, 4 * d, b.W2, b.b2, d);
-    for (let i = 0; i < x.length; i++) x[i] += mlp[i];
+    const mlp = linear(hid, R, 4 * d, b.W2, b.b2, d);
+    for (let i = 0; i < xn.length; i++) xn[i] += mlp[i];
+    x = xn;
   }
-  const letzte = layernorm(x.subarray((L - 1) * d, L * d), 1, d, m.lnf_g, m.lnf_b);
+  const Lx = x.length / d;
+  const letzte = layernorm(x.subarray((Lx - 1) * d, Lx * d), 1, d, m.lnf_g, m.lnf_b);
   const logits = linear(letzte, 1, d, m.Wout, m.bout, m.V);
   return { logits, attention, kontext: ctx };
 }

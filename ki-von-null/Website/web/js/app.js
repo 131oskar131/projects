@@ -1,15 +1,23 @@
 // KI von Null – Kurs-Website. Liest die Obsidian-Notizen des Kurses und macht sie interaktiv.
 import { renderMarkdown, parseFrontmatter, kontrollenAus, esc, slug } from './md.js';
-import { Fortschritt, bilanz, XP } from './fortschritt.js';
+import { Fortschritt, bilanz, XP, lektionsStatus } from './fortschritt.js';
 import { pruefe, leseAusgabe } from './pruefung.js';
 import { zeichneKarte, modulListe } from './karte.js';
 import { starteLive, scrollWiederherstellen } from './live.js';
+import * as timer from './timer.js';
 
 const haupt = document.getElementById('inhalt');
 const fortschritt = new Fortschritt();
 const kurs = { notizen: [], lektionen: [], module: [], nachId: new Map(), nachName: new Map() };
 let aufraeumen = [];
-let ansicht = { art: '', id: '' };
+let ansicht = { art: '', id: '', text: '', pfad: '' };
+let pruefstand = null;                    // Prüfstand der offenen Lektion
+let abschnittJetzt = { id: '', titel: '' }; // Abschnitt, den du gerade liest
+
+const BANNER = " _  __ ___    __     __  ___   _   _     _   _  _   _  _      _\n| |/ /|_ _|   \\ \\   / / / _ \\ | \\ | |   | \\ | || | | || |    | |\n| ' /  | |     \\ \\ / / | | | ||  \\| |   |  \\| || | | || |    | |\n| . \\  | |      \\ V /  | |_| || |\\  |   | |\\  || |_| || |___ | |___\n|_|\\_\\|___|      \\_/    \\___/ |_| \\_|   |_| \\_| \\___/ |_____||_____|";
+
+const ruhig = () => document.documentElement.dataset.ruhig === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sanft = () => (ruhig() ? 'auto' : 'smooth');
 
 // ------------------------------------------------------------------ Hilfen
 export function toast(text, art = '', dauer = 3800) {
@@ -21,20 +29,25 @@ export function toast(text, art = '', dauer = 3800) {
   setTimeout(() => { t.classList.add('weg'); setTimeout(() => t.remove(), 300); }, dauer);
 }
 
-function strahl() {
+function strahl(boss = false) {
   const s = document.getElementById('strahl');
   s.classList.remove('los');
   void s.offsetWidth;
   s.classList.add('los');
+  if (boss && !ruhig()) {
+    document.body.classList.remove('glitch');
+    void document.body.offsetWidth;
+    document.body.classList.add('glitch');
+    setTimeout(() => document.body.classList.remove('glitch'), 1300);
+  }
 }
 
 function nummer(id) { return parseInt(String(id).replace(/\D/g, ''), 10) || 0; }
-
-function status(id) {
-  const s = fortschritt.status(id);
-  if (!s) return '';
-  return s.fertig ? 'fertig' : s.kurz ? 'kurz' : '';
-}
+function status(id) { return lektionsStatus(fortschritt.status(id)); }
+function offen(id) { const s = status(id); return s !== 'fertig' && s !== 'geliehen'; }
+function minuten(l) { return +l.minuten || 0; }
+function zweistellig(n) { return String(n).padStart(2, '0'); }
+function dauerText(min) { return min >= 60 ? Math.floor(min / 60) + ' h ' + (min % 60) + ' min' : min + ' min'; }
 
 function kursPfad(pfad) { return '/kurs/' + pfad.split('/').map(encodeURIComponent).join('/'); }
 
@@ -60,6 +73,7 @@ function linkCtx() {
 function aufraeumenJetzt() {
   for (const f of aufraeumen) { try { f(); } catch (e) { console.warn(e); } }
   aufraeumen = [];
+  pruefstand = null;
 }
 
 function setzeNav(name) {
@@ -68,6 +82,14 @@ function setzeNav(name) {
     else a.removeAttribute('aria-current');
   });
 }
+
+// Echte Arbeit merkt sich die Lektion für „Weiter, wo du warst“. Nur kurz reinschauen zählt nicht.
+function merkeArbeit(d, id) {
+  if (!d.letzte || d.letzte.id !== id) d.letzte = { id, abschnitt: abschnittJetzt.id, abschnittTitel: abschnittJetzt.titel, zeit: Date.now() };
+  else d.letzte.zeit = Date.now();
+}
+
+function arbeit(id) { fortschritt.aendere(d => merkeArbeit(d, id), true); }
 
 // ------------------------------------------------------------------ Kurs laden
 async function ladeKurs() {
@@ -95,20 +117,36 @@ function naechste(id) {
   return i >= 0 ? kurs.lektionen[i + 1] || null : null;
 }
 
-function ersteOffene() { return kurs.lektionen.find(l => status(l.id) !== 'fertig') || kurs.lektionen[0]; }
+function naechsteOffene(id) {
+  const i = kurs.lektionen.findIndex(x => x.id === id);
+  for (let k = i + 1; k < kurs.lektionen.length; k++) if (offen(kurs.lektionen[k].id)) return kurs.lektionen[k];
+  return null;
+}
 
-// Wohin führt „Weiter, wo ich war“?
+function ersteOffene() { return kurs.lektionen.find(l => offen(l.id)) || null; }
+
+function fruehesteAngefangene() {
+  return kurs.lektionen.find(l => { const s = fortschritt.status(l.id); return s && s.t > 0 && offen(l.id); }) || null;
+}
+
+function restOffen() { return kurs.lektionen.filter(l => status(l.id) === 'kurz' || status(l.id) === 'geliehen'); }
+
+function allesGeschafft() { return kurs.lektionen.length > 0 && kurs.lektionen.every(l => status(l.id) === 'fertig'); }
+
+// Wohin führt „Weiter, wo du warst“?
 function weiterZiel() {
   const letzte = fortschritt.daten.letzte;
   if (letzte && kurs.nachId.has(letzte.id)) {
-    if (status(letzte.id) === 'fertig') {
-      const n = naechste(letzte.id);
-      if (n) return { lektion: n, text: 'Nächste Lektion', abschnitt: '' };
+    if (offen(letzte.id)) {
+      return { lektion: kurs.nachId.get(letzte.id), text: 'Weiter, wo du warst', abschnitt: letzte.abschnitt || '', abschnittTitel: letzte.abschnittTitel || '' };
     }
-    return { lektion: kurs.nachId.get(letzte.id), text: 'Weiter, wo du warst', abschnitt: letzte.abschnitt || '' };
+    const n = naechsteOffene(letzte.id);
+    if (n) return { lektion: n, text: 'Nächste Lektion', abschnitt: '' };
   }
+  const a = fruehesteAngefangene();
+  if (a) return { lektion: a, text: 'Weiter, wo du warst', abschnitt: '' };
   const l = ersteOffene();
-  return l ? { lektion: l, text: 'Los geht’s', abschnitt: '' } : null;
+  return l ? { lektion: l, text: letzte ? 'Nächste Lektion' : 'Los geht’s', abschnitt: '' } : null;
 }
 
 function aktualisiereRang() {
@@ -116,23 +154,27 @@ function aktualisiereRang() {
   document.getElementById('rang-name').textContent = b.rang;
   document.getElementById('rang-xp').textContent = b.xp + ' XP';
   const ziel = weiterZiel();
-  let anteil = 0;
-  if (ziel) {
-    const m = kurs.module.find(m => m.lektionen.includes(ziel.lektion));
-    if (m) anteil = m.lektionen.filter(l => status(l.id) === 'fertig').length / m.lektionen.length;
-  }
+  let anteil = 0, text = '';
+  const m = ziel ? kurs.module.find(mm => mm.lektionen.includes(ziel.lektion)) : null;
+  if (m) {
+    const fertig = m.lektionen.filter(l => status(l.id) === 'fertig').length;
+    anteil = fertig / m.lektionen.length;
+    text = `M${m.nr}: ${fertig} von ${m.lektionen.length} geschafft`;
+  } else if (allesGeschafft()) { anteil = 1; text = 'Alles geschafft'; }
   document.getElementById('rang-balken').style.width = Math.round(anteil * 100) + '%';
+  const mt = document.getElementById('rang-modul');
+  if (mt) mt.textContent = text;
 }
 
 // ------------------------------------------------------------------ Router
-async function route(erzwingen = false) {
+async function route(erzwingen = false, grund = 'navigation') {
   const roh = location.hash.slice(1) || '/';
   const teile = roh.split('/').filter(Boolean).map(t => { try { return decodeURIComponent(t); } catch (e) { return t; } });
   const [art, id, abschnitt] = teile;
   if (!erzwingen && art === 'l' && ansicht.art === 'l' && ansicht.id === id) { scrolleZu(abschnitt); return; }
   if (!erzwingen && art === 'n' && ansicht.art === 'n' && ansicht.id === id) { scrolleZu(abschnitt); return; }
   aufraeumenJetzt();
-  ansicht = { art: art || 'karte', id: id || '' };
+  ansicht = { art: art || 'karte', id: id || '', text: '', pfad: '' };
   try {
     if (!art) await zeigeKarte();
     else if (art === 'l') await zeigeLektion(id, abschnitt);
@@ -141,50 +183,75 @@ async function route(erzwingen = false) {
     else if (art === 'finale') await zeigeFinale();
     else if (art === 'fortschritt') zeigeFortschritt();
     else if (art === 'einstellungen') await zeigeEinstellungen();
+    else if (art === 'abschluss') zeigeAbschluss();
     else nichtGefunden('Diese Seite gibt es nicht.');
   } catch (e) {
     console.error(e);
     nichtGefunden(e.message);
   }
   aktualisiereRang();
+  if (grund === 'navigation') haupt.focus({ preventScroll: true });
 }
 
 function scrolleZu(abschnitt) {
   if (!abschnitt) { window.scrollTo({ top: 0 }); return; }
   const ziel = document.getElementById(abschnitt);
-  if (ziel) ziel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (ziel) ziel.scrollIntoView({ behavior: sanft(), block: 'start' });
+  if (abschnitt === 'pruefstand') {
+    const feld = document.getElementById('einfuegen') || document.querySelector('#pruefstand input');
+    if (feld) setTimeout(() => feld.focus({ preventScroll: true }), ruhig() ? 0 : 450);
+  }
 }
 
 function nichtGefunden(text) {
   setzeNav('');
+  timer.setzeTitel('Nicht gefunden');
   haupt.innerHTML = `<div class="ansicht notiz"><h1>Hier ist nichts.</h1><p>${esc(text)}</p><p><a class="knopf primaer" href="#/">Zur Level-Karte</a></p></div>`;
 }
 
 // ------------------------------------------------------------------ Karte
 async function zeigeKarte() {
   setzeNav('karte');
+  timer.setzeTitel('');
   const ziel = weiterZiel();
   const b = bilanz(fortschritt.daten, kurs.lektionen);
-  const rest = kurs.lektionen.filter(l => status(l.id) !== 'fertig').reduce((s, l) => s + (+l.minuten || 0), 0);
   const akt = ziel ? ziel.lektion.id : '';
-  const abschnittText = ziel && ziel.abschnitt ? `Abschnitt: ${esc(ziel.abschnitt.replace(/-/g, ' '))}` : `${esc(ziel ? ziel.lektion.minuten : '')} Minuten`;
+  const rest = restOffen();
+  let bisBoss = 0, bossId = '';
+  if (ziel) {
+    const m = kurs.module.find(mm => mm.lektionen.includes(ziel.lektion));
+    for (const x of m.lektionen.slice(m.lektionen.indexOf(ziel.lektion))) {
+      if (offen(x.id)) bisBoss += minuten(x);
+      if (x.art === 'boss') { bossId = x.id; break; }
+    }
+  }
+  const abschnittText = ziel && ziel.abschnitt
+    ? 'Abschnitt: ' + esc(ziel.abschnittTitel || ziel.abschnitt.replace(/-/g, ' '))
+    : `${esc(ziel ? ziel.lektion.minuten : '')} Minuten`;
+  const tippt = sessionStorage.getItem('kivn.boot') ? '' : ' tippt';
+  sessionStorage.setItem('kivn.boot', '1');
+  const weiterHtml = ziel
+    ? `<a class="weiter-knopf" id="weiter" href="#/l/${ziel.lektion.id}${ziel.abschnitt ? '/' + encodeURIComponent(ziel.abschnitt) : ''}">
+        <small>${esc(ziel.text)}</small><b>${esc(ziel.lektion.id)} · ${esc(ziel.lektion.titel)}</b><small>${abschnittText}</small></a>`
+    : `<a class="weiter-knopf" id="weiter" href="#/abschluss"><small>Alles geschafft</small><b>Abschluss ansehen</b><small>${kurs.lektionen.length} von ${kurs.lektionen.length}</small></a>`;
   haupt.innerHTML = `
   <div class="ansicht">
+    <p class="boot${tippt}" aria-hidden="true"><span class="boot-befehl">$ ki-von-null --status</span><span class="boot-antwort">${kurs.lektionen.length} Lektionen · ${kurs.module.length} Bosse · ${b.fertig} geschafft · ${fortschritt.serverOk ? 'Fortschritt doppelt gesichert' : 'Fortschritt nur im Browser'}</span></p>
     <div class="start-kopf">
       <div>
         <h1>Deine eigene KI,<br>Neuron für Neuron.</h1>
         <p>Vom ersten Neuron bis zum Mini-GPT, das deinen Text fortsetzt. Jede Lektion: eine Idee, eine Aufgabe, ein sichtbares Ergebnis.</p>
       </div>
-      ${ziel ? `<a class="weiter-knopf" id="weiter" href="#/l/${ziel.lektion.id}${ziel.abschnitt ? '/' + encodeURIComponent(ziel.abschnitt) : ''}">
-        <small>${esc(ziel.text)}</small><b>${esc(ziel.lektion.id)} · ${esc(ziel.lektion.titel)}</b><small>${abschnittText}</small></a>` : ''}
+      ${weiterHtml}
     </div>
+    ${rest.length ? `<div class="rest-offen"><b>Rest offen:</b> ${rest.map(l => `<a class="chip ${status(l.id)}" href="#/l/${l.id}">${esc(l.id)} · ${status(l.id) === 'kurz' ? 'nur Kurzversion' : 'geliehen, später selbst bauen'}</a>`).join(' ')}</div>` : ''}
     <div class="karte-rahmen" id="karte"></div>
-    <div class="legende"><span><i></i>offen</span><span><i class="f"></i>geschafft</span><span><i class="j"></i>du bist hier</span><span><i class="b"></i>Bosskampf</span></div>
+    <div class="legende"><span><i></i>offen</span><span><i class="f"></i>geschafft</span><span><i class="k"></i>gestrichelt: nur Kurzversion</span><span><i class="g"></i>lila: geliehen</span><span><i class="j"></i>du bist hier</span><span><i class="b"></i>Bosskampf</span></div>
     ${modulListe(kurs.module, status, akt)}
     <div class="statistik">
       <span><b>${b.fertig}</b>von ${kurs.lektionen.length} geschafft</span>
       <span><b>${b.bosse}</b>von ${kurs.module.length} Bossen besiegt</span>
-      <span><b>${Math.floor(rest / 60)} h ${rest % 60} min</b>Restzeit, geschätzt</span>
+      ${bossId ? `<span><b>${dauerText(bisBoss)}</b>bis zum Bosskampf ${esc(bossId)}, geschätzt</span>` : ''}
     </div>
     <div class="start-raster">
       <a class="kachel" href="#/n/KI Masterplan"><h3>Masterplan</h3><p>Alle Module, Zeitbedarf und Wochenplan.</p></a>
@@ -202,62 +269,91 @@ async function zeigeLektion(id, abschnitt) {
   if (!l) return nichtGefunden('Lektion ' + id + ' gibt es nicht.');
   setzeNav('karte');
   const text = await ladeNotiz(l.pfad);
+  ansicht.text = text;
+  ansicht.pfad = l.pfad;
   const { daten, rumpf } = parseFrontmatter(text);
   const kontrollen = kontrollenAus(rumpf);
   const kurzIds = String(daten.kurzversion || '').split(/[,\s]+/).filter(x => /^K\d+$/i.test(x)).map(x => x.toUpperCase());
   const naechsteL = naechste(id);
-  const st = fortschritt.lektion(id);
   const modul = kurs.module.find(m => m.lektionen.includes(l));
   const boss = l.art === 'boss';
+  const pos = modul.lektionen.indexOf(l);
+  const bossIdx = modul.lektionen.findIndex(x => x.art === 'boss');
+  const modulRest = modul.lektionen.filter(x => offen(x.id)).reduce((s, x) => s + minuten(x), 0);
+  const ort = (boss ? `Bosskampf von M${modul.nr}` : `Lektion ${pos + 1} von ${modul.lektionen.length} in M${modul.nr}` + (bossIdx > pos ? ` · Bosskampf in ${bossIdx - pos}` : ''))
+    + ` · Modul noch ${dauerText(modulRest)}`;
+  timer.setzeTitel(l.id + ' ' + (l.titel || ''));
+  abschnittJetzt = { id: '', titel: '' };
 
   haupt.innerHTML = `
   <div class="ansicht lektion">
     <nav class="schiene" aria-label="Abschnitte"><ol id="schiene"></ol></nav>
     <article>
       <header class="lektion-kopf">
+        <p class="prompt-zeile" aria-hidden="true">~/ki-von-null/M${zweistellig(modul.nr)} $ ./start ${esc(l.id)}</p>
         <div class="zeile">
           <span class="chip ${boss ? 'boss' : 'id'}">${esc(l.id)}</span>
           <span class="chip">M${esc(l.modul)} ${esc(l.modulname || '')}</span>
           <span>${esc(l.minuten || '?')} Minuten</span>
           ${l.aufgabe ? `<span>Aufgabe: ${esc(l.aufgabe)}</span>` : ''}
-          ${st.fertig ? '<span class="chip fertig">geschafft</span>' : ''}
+          <span class="chip status-chip" id="status-chip" hidden></span>
         </div>
         <h1>${esc(l.titel || daten.titel || id)}</h1>
+        <p class="ort">${esc(ort)}</p>
         <div class="werkzeuge">
-          <button class="knopf timer" id="timer" type="button" title="Fokus-Timer starten oder anhalten">Fokus ${esc(l.minuten || 25)}:00</button>
+          <button class="knopf timer" id="timer" type="button" aria-pressed="false" title="Fokus-Timer starten oder anhalten. Er läuft auch weiter, wenn du die Seite wechselst.">Fokus</button>
           ${rumpf.includes('[!kurz]') ? '<button class="knopf" id="kurz" type="button" aria-pressed="false">5-Minuten-Version</button>' : ''}
           ${naechsteL ? `<a class="knopf" href="#/l/${naechsteL.id}">Überspringen</a>` : ''}
         </div>
       </header>
       <div class="inhalt" id="lektion-inhalt"></div>
     </article>
-    <aside class="pruefstand" id="pruefstand"></aside>
-  </div>`;
+    <aside class="pruefstand" id="pruefstand" aria-label="Prüfstand"></aside>
+  </div>
+  <a class="knopf pruef-sprung" id="pruef-sprung" href="#/l/${esc(id)}/pruefstand" hidden>Prüfstand</a>`;
 
   const inhalt = document.getElementById('lektion-inhalt');
   inhalt.innerHTML = renderMarkdown(rumpf, linkCtx());
   const abschnitte = gliedere(inhalt);
   baueSchiene(abschnitte, id);
-  baueSchritte(inhalt, id);
+  const schritte = baueSchritte(inhalt, id);
   merkeHinweise(inhalt, id);
-  baueWeiter(inhalt, naechsteL);
+  baueVorhersagen(inhalt, id);
+  const aufgabe = abschnitte.find(a => a.id === 'aufgabe') || abschnitte[0] || null;
+  baueWeiter(inhalt, l, naechsteL, aufgabe);
+  const verdeck = verdeckeSollwerte(inhalt);
   await montiereWidgets(inhalt, id);
-  const pruef = bauePruefstand(document.getElementById('pruefstand'), l, kontrollen, kurzIds, naechsteL);
-  baueTimer(document.getElementById('timer'), +l.minuten || 25);
+  let kurzAn = false;
+  pruefstand = bauePruefstand(document.getElementById('pruefstand'), l, kontrollen, kurzIds, { schritte, verdeck });
+  const timerKnopf = document.getElementById('timer');
+  aufraeumen.push(timer.knopf(timerKnopf, () => (kurzAn ? 5 : (+l.minuten || 25)), id));
+  timerKnopf.addEventListener('timer', () => arbeit(id));
+  platzierePruefstand(inhalt);
+
   const kurzKnopf = document.getElementById('kurz');
   if (kurzKnopf) {
-    const setze = an => {
+    const setze = (an, vomKlick) => {
+      kurzAn = an;
       kurzKnopf.setAttribute('aria-pressed', String(an));
-      inhalt.classList.toggle('nur-kurz', an);
+      kurzKnopf.textContent = an ? '5-Minuten-Version: an' : '5-Minuten-Version';
+      inhalt.classList.toggle('kurz-modus', an);
       const box = inhalt.querySelector('[data-typ="kurz"]');
-      if (box && box.tagName === 'DETAILS') box.open = an || box.open;
-      pruef.kurzModus(an);
-      sessionStorage.setItem('kivn.kurz', an ? '1' : '0');
+      if (box && box.tagName === 'DETAILS' && an) box.open = true;
+      pruefstand.kurzModus(an);
+      timer.zeigeNeu();
+      if (an) sessionStorage.setItem('kivn.kurz', id);
+      else if (sessionStorage.getItem('kivn.kurz') === id) sessionStorage.removeItem('kivn.kurz');
+      if (an && vomKlick) {
+        if (box) box.scrollIntoView({ behavior: sanft(), block: 'start' });
+        arbeit(id);
+      }
     };
-    kurzKnopf.addEventListener('click', () => setze(kurzKnopf.getAttribute('aria-pressed') !== 'true'));
-    if (sessionStorage.getItem('kivn.kurz') === '1') setze(true);
+    kurzKnopf.addEventListener('click', () => setze(!kurzAn, true));
+    if (sessionStorage.getItem('kivn.kurz') === id) setze(true, false);
   }
-  fortschritt.aendere(d => { d.letzte = { id, abschnitt: abschnitt || (d.letzte && d.letzte.id === id ? d.letzte.abschnitt : '') || '', zeit: Date.now() }; }, true);
+  // Wer zwei Minuten in einer Lektion bleibt, arbeitet daran
+  const zweiMinuten = setTimeout(() => arbeit(id), 120000);
+  aufraeumen.push(() => clearTimeout(zweiMinuten));
   if (abschnitt) setTimeout(() => scrolleZu(abschnitt), 60); else window.scrollTo(0, 0);
   scrollWiederherstellen();
 }
@@ -286,6 +382,7 @@ function baueSchiene(abschnitte, id) {
   const ol = document.getElementById('schiene');
   ol.innerHTML = abschnitte.map(a => `<li data-id="${esc(a.id)}"><a href="#/l/${id}/${encodeURIComponent(a.id)}">${esc(a.titel)}</a></li>`).join('');
   if (!('IntersectionObserver' in window)) return;
+  const titel = new Map(abschnitte.map(a => [a.id, a.titel]));
   let merkTimer = null;
   const beob = new IntersectionObserver(eintraege => {
     for (const e of eintraege) {
@@ -294,8 +391,14 @@ function baueSchiene(abschnitte, id) {
       ol.querySelectorAll('li').forEach(li => li.classList.toggle('hier', li.dataset.id === aid));
       const li = ol.querySelector(`li[data-id="${CSS.escape(aid)}"]`);
       if (li) li.classList.add('gesehen');
+      abschnittJetzt = { id: aid, titel: titel.get(aid) || '' };
       clearTimeout(merkTimer);
-      merkTimer = setTimeout(() => fortschritt.aendere(d => { d.letzte = { id, abschnitt: aid, zeit: Date.now() }; }, true), 500);
+      merkTimer = setTimeout(() => {
+        const d = fortschritt.daten;
+        if (d.letzte && d.letzte.id === id && d.letzte.abschnitt !== aid) {
+          fortschritt.aendere(dd => { dd.letzte.abschnitt = aid; dd.letzte.abschnittTitel = titel.get(aid) || ''; }, true);
+        }
+      }, 500);
     }
   }, { rootMargin: '-30% 0px -60% 0px' });
   abschnitte.forEach(a => beob.observe(a.sektion));
@@ -305,6 +408,7 @@ function baueSchiene(abschnitte, id) {
 // „Tu das“-Schritte abhaken
 function baueSchritte(inhalt, id) {
   const boxen = [...inhalt.querySelectorAll('.callout-todo')];
+  const setzer = [];
   boxen.forEach((box, i) => {
     const knopf = document.createElement('button');
     knopf.type = 'button';
@@ -316,19 +420,23 @@ function baueSchritte(inhalt, id) {
       knopf.setAttribute('aria-pressed', String(fertig));
     };
     knopf.addEventListener('click', () => {
-      const s = fortschritt.lektion(id);
-      const war = s.schritte.includes(i);
-      fortschritt.aendere(() => {
+      const war = fortschritt.lektion(id).schritte.includes(i);
+      fortschritt.aendere(d => {
+        const s = fortschritt.lektion(id);
         if (war) s.schritte = s.schritte.filter(x => x !== i);
         else s.schritte.push(i);
+        merkeArbeit(d, id);
       });
       setze();
       if (!war) toast('+' + XP.schritt + ' XP · Schritt ' + (i + 1) + ' von ' + boxen.length, 'gut', 1800);
       aktualisiereRang();
+      if (pruefstand) pruefstand.info();
     });
     box.appendChild(knopf);
     setze();
+    setzer.push(setze);
   });
+  return { anzahl: boxen.length, auffrischen() { setzer.forEach(f => f()); } };
 }
 
 function merkeHinweise(inhalt, id) {
@@ -337,20 +445,117 @@ function merkeHinweise(inhalt, id) {
     d.addEventListener('toggle', () => {
       if (!d.open) return;
       const s = stufe[d.dataset.typ] || 0;
-      if (s > (fortschritt.lektion(id).hinweis || 0)) fortschritt.aendere(() => { fortschritt.lektion(id).hinweis = s; }, true);
+      fortschritt.aendere(dd => {
+        const st = fortschritt.lektion(id);
+        if (s > (st.hinweis || 0)) st.hinweis = s;
+        merkeArbeit(dd, id);
+      }, true);
+      if (pruefstand) pruefstand.info();
     });
   });
 }
 
-function baueWeiter(inhalt, naechsteL) {
+// Feld „Deine Vorhersage“ in jedem Vorhersage-Kasten
+function baueVorhersagen(inhalt, id) {
+  [...inhalt.querySelectorAll('.callout-vorhersage')].forEach((box, i) => {
+    const wert = (fortschritt.lektion(id).vorhersagen || {})[i] || '';
+    const feld = document.createElement('div');
+    feld.className = 'vorhersage-feld';
+    feld.innerHTML = `<label for="vh-${i}">Deine Vorhersage</label>
+      <div class="eingabe-zeile"><input id="vh-${i}" class="feld" type="text" autocomplete="off" spellcheck="false" value="${esc(wert)}" placeholder="kurz notieren, dann ausprobieren">
+      <button class="knopf klein" type="button">Festhalten</button></div>
+      <span class="status-zeile" aria-live="polite"></span>`;
+    box.appendChild(feld);
+    const eingabe = feld.querySelector('input');
+    const knopf = feld.querySelector('button');
+    const zeile = feld.querySelector('.status-zeile');
+    const zeige = () => {
+      const s = fortschritt.lektion(id);
+      const v = (s.vorhersagen || {})[i];
+      zeile.textContent = !v ? '' : s.fertig ? 'Lektion grün. Stimmte deine Vorhersage?' : 'Festgehalten. Jetzt ausprobieren und vergleichen.';
+      box.classList.toggle('erledigt', !!v);
+    };
+    const sichern = () => {
+      const v = eingabe.value.trim();
+      fortschritt.aendere(d => {
+        const s = fortschritt.lektion(id);
+        s.vorhersagen = s.vorhersagen || {};
+        if (v) s.vorhersagen[i] = v; else delete s.vorhersagen[i];
+        merkeArbeit(d, id);
+      }, true);
+      zeige();
+      if (v) toast('Vorhersage festgehalten.', 'gut', 1600);
+    };
+    knopf.addEventListener('click', sichern);
+    eingabe.addEventListener('keydown', e => { if (e.key === 'Enter') sichern(); });
+    zeige();
+  });
+}
+
+function baueWeiter(inhalt, l, naechsteL, aufgabe) {
   const sek = inhalt.querySelector('section[data-abschnitt="hier-geht-es-weiter"]');
   if (!sek) return;
   sek.classList.add('weiter-ende');
-  if (naechsteL) {
-    const p = document.createElement('p');
-    p.innerHTML = `<a class="knopf primaer" id="weiter-knopf" href="#/l/${naechsteL.id}">Weiter: ${esc(naechsteL.id)} · ${esc(naechsteL.titel)}</a> <a class="knopf" href="#/">Zur Karte</a>`;
-    sek.appendChild(p);
+  const p = document.createElement('p');
+  p.className = 'weiter-knoepfe';
+  const letzte = kurs.lektionen[kurs.lektionen.length - 1];
+  if (naechsteL) p.innerHTML = `<a class="knopf primaer" id="weiter-knopf" href="#/l/${naechsteL.id}">Weiter: ${esc(naechsteL.id)} · ${esc(naechsteL.titel)}</a> <a class="knopf" href="#/">Zur Karte</a>`;
+  else if (letzte && letzte.id === l.id) p.innerHTML = '<a class="knopf primaer" id="weiter-knopf" href="#/abschluss">Abschluss ansehen</a> <a class="knopf" href="#/">Zur Karte</a>';
+  else p.innerHTML = '<a class="knopf primaer" href="#/">Zur Karte</a>';
+  sek.appendChild(p);
+  // Im 5-Minuten-Modus steht hier kein Erfolgstext, sondern der Plan fürs nächste Mal
+  const kurz = document.createElement('div');
+  kurz.className = 'kurz-weiter';
+  const ab = aufgabe ? `<a href="#/l/${l.id}/${encodeURIComponent(aufgabe.id)}">${esc(aufgabe.titel)}</a>` : 'Aufgabe';
+  kurz.innerHTML = `<p><b>Kurzversion: Das reicht für heute.</b> Nächstes Mal machst du den Rest von ${esc(l.id)}, ab „${ab}“. Ist die Kurzversion grün, steht der Rest auf der Karte unter „Rest offen“.</p>
+    <p><a class="knopf primaer" href="#/">Zur Karte</a>${naechsteL ? ` <a class="knopf" href="#/l/${naechsteL.id}">Trotzdem weiter: ${esc(naechsteL.id)}</a>` : ''}</p>`;
+  sek.appendChild(kurz);
+}
+
+// Sollwerte in der Kontrolltabelle verdecken, bis du etwas eingetragen hast
+function verdeckeSollwerte(inhalt) {
+  const zellen = new Map();
+  const sek = inhalt.querySelector('section[data-abschnitt="kontrollwerte"]');
+  if (sek) {
+    for (const tab of sek.querySelectorAll('table')) {
+      const kopf = [...tab.querySelectorAll('thead th')].map(th => th.textContent.trim().toLowerCase());
+      const i = kopf.indexOf('sollwert');
+      if (i < 0) continue;
+      let neu = 0;
+      for (const tr of tab.querySelectorAll('tbody tr')) {
+        const k = (tr.children[0] ? tr.children[0].textContent : '').trim().toUpperCase();
+        const z = tr.children[i];
+        if (!z || !/^K\d+$/.test(k)) continue;
+        z.classList.add('verdeckt');
+        z.tabIndex = 0;
+        z.setAttribute('role', 'button');
+        z.setAttribute('aria-label', 'Sollwert ' + k + ' zeigen');
+        z.title = 'Klick zeigt den Sollwert';
+        const zeigen = () => {
+          z.classList.remove('verdeckt');
+          z.removeAttribute('role');
+          z.removeAttribute('aria-label');
+          z.removeAttribute('tabindex');
+          z.removeAttribute('title');
+        };
+        z.addEventListener('click', zeigen);
+        z.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zeigen(); } });
+        zellen.set(k, zeigen);
+        neu++;
+      }
+      if (neu) {
+        const hinweis = document.createElement('p');
+        hinweis.className = 'hinweis-zeile';
+        hinweis.textContent = 'Sollwerte sind verdeckt, damit deine Vorhersage zählt. Ein Klick zeigt einen Wert. Trägst du im Prüfstand etwas ein, erscheint er von selbst.';
+        (tab.closest('.tabelle-wrap') || tab).before(hinweis);
+      }
+    }
   }
+  return {
+    pruefe(eingaben, fertig) {
+      for (const [k, zeigen] of zellen) if (fertig || String(eingaben[k] || '').trim()) zeigen();
+    }
+  };
 }
 
 async function montiereWidgets(wurzel, lektionId) {
@@ -370,52 +575,51 @@ async function montiereWidgets(wurzel, lektionId) {
   }
 }
 
-function baueTimer(knopf, minuten) {
-  let rest = minuten * 60, laeuft = false, uhr = null;
-  const zeige = () => {
-    const m = Math.floor(rest / 60), s = rest % 60;
-    knopf.textContent = (laeuft ? 'Fokus läuft ' : 'Fokus ') + m + ':' + String(s).padStart(2, '0');
+// Schmale Fenster (Terminal links, Browser rechts): Prüfstand direkt hinter die Kontrollwerte
+function platzierePruefstand(inhalt) {
+  const ps = document.getElementById('pruefstand');
+  const huelle = document.querySelector('.ansicht.lektion');
+  const sprung = document.getElementById('pruef-sprung');
+  const schmal = matchMedia('(max-width: 1100px)');
+  const platziere = () => {
+    const kw = inhalt.querySelector('section[data-abschnitt="kontrollwerte"]');
+    if (schmal.matches && kw) { if (kw.nextElementSibling !== ps) kw.after(ps); }
+    else if (ps.parentElement !== huelle) huelle.appendChild(ps);
+    sprung.hidden = !schmal.matches;
   };
-  knopf.addEventListener('click', () => {
-    if (rest <= 0) { rest = minuten * 60; knopf.classList.remove('vorbei'); }
-    laeuft = !laeuft;
-    knopf.classList.toggle('laeuft', laeuft);
-    if (laeuft) {
-      uhr = setInterval(() => {
-        rest--;
-        if (rest <= 0) {
-          clearInterval(uhr); laeuft = false; rest = 0;
-          knopf.classList.remove('laeuft'); knopf.classList.add('vorbei');
-          toast('Zeit um. Steh kurz auf, trink etwas. Danach: weiter oder Schluss für heute – beides ist okay.', 'gut', 9000);
-        }
-        zeige();
-      }, 1000);
-    } else clearInterval(uhr);
-    zeige();
-  });
-  knopf.setzeMinuten = m => { if (!laeuft) { minuten = m; rest = m * 60; zeige(); } };
-  aufraeumen.push(() => clearInterval(uhr));
-  zeige();
+  platziere();
+  schmal.addEventListener('change', platziere);
+  let beob = null;
+  if ('IntersectionObserver' in window) {
+    beob = new IntersectionObserver(e => sprung.classList.toggle('weg', e[0].isIntersecting));
+    beob.observe(ps);
+  }
+  aufraeumen.push(() => { schmal.removeEventListener('change', platziere); if (beob) beob.disconnect(); });
 }
 
 // ------------------------------------------------------------------ Prüfstand
-function bauePruefstand(box, l, kontrollen, kurzIds, naechsteL) {
+function bauePruefstand(box, l, kontrollen, kurzIds, { schritte, verdeck }) {
   const id = l.id;
   const st = fortschritt.lektion(id);
   let kurz = false;
+  let geliehenGemeldet = false;
   box.innerHTML = `
   <section class="panel" aria-labelledby="pt">
     <h2 id="pt">Prüfstand</h2>
-    <p class="klein">Trag deine Ergebnisse ein oder füg die Ausgabe deines Programms ein. Geprüft wird sofort.</p>
+    <p class="klein">Trag deine Ergebnisse ein oder füg die Ausgabe deines Programms ein. Geprüft wird sofort. Tipp: Druck K1, sobald du ihn hast, und prüf gleich.</p>
+    <p class="kurz-banner" id="kurz-banner" hidden></p>
     <div id="kontrollen"></div>
     ${kontrollen.length ? `<label class="sr-only" for="einfuegen">Programmausgabe einfügen</label>
     <textarea class="einfuegen" id="einfuegen" spellcheck="false" placeholder="Ausgabe hier einfügen, zum Beispiel:&#10;K1 0.5&#10;K2 12"></textarea>` : ''}
-    <div class="urteil" id="urteil"></div>
+    <div class="urteil" id="urteil" aria-live="polite"></div>
   </section>
   <section class="panel">
     <h2>Diese Lektion</h2>
     <p class="klein" id="lektion-info"></p>
-    <button class="knopf klein" id="manuell" type="button"></button>
+    <div class="knopf-reihe">
+      <button class="knopf klein" id="manuell" type="button"></button>
+      <button class="knopf klein" id="geliehen" type="button" aria-pressed="false" title="Notausgang: Referenz von Claude abgetippt. Die Lektion steht dann unter „Rest offen“."></button>
+    </div>
   </section>`;
   const liste = box.querySelector('#kontrollen');
   liste.innerHTML = kontrollen.length ? kontrollen.map(k => `
@@ -428,45 +632,83 @@ function bauePruefstand(box, l, kontrollen, kurzIds, naechsteL) {
     </div>`).join('') : '<p class="klein">Diese Lektion hat keine Kontrollwerte. Hak sie unten ab, wenn du fertig bist.</p>';
 
   const urteil = box.querySelector('#urteil');
-  const aktiv = () => kontrollen.filter(k => !kurz || !kurzIds.length || kurzIds.includes(k.id));
+  const banner = box.querySelector('#kurz-banner');
+
+  function zeigeStatus() {
+    const chip = document.getElementById('status-chip');
+    if (!chip) return;
+    const s = status(id);
+    chip.hidden = !s;
+    chip.className = 'chip status-chip ' + s;
+    chip.textContent = s === 'fertig' ? 'geschafft' : s === 'kurz' ? 'Kurzversion, Rest offen' : s === 'geliehen' ? 'geliehen' : '';
+  }
 
   function pruefeAlle(feiern = true) {
-    const eingaben = fortschritt.lektion(id).eingaben;
-    let ok = 0;
+    const s = fortschritt.lektion(id);
+    const eingaben = s.eingaben;
+    const ergebnis = {};
     for (const k of kontrollen) {
       const zeile = liste.querySelector(`[data-k="${k.id}"]`);
-      const sichtbar = aktiv().includes(k);
-      zeile.hidden = !sichtbar;
+      zeile.hidden = kurz && kurzIds.length > 0 && !kurzIds.includes(k.id);
       const r = pruefe(k, eingaben[k.id], eingaben);
+      ergebnis[k.id] = r.ok;
       zeile.classList.toggle('ok', r.ok === true);
       zeile.classList.toggle('falsch', r.ok === false);
       zeile.querySelector('.status').textContent = r.ok === true ? '✓' : r.ok === false ? '✗' : '';
       const soll = zeile.querySelector('.soll');
       soll.hidden = r.ok !== false;
       soll.textContent = 'Soll: ' + k.soll + (k.toleranz && !/^(exakt|–|-)$/i.test(k.toleranz) ? ' (' + k.toleranz + ')' : '') + (r.hinweis && r.ok === false && /Erwarte|Trag/.test(r.hinweis) ? ' · ' + r.hinweis : '');
-      if (r.ok === true && sichtbar) ok++;
     }
-    const n = aktiv().length;
-    urteil.className = 'urteil' + (n && ok === n ? ' ok' : ok ? ' teil' : '');
-    urteil.textContent = !n ? '' : ok === n ? (kurz ? 'Kurzversion geschafft!' : 'Alles grün. Lektion geschafft!') : `${ok} von ${n} passen`;
-    if (n && ok === n && feiern) geschafft();
+    const zaehle = ids => ids.filter(k => ergebnis[k] === true).length;
+    const alle = kontrollen.map(k => k.id);
+    const aktiv = kurz && kurzIds.length ? kurzIds : alle;
+    const ok = zaehle(aktiv), n = aktiv.length;
+    const alleOk = alle.length > 0 && zaehle(alle) === alle.length;
+    const kurzOk = kurzIds.length > 0 && zaehle(kurzIds) === kurzIds.length;
+    let text = '', klasse = '';
+    if (n) {
+      if (ok === n) {
+        klasse = ' ok';
+        text = kurz && kurzIds.length ? 'Kurzversion geschafft!' : s.geliehen ? 'Alles grün, mit geliehener Lösung.' : 'Alles grün. Lektion geschafft!';
+      } else {
+        klasse = ok ? ' teil' : '';
+        text = `${ok} von ${n} passen` + (!kurz && kurzOk ? ' · Kurzversion geschafft ✓' : '');
+      }
+    }
+    urteil.className = 'urteil' + klasse;
+    urteil.textContent = text;
+    const sprung = document.getElementById('pruef-sprung');
+    if (sprung) sprung.textContent = n ? `Prüfstand · ${ok} von ${n} ✓` : 'Prüfstand';
+    verdeck.pruefe(eingaben, !!s.fertig);
+    if (feiern) {
+      if (alleOk) geschafft();
+      else if (kurzOk) kurzGeschafft();
+    }
     info();
+  }
+
+  function kurzGeschafft() {
+    const s = fortschritt.lektion(id);
+    if (s.kurz || s.fertig) return;
+    fortschritt.aendere(d => { s.kurz = true; merkeArbeit(d, id); });
+    toast('+' + XP.kurz + ' XP · Kurzversion von ' + id + ' geschafft. Der Rest wartet hier.', 'gut', 5000);
+    strahl();
   }
 
   function geschafft() {
     const s = fortschritt.lektion(id);
-    if (kurz && kurzIds.length) {
-      if (s.kurz || s.fertig) return;
-      fortschritt.aendere(() => { s.kurz = true; });
-      toast('+' + XP.kurz + ' XP · Kurzversion von ' + id + ' geschafft. Die ganze Lektion bringt mehr.', 'gut');
-      strahl();
+    if (s.fertig) return;
+    if (s.geliehen) {
+      if (!geliehenGemeldet) {
+        geliehenGemeldet = true;
+        toast('Alles grün mit der geliehenen Lösung. Die Lektion bleibt als „geliehen“ markiert. Hast du sie später selbst gebaut, nimm die Markierung weg.', '', 8000);
+      }
       return;
     }
-    if (s.fertig) return;
     const vorher = bilanz(fortschritt.daten, kurs.lektionen);
-    fortschritt.aendere(() => { s.fertig = true; s.fertigAm = Date.now(); });
+    fortschritt.aendere(d => { s.fertig = true; s.fertigAm = Date.now(); merkeArbeit(d, id); });
     const nachher = bilanz(fortschritt.daten, kurs.lektionen);
-    strahl();
+    strahl(l.art === 'boss');
     toast('+' + (l.art === 'boss' ? XP.boss : XP.lektion) + ' XP · ' + id + ' geschafft!', 'gut', 5000);
     if (nachher.rang !== vorher.rang) setTimeout(() => toast('Neuer Rang: ' + nachher.rang, 'gut', 6000), 700);
     const w = document.getElementById('weiter-knopf');
@@ -476,52 +718,87 @@ function bauePruefstand(box, l, kontrollen, kurzIds, naechsteL) {
 
   function info() {
     const s = fortschritt.lektion(id);
-    const schritte = document.querySelectorAll('#lektion-inhalt .callout-todo').length;
     const teile = [];
-    if (schritte) teile.push(`Schritte: ${s.schritte.length} von ${schritte}`);
-    teile.push(s.hinweis ? `Hinweise genutzt bis Stufe ${s.hinweis}` : 'Noch keinen Hinweis gebraucht');
-    if (s.fertig) teile.push('Status: geschafft');
-    else if (s.kurz) teile.push('Status: Kurzversion geschafft');
+    if (schritte.anzahl) teile.push(`Schritte: ${s.schritte.length} von ${schritte.anzahl}`);
+    teile.push(s.hinweis ? `Hinweise: bis Stufe ${s.hinweis} offen` : 'Hinweise: noch zu');
+    if (s.fertig) teile.push('Status: geschafft' + (s.ohnePruefung ? ' (ohne Prüfung)' : ''));
+    else if (s.geliehen) teile.push('Status: geliehen, später selbst bauen');
+    else if (s.kurz) teile.push('Status: Kurzversion geschafft, Rest offen');
     box.querySelector('#lektion-info').textContent = teile.join(' · ');
-    const m = box.querySelector('#manuell');
-    m.textContent = s.fertig ? 'Wieder als offen markieren' : 'Ohne Prüfung abhaken';
+    box.querySelector('#manuell').textContent = s.fertig ? 'Wieder als offen markieren' : 'Ohne Prüfung abhaken';
+    const g = box.querySelector('#geliehen');
+    g.textContent = s.geliehen ? 'Selbst gebaut: Markierung weg' : 'Geliehen (Notausgang)';
+    g.setAttribute('aria-pressed', String(!!s.geliehen));
+    g.hidden = !!s.fertig;
+    zeigeStatus();
   }
 
   liste.addEventListener('input', e => {
     const zeile = e.target.closest('.kontrolle');
     if (!zeile) return;
     const k = zeile.dataset.k;
-    fortschritt.aendere(() => { fortschritt.lektion(id).eingaben[k] = e.target.value; }, true);
+    fortschritt.aendere(d => { fortschritt.lektion(id).eingaben[k] = e.target.value; merkeArbeit(d, id); }, true);
     pruefeAlle();
   });
   const einf = box.querySelector('#einfuegen');
   if (einf) einf.addEventListener('input', () => {
-    const werte = leseAusgabe(einf.value);
-    const s = fortschritt.lektion(id);
-    let n = 0;
-    for (const [k, v] of Object.entries(werte)) {
-      const input = box.querySelector('#in-' + k);
-      if (input) { input.value = v; s.eingaben[k] = v; n++; }
-    }
-    if (n) { fortschritt.aendere(() => {}, true); pruefeAlle(); }
+    const passend = Object.entries(leseAusgabe(einf.value)).filter(([k]) => box.querySelector('#in-' + k));
+    if (!passend.length) return;
+    fortschritt.aendere(d => {
+      const s = fortschritt.lektion(id);
+      for (const [k, v] of passend) { s.eingaben[k] = v; box.querySelector('#in-' + k).value = v; }
+      merkeArbeit(d, id);
+    }, true);
+    pruefeAlle();
   });
   box.querySelector('#manuell').addEventListener('click', () => {
     const s = fortschritt.lektion(id);
-    if (s.fertig) fortschritt.aendere(() => { s.fertig = false; s.kurz = false; });
-    else { geschafftManuell(); return; }
+    if (s.fertig) {
+      fortschritt.aendere(() => { s.fertig = false; s.kurz = false; s.ohnePruefung = false; });
+    } else {
+      fortschritt.aendere(d => { s.fertig = true; s.fertigAm = Date.now(); s.ohnePruefung = true; s.geliehen = false; merkeArbeit(d, id); });
+      strahl();
+      toast(id + ' abgehakt.', 'gut');
+    }
     pruefeAlle(false);
     aktualisiereRang();
   });
-  function geschafftManuell() {
+  box.querySelector('#geliehen').addEventListener('click', () => {
     const s = fortschritt.lektion(id);
-    fortschritt.aendere(() => { s.fertig = true; s.fertigAm = Date.now(); s.ohnePruefung = true; });
-    strahl();
-    toast(id + ' abgehakt.', 'gut');
-    pruefeAlle(false);
+    if (!s.geliehen) {
+      geliehenGemeldet = true;
+      fortschritt.aendere(d => { s.geliehen = true; s.geliehenAm = Date.now(); merkeArbeit(d, id); });
+      toast(id + ' ist als geliehen markiert und steht auf der Karte unter „Rest offen“. Weiter geht’s, später baust du sie selbst.', 'gut', 6000);
+      pruefeAlle(false);
+    } else {
+      fortschritt.aendere(() => { s.geliehen = false; });
+      toast('Markierung entfernt. Sind alle Werte grün, zählt die Lektion als geschafft.', 'gut');
+      pruefeAlle(true);
+    }
     aktualisiereRang();
+  });
+
+  function auffrischen() {
+    const s = fortschritt.lektion(id);
+    for (const k of kontrollen) {
+      const eingabe = box.querySelector('#in-' + k.id);
+      if (eingabe && document.activeElement !== eingabe) eingabe.value = s.eingaben[k.id] || '';
+    }
+    schritte.auffrischen();
+    pruefeAlle(false);
   }
+
   pruefeAlle(false);
-  return { kurzModus(an) { kurz = an; pruefeAlle(false); } };
+  return {
+    kurzModus(an) {
+      kurz = an;
+      banner.hidden = !an;
+      banner.textContent = kurzIds.length ? `5-Minuten-Version: nur ${kurzIds.join(', ')}. Der Rest kann warten.` : '5-Minuten-Version: Mach nur, was im Kurz-Kasten steht.';
+      pruefeAlle(false);
+    },
+    info,
+    auffrischen
+  };
 }
 
 // ------------------------------------------------------------------ Notizen
@@ -530,7 +807,10 @@ async function zeigeNotiz(name, abschnitt) {
   const n = kurs.nachName.get(name);
   if (!n) return nichtGefunden('Notiz „' + name + '“ nicht gefunden.');
   setzeNav(name);
+  timer.setzeTitel(name.replace(/^KI /, ''));
   const text = await ladeNotiz(n.pfad);
+  ansicht.text = text;
+  ansicht.pfad = n.pfad;
   const { rumpf } = parseFrontmatter(text);
   haupt.innerHTML = `<div class="ansicht notiz inhalt" id="notiz">${renderMarkdown(rumpf, linkCtx())}</div>`;
   await montiereWidgets(document.getElementById('notiz'), null);
@@ -541,6 +821,7 @@ async function zeigeNotiz(name, abschnitt) {
 // ------------------------------------------------------------------ Labor
 async function zeigeLabor() {
   setzeNav('labor');
+  timer.setzeTitel('Labor');
   const teile = [
     ['neuron', 'Ein Neuron mit Reglern', 'L13'],
     ['softmax', 'Softmax und Temperatur', 'L17'],
@@ -560,29 +841,47 @@ async function zeigeLabor() {
 
 async function zeigeFinale() {
   setzeNav('finale');
+  timer.setzeTitel('Finale');
   haupt.innerHTML = `<div class="ansicht notiz inhalt" id="finale">
     <h1>Finale: deine KI, live</h1>
-    <p>Hier läuft das Mini-GPT, das du selbst trainiert und gespeichert hast. Die Website liest die Modelldatei von der Time Capsule und vergleicht sie mit der Kopie auf deinem Mac.</p>
+    <p>Hier läuft das Mini-GPT, das du selbst trainiert und gespeichert hast. Die Website liest die Modelldatei von der Time Capsule (oder deinem Plan-B-Ordner) und vergleicht sie mit der Kopie auf deinem Mac.</p>
     <div class="callout callout-interaktiv" data-widget="finale"></div>
   </div>`;
   await montiereWidgets(document.getElementById('finale'), 'B10');
 }
 
 // ------------------------------------------------------------------ Fortschritt
+function asciiBalken(f, n) {
+  const voll = n ? Math.round(10 * f / n) : 0;
+  return '[' + '█'.repeat(voll) + '░'.repeat(10 - voll) + ']';
+}
+
+function statusText(s) {
+  if (!s) return '–';
+  if (s.fertig) return '✓ geschafft' + (s.ohnePruefung ? ' (ohne Prüfung)' : '');
+  if (s.geliehen) return 'geliehen, später selbst bauen';
+  if (s.kurz) return 'Kurzversion, Rest offen';
+  return '–';
+}
+
 function zeigeFortschritt() {
   setzeNav('fortschritt');
+  timer.setzeTitel('Fortschritt');
   const b = bilanz(fortschritt.daten, kurs.lektionen);
   const datum = t => t ? new Date(t).toLocaleDateString('de-DE') : '';
   haupt.innerHTML = `<div class="ansicht notiz inhalt">
     <h1>Fortschritt</h1>
     <div class="statistik"><span><b>${b.xp}</b>XP</span><span><b>${esc(b.rang)}</b>Rang</span><span><b>${b.fertig}</b>von ${kurs.lektionen.length} geschafft</span><span><b>${b.bosse}</b>Bosse</span></div>
     <p class="hinweis-zeile">Gespeichert im Browser und in <code>Website/fortschritt.json</code>${fortschritt.serverOk ? '' : ' (Server gerade nicht erreichbar, nur im Browser)'}.</p>
-    ${kurs.module.map(m => `<h2>M${m.nr} ${esc(m.name)}</h2><div class="tabelle-wrap"><table><thead><tr><th>Lektion</th><th>Titel</th><th>Minuten</th><th>Status</th><th>Am</th></tr></thead><tbody>
-      ${m.lektionen.map(l => { const s = fortschritt.status(l.id) || {}; return `<tr><td><a href="#/l/${l.id}">${esc(l.id)}</a></td><td>${esc(l.titel)}</td><td>${esc(l.minuten || '')}</td><td>${s.fertig ? '✓ geschafft' + (s.ohnePruefung ? ' (ohne Prüfung)' : '') : s.kurz ? 'Kurzversion' : '–'}</td><td>${datum(s.fertigAm)}</td></tr>`; }).join('')}
-    </tbody></table></div>`).join('')}
+    ${kurs.module.map(m => {
+      const f = m.lektionen.filter(l => status(l.id) === 'fertig').length;
+      return `<h2>M${m.nr} ${esc(m.name)} <code class="ascii" aria-label="${f} von ${m.lektionen.length} geschafft">${asciiBalken(f, m.lektionen.length)} ${f}/${m.lektionen.length}</code></h2><div class="tabelle-wrap"><table><thead><tr><th>Lektion</th><th>Titel</th><th>Minuten</th><th>Status</th><th>Am</th></tr></thead><tbody>
+      ${m.lektionen.map(l => { const s = fortschritt.status(l.id); return `<tr><td><a href="#/l/${l.id}">${esc(l.id)}</a></td><td>${esc(l.titel)}</td><td>${esc(l.minuten || '')}</td><td>${statusText(s)}</td><td>${datum(s && s.fertigAm)}</td></tr>`; }).join('')}
+    </tbody></table></div>`;
+    }).join('')}
     <h2>Sichern und zurücksetzen</h2>
-    <p><button class="knopf" id="export" type="button">Fortschritt als Datei sichern</button>
-    <label class="knopf" for="import">Fortschritt aus Datei laden</label><input class="sr-only" type="file" id="import" accept="application/json,.json">
+    <p class="knopf-reihe"><button class="knopf" id="export" type="button">Fortschritt als Datei sichern</button>
+    <input class="sr-only datei-eingabe" type="file" id="import" accept="application/json,.json"><label class="knopf" for="import">Fortschritt aus Datei laden</label>
     <button class="knopf" id="reset" type="button">Alles zurücksetzen</button></p>
   </div>`;
   document.getElementById('export').addEventListener('click', () => {
@@ -596,29 +895,73 @@ function zeigeFortschritt() {
   document.getElementById('import').addEventListener('change', async e => {
     const datei = e.target.files[0];
     if (!datei) return;
-    try { fortschritt.ersetze(JSON.parse(await datei.text())); toast('Fortschritt geladen.', 'gut'); route(true); }
-    catch (err) { toast(err.message, 'fehler'); }
+    try {
+      fortschritt.ersetze(JSON.parse(await datei.text()));
+      toast('Fortschritt geladen.', 'gut');
+      await route(true, 'still');
+      const k = document.getElementById('import');
+      if (k) k.focus();
+    } catch (err) { toast(err.message, 'fehler'); }
   });
   document.getElementById('reset').addEventListener('click', () => {
     if (confirm('Wirklich den ganzen Fortschritt löschen? Das lässt sich nicht rückgängig machen. Sichere ihn vorher als Datei.')) {
-      fortschritt.zuruecksetzen(); toast('Fortschritt gelöscht.'); route(true);
+      fortschritt.zuruecksetzen();
+      toast('Fortschritt gelöscht.');
+      route(true, 'still');
     }
   });
+}
+
+// ------------------------------------------------------------------ Abschluss
+function zeigeAbschluss() {
+  setzeNav('');
+  timer.setzeTitel('Abschluss');
+  const b = bilanz(fortschritt.daten, kurs.lektionen);
+  const geschafft = allesGeschafft();
+  const nochOffen = kurs.lektionen.filter(l => status(l.id) !== 'fertig');
+  const lernzeit = kurs.lektionen.filter(l => status(l.id) === 'fertig').reduce((s, l) => s + minuten(l), 0);
+  const zusatz = l => (status(l.id) === 'kurz' ? ' · Kurzversion' : status(l.id) === 'geliehen' ? ' · geliehen' : '');
+  haupt.innerHTML = `<div class="ansicht notiz inhalt abschluss">
+    <pre class="banner" aria-hidden="true">${esc(BANNER)}</pre>
+    <h1>${geschafft ? 'Geschafft. Deine KI ist von null gebaut.' : 'Fast geschafft.'}</h1>
+    <p>Vom ersten Neuron bis zum Mini-GPT, das deinen Text fortsetzt: alles mit <code>numpy</code> und <code>math</code>, alles selbst geschrieben und mit echten Kontrollwerten geprüft.</p>
+    <div class="statistik">
+      <span><b>${b.fertig}</b>von ${kurs.lektionen.length} Lektionen</span>
+      <span><b>${b.bosse}</b>von ${kurs.module.length} Bossen</span>
+      <span><b>${b.xp}</b>XP</span>
+      <span><b>${esc(b.rang)}</b>Rang</span>
+      <span><b>${dauerText(lernzeit)}</b>Lernzeit laut Plan</span>
+    </div>
+    ${nochOffen.length ? `<h2>Noch offen</h2><p class="chips">${nochOffen.map(l => `<a class="chip ${status(l.id)}" href="#/l/${l.id}">${esc(l.id)}${zusatz(l)}</a>`).join(' ')}</p>` : ''}
+    <h2>Was du gebaut hast</h2>
+    <ul class="bau-liste">${kurs.module.map(m => `<li><span class="haken">${m.lektionen.every(l => status(l.id) === 'fertig') ? '✓' : '·'}</span> M${m.nr} ${esc(m.name)}</li>`).join('')}</ul>
+    <h2>Wie es weitergeht</h2>
+    <ul>
+      <li><a href="#/finale">Finale</a>: Lass deine KI schreiben, mit eigener Temperatur.</li>
+      <li><a href="#/n/KI Masterplan">Masterplan</a>: alle Module auf einen Blick.</li>
+      <li><a href="#/n/KI Spickzettel">Spickzettel</a>: die Formeln zum Nachschlagen.</li>
+    </ul>
+  </div>`;
 }
 
 // ------------------------------------------------------------------ Einstellungen
 async function zeigeEinstellungen() {
   setzeNav('einstellungen');
+  timer.setzeTitel('Einstellungen');
   let e = { timecapsule: '' };
   try { e = await (await fetch('/api/einstellungen', { cache: 'no-store' })).json(); } catch (err) { /* offline */ }
   haupt.innerHTML = `<div class="ansicht notiz inhalt">
     <h1>Einstellungen</h1>
-    <h2>Ordner auf der Time Capsule</h2>
-    <p>Dort liegt deine Modelldatei. Wenn die Time Capsule verbunden ist, steht sie im Finder unter „Orte“. Den Pfad bekommst du so: Ordner im Finder auswählen, <kbd>⌥</kbd> gedrückt halten, Rechtsklick, „… als Pfadname kopieren“.</p>
+    <h2>Ordner für die zweite Kopie</h2>
+    <p>Hier liegt die zweite Kopie deiner Modelldatei: auf der Time Capsule (Fall A in L45) oder bei Plan B auf einem USB-Stick oder in iCloud Drive. Den Pfad bekommst du so: Ordner im Finder auswählen, <kbd>⌥</kbd> gedrückt halten, Rechtsklick, „… als Pfadname kopieren“.</p>
+    <label class="feld-label" for="tc">Pfad des Ordners</label>
     <div class="eingabe-zeile"><input type="text" id="tc" class="feld" placeholder="/Volumes/Data/KI-Modelle" value="${esc(e.timecapsule || '')}"><button class="knopf primaer" id="tc-speichern" type="button">Speichern und prüfen</button></div>
-    <p class="status-zeile" id="tc-status"></p>
+    <p class="status-zeile" id="tc-status" aria-live="polite"></p>
     <h2>Gefundene Modelle</h2>
     <div id="modelle"><p class="status-zeile">Suche …</p></div>
+    <h2>Fokus-Timer</h2>
+    <p><label><input type="checkbox" id="ton" ${localStorage.getItem('kivn.ton') === '0' ? '' : 'checked'}> Ton, wenn die Zeit um ist</label></p>
+    <p><label><input type="checkbox" id="meldung" ${localStorage.getItem('kivn.meldung') === '1' ? 'checked' : ''}> Zusätzlich eine Mitteilung von macOS</label></p>
     <h2>Bewegung</h2>
     <p><label><input type="checkbox" id="ruhig" ${document.documentElement.dataset.ruhig === '1' ? 'checked' : ''}> Animationen reduzieren</label></p>
   </div>`;
@@ -626,11 +969,14 @@ async function zeigeEinstellungen() {
     const { modellListe } = await import('./modelle.js');
     const m = await modellListe();
     const zeile = x => `<tr><td>${esc(x.name)}</td><td>${(x.bytes / 1000).toFixed(1)} KB</td><td><code>${esc(x.sha256.slice(0, 12))}…</code></td><td>${new Date(x.geaendert * 1000).toLocaleString('de-DE')}</td></tr>`;
-    document.getElementById('modelle').innerHTML = `
+    const tabelle = liste => `<div class="tabelle-wrap"><table><thead><tr><th>Datei</th><th>Größe</th><th>SHA-256</th><th>Geändert</th></tr></thead><tbody>${liste.map(zeile).join('')}</tbody></table></div>`;
+    const box = document.getElementById('modelle');
+    if (!box) return;
+    box.innerHTML = `
       <h3>Mac: ${esc(m.mac_ordner || 'KI von Null/modelle')}</h3>
-      ${m.mac.length ? `<div class="tabelle-wrap"><table><thead><tr><th>Datei</th><th>Größe</th><th>SHA-256</th><th>Geändert</th></tr></thead><tbody>${m.mac.map(zeile).join('')}</tbody></table></div>` : '<p class="hinweis-zeile">Noch kein Modell gespeichert. Das passiert in L39.</p>'}
-      <h3>Time Capsule: ${esc(m.timecapsule_ordner || 'nicht eingestellt')}</h3>
-      ${m.timecapsule_erreichbar ? (m.timecapsule.length ? `<div class="tabelle-wrap"><table><thead><tr><th>Datei</th><th>Größe</th><th>SHA-256</th><th>Geändert</th></tr></thead><tbody>${m.timecapsule.map(zeile).join('')}</tbody></table></div>` : '<p class="hinweis-zeile">Ordner erreichbar, aber noch keine .npz-Datei darin.</p>') : '<p class="hinweis-zeile">Nicht erreichbar. Ist die Time Capsule verbunden? Siehe L45 und KI Pannenhilfe.</p>'}`;
+      ${m.mac.length ? tabelle(m.mac) : '<p class="hinweis-zeile">Noch kein Modell gespeichert. Das passiert in L39.</p>'}
+      <h3>Zweite Kopie: ${esc(m.timecapsule_ordner || 'nicht eingestellt')}</h3>
+      ${m.timecapsule_erreichbar ? (m.timecapsule.length ? tabelle(m.timecapsule) : '<p class="hinweis-zeile">Ordner erreichbar, aber noch keine .npz-Datei darin.</p>') : '<p class="hinweis-zeile">Nicht erreichbar. Ist die Time Capsule oder dein Plan-B-Ordner verbunden? Siehe L45 und KI Pannenhilfe.</p>'}`;
   };
   document.getElementById('tc-speichern').addEventListener('click', async () => {
     const st = document.getElementById('tc-status');
@@ -642,6 +988,14 @@ async function zeigeEinstellungen() {
       zeigeModelle();
     } catch (err) { st.className = 'status-zeile fehler'; st.textContent = 'Server nicht erreichbar.'; }
   });
+  document.getElementById('ton').addEventListener('change', ev => localStorage.setItem('kivn.ton', ev.target.checked ? '1' : '0'));
+  document.getElementById('meldung').addEventListener('change', async ev => {
+    if (!ev.target.checked) { localStorage.setItem('kivn.meldung', '0'); return; }
+    if (!('Notification' in window)) { ev.target.checked = false; toast('Dieser Browser kann keine Mitteilungen zeigen.', 'fehler'); return; }
+    const erlaubt = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+    if (erlaubt === 'granted') { localStorage.setItem('kivn.meldung', '1'); toast('Mitteilung ist an.', 'gut'); }
+    else { ev.target.checked = false; localStorage.setItem('kivn.meldung', '0'); toast('Mitteilungen sind für diese Seite blockiert. Erlauben kannst du sie in den Website-Einstellungen des Browsers.', 'fehler', 7000); }
+  });
   document.getElementById('ruhig').addEventListener('change', ev => {
     document.documentElement.dataset.ruhig = ev.target.checked ? '1' : '0';
     localStorage.setItem('kivn.ruhig', ev.target.checked ? '1' : '0');
@@ -649,9 +1003,33 @@ async function zeigeEinstellungen() {
   zeigeModelle();
 }
 
+// ------------------------------------------------------------------ Live-Reload
+async function liveAuffrischen(datei) {
+  const y = window.scrollY;
+  if (ansicht.art === 'karte' || ansicht.art === 'fortschritt' || ansicht.art === 'abschluss') {
+    await route(true, 'live');
+    window.scrollTo(0, y);
+    return;
+  }
+  if ((ansicht.art === 'l' || ansicht.art === 'n') && ansicht.pfad) {
+    let neu = null;
+    try { neu = await ladeNotiz(ansicht.pfad); } catch (e) { neu = null; }
+    const bild = !!datei && /\.(svg|png|jpe?g|gif|webp)$/i.test(datei)
+      && [...haupt.querySelectorAll('img')].some(i => { try { return decodeURIComponent(i.getAttribute('src') || '').endsWith('/' + datei); } catch (e) { return false; } });
+    // Nur neu zeichnen, wenn sich die offene Notiz wirklich geändert hat: Timer und Eingaben bleiben
+    if (neu !== ansicht.text || bild) {
+      await route(true, 'live');
+      window.scrollTo(0, y);
+      return;
+    }
+  }
+  aktualisiereRang();
+}
+
 // ------------------------------------------------------------------ Start
 async function start() {
   document.documentElement.dataset.ruhig = localStorage.getItem('kivn.ruhig') || '0';
+  timer.einrichten({ ende: () => toast('Zeit um. Steh kurz auf, trink etwas. Danach: weiter oder Schluss für heute. Beides ist okay.', 'gut', 12000) });
   try {
     await Promise.all([ladeKurs(), fortschritt.laden()]);
   } catch (e) {
@@ -659,18 +1037,27 @@ async function start() {
     return;
   }
   fortschritt.addEventListener('aenderung', aktualisiereRang);
-  window.addEventListener('hashchange', () => route());
-  starteLive({
-    beiKurs: async () => {
+  fortschritt.addEventListener('extern', async () => {
+    aktualisiereRang();
+    if (ansicht.art === 'karte' || ansicht.art === 'fortschritt') {
       const y = window.scrollY;
-      try { await ladeKurs(); } catch (e) { return; }
-      await route(true);
+      await route(true, 'extern');
       window.scrollTo(0, y);
+    } else if (ansicht.art === 'l' && pruefstand) pruefstand.auffrischen();
+  });
+  window.addEventListener('hashchange', () => route());
+  // Sprunglink: Fokus auf den Inhalt, ohne den Hash-Router zu stören
+  const sprung = document.querySelector('.sprung-link');
+  if (sprung) sprung.addEventListener('click', e => { e.preventDefault(); haupt.focus(); });
+  starteLive({
+    beiKurs: async datei => {
+      try { await ladeKurs(); } catch (e) { return; }
+      await liveAuffrischen(datei);
     },
     beiModell: datei => toast('Modell geändert: ' + datei, 'gut'),
     meldung: (t, art) => toast(t, art)
   });
-  await route(true);
+  await route(true, 'start');
 }
 
 start();

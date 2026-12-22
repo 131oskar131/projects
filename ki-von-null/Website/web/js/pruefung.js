@@ -143,11 +143,13 @@ export function pruefe(kontrolle, eingabe, alleEingaben = {}) {
   return { ok: ohneAnfuehrung(roh).toLowerCase() === ohneAnfuehrung(soll).toLowerCase(), hinweis: 'Text' };
 }
 
-// Programmausgabe lesen: Zeilen wie „K1 0.5“, „L13 K2 0.0081“ oder „K3: 'Hack r'“
+// Programmausgabe lesen. Eine Zeile beginnt mit K und der Nummer, davor darf eine Lektion stehen:
+// „K1 0.5“, „K1: 0.5“, „K1=0.5“, „L13 K2 0.0081“, „K3 'Hack r'“. Alles ab „ #“ ist ein Kommentar.
 export function leseAusgabe(text) {
   const werte = {};
-  for (const zeile of String(text || '').split(/\r?\n/)) {
-    const m = zeile.match(/(?:^|\s)(K\d+)\s*[:=]?\s+(.+?)\s*$/i);
+  for (const roh of String(text || '').split(/\r?\n/)) {
+    const zeile = roh.replace(/\s+#.*$/, '');
+    const m = zeile.match(/^\s*(?:[LB]\d+\s+)?(K\d+)(?:\s*[:=]\s*|\s+)(.+?)\s*$/i);
     if (m) werte[m[1].toUpperCase()] = m[2];
   }
   return werte;
