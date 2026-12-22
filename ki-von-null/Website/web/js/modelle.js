@@ -28,7 +28,7 @@ export async function quellen(art) {
   const passt = n => (art === 'gpt' ? /gpt/i.test(n) : /ziffer|mlp|mnist/i.test(n));
   const q = [{ wert: art === 'gpt' ? 'demo:mini_gpt.npz' : 'demo:ziffern.npz', text: 'Demo-Modell (vom Kurs trainiert)' }];
   for (const m of liste.mac || []) if (passt(m.name)) q.push({ wert: 'mac:' + m.name, text: 'Mein Modell auf dem Mac: ' + m.name, info: m });
-  for (const m of liste.timecapsule || []) if (passt(m.name)) q.push({ wert: 'tc:' + m.name, text: 'Mein Modell auf der zweiten Kopie (Time Capsule oder Plan B): ' + m.name, info: m });
+  for (const m of liste.timecapsule || []) if (passt(m.name)) q.push({ wert: 'tc:' + m.name, text: 'Zweite Kopie (Time Capsule/Plan B): ' + m.name, info: m });
   return q;
 }
 

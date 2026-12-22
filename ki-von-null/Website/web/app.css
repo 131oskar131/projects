@@ -315,7 +315,8 @@ td.verdeckt:focus-visible { outline: 2px solid var(--bernstein); outline-offset:
 .toast.weg { animation: toast-raus 260ms forwards; }
 
 /* Widgets allgemein */
-.widget { padding: 16px; display: grid; gap: 14px; }
+.widget { padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.widget select { max-width: 100%; text-overflow: ellipsis; }
 .widget-kopf { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .widget-kopf h3 { margin: 0; font: 650 1rem var(--mono); color: var(--signal); }
 .widget-kopf p { margin: 0; color: var(--nebel); font-size: .86rem; }

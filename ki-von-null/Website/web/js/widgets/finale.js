@@ -24,6 +24,9 @@ async function gierig(m, start, n, fortschritt = () => {}) {
 
 export async function mount(el) {
   let gen = null;
+  // Kommt während des Vergleichs eine Modell-Meldung, wird erst danach neu aufgebaut.
+  // Sonst löscht der Neuaufbau das Ergebnis, bevor du es siehst.
+  let laeuft = false, nachholen = false, aktiv = true;
   el.innerHTML = '<div class="widget"><p class="status-zeile">Suche deine Modelle …</p></div>';
 
   async function aufbauen() {
@@ -60,6 +63,7 @@ export async function mount(el) {
       box.innerHTML = '<p class="status-zeile" aria-live="polite">Lade beide Dateien …</p>';
       const meldung = box.querySelector('p');
       vk.disabled = true;
+      laeuft = true;
       try {
         const a = (await lade('tc:' + tc.name, 'gpt', true)).modell;
         const b = (await lade('mac:' + mac.name, 'gpt', true)).modell;
@@ -72,7 +76,15 @@ export async function mount(el) {
           <div class="zweispaltig"><div><span class="hinweis-zeile">Time Capsule</span><div class="ausgabe-text"><span class="prompt">${esc(PROMPT)}</span>${esc(ta)}</div></div>
           <div><span class="hinweis-zeile">Mac</span><div class="ausgabe-text"><span class="prompt">${esc(PROMPT)}</span>${esc(tb)}</div></div></div>`;
       } catch (e) { box.innerHTML = `<p class="status-zeile fehler">${esc(e.message)}</p>`; }
+      laeuft = false;
       vk.disabled = false;
+      if (nachholen && aktiv) {
+        nachholen = false;
+        const ergebnis = box.innerHTML;
+        await neu();
+        const neueBox = el.querySelector('#fin-vergleich-aus');
+        if (neueBox) neueBox.innerHTML = ergebnis + '<p class="hinweis-zeile">Während des Vergleichs hat sich bei deinen Modelldateien etwas geändert. Vergleiche zur Sicherheit nochmal.</p>';
+      }
     });
 
     const quelle = tc ? 'tc:' + tc.name : mac ? 'mac:' + mac.name : 'demo:mini_gpt.npz';
@@ -81,7 +93,8 @@ export async function mount(el) {
   }
 
   const neu = () => aufbauen().catch(e => { el.innerHTML = `<p class="status-zeile fehler">${esc(e.message)}</p>`; });
-  window.addEventListener('modell-geaendert', neu);
+  const beiMeldung = () => { if (laeuft) nachholen = true; else neu(); };
+  window.addEventListener('modell-geaendert', beiMeldung);
   await neu();
-  return () => { window.removeEventListener('modell-geaendert', neu); if (gen) gen.stopp(); };
+  return () => { aktiv = false; window.removeEventListener('modell-geaendert', beiMeldung); if (gen) gen.stopp(); };
 }
