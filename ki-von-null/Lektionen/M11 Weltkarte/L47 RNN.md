@@ -69,6 +69,9 @@ math.tanh(0.5)              # 0.46211…
 > K1 = hs[0];  K2 = hs[2];  K3 = hs[4];  K4 = erster index mit hs < 0.01, plus 1
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L47 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

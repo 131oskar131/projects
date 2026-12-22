@@ -97,6 +97,9 @@ np.eye(2), M.T                            # Einheitsmatrix 2×2, M transponiert
 >     num = num_gradient(funktion w: summe(linear_vor(x, w, b)[0] * R), W);  K5 = rel_fehler(dW, num)
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L19 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

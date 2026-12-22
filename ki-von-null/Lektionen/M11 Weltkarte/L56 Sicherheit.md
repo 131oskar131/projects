@@ -72,6 +72,9 @@ np.clip(np.array([1.05, -0.1]), 0, 1)     # array([1., 0.])
 > K1 = genauigkeit(p, X, y);  K2 = genauigkeit(p, clip(X + 0.05 · sign(dx), 0, 1), y);  K3 = dasselbe mit 0.1
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L56 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

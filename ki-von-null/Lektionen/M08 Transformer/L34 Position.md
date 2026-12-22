@@ -84,6 +84,9 @@ np.abs(a - b).max()        # größter Unterschied
 > K4 = dasselbe mit E[s1] + Pos und E[s2] + Pos
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L34 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

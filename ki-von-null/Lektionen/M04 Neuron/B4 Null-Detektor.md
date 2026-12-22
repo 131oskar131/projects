@@ -75,6 +75,9 @@ Syntax (nicht die Lösung):
 > K5 = anzahl (pv > 0.5 und yv == 1);  K6 = summe von yv
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B4 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

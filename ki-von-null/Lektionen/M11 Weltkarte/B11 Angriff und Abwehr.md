@@ -67,6 +67,9 @@ for i in range(1, 21):                        # i = 1, 2, …, 20;  break beende
 > K2 = genauigkeit(p, verteidige(X), y);  K3 = genauigkeit(p, verteidige(clip(X + 0.1 · sign(dx), 0, 1)), y)
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B11 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

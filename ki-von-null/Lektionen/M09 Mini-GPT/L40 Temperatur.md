@@ -78,6 +78,9 @@ rng.choice(3, p=np.array([0.2, 0.5, 0.3]))           # zieht 0, 1 oder 2 nach Wa
 >     n mal: ids anhängen(stichprobe(gpt_logits_letzte(p, ids, n_layer, h, T), temperatur, top_k, rng));   gib ids zurück
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L40 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

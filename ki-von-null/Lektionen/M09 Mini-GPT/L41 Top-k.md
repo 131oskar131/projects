@@ -75,6 +75,9 @@ np.where(z < 2, -np.inf, z)            # alles unter 2 wird −∞
 > funktion stichprobe(...): w = verteilung(logits, temperatur, top_k);  gib int(rng.choice(länge, p=w)) zurück
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L41 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

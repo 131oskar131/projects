@@ -80,6 +80,9 @@ Kopiere `block_vor` als `block_vor_kaputt`: Aus `x + a` wird nur a.
 > K4: dasselbe mit block_rueck_kaputt;   K5: turm und f mit block_vor_kaputt, rückwärts block_rueck_kaputt
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B8 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

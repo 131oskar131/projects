@@ -88,6 +88,9 @@ b = np.zeros(3); np.add.at(b, [0, 0], 1)   # b = [2, 0, 0]: zählt richtig
 >     dE = embedding_rueck(R, cache);  num = num_gradient(funktion e: summe(embedding_vor(idx, e)[0] * R), E)
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L28 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

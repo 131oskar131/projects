@@ -82,6 +82,9 @@ Jetzt `mha_vor(x, p, pre, h)`: Q, K und V sind `linear_vor` mit `p[pre + "Wq"]` 
 >     y, co = linear_vor(vereine_koepfe(o), p[pre+"Wo"], p[pre+"bo"]);   gib y, (cq, ck, cv, ca, co, h) zurück
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L32 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

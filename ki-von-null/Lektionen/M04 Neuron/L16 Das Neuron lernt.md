@@ -30,7 +30,7 @@ In L13 hast du die Gewichte erfunden. Echte KI erfindet nichts: Sie startet bei 
 ```formel
 Verlust L = log_verlust(σ(X·w + b), y)            n = Anzahl Mails
 ∇w L = Xᵀ · (p − y) / n          ∂L/∂b = Mittelwert von (p − y)
-w ← w − η · ∇w L                 b ← b − η · ∂L/∂b
+w ← w − η · ∇w L                 b ← b − η · ∂L/∂b          ← heißt: wird ersetzt durch
 ```
 Das ist B2 für viele Mails: Pro Mail ist dL/dz = p − y, für y = 1 und für y = 0.
 
@@ -95,6 +95,9 @@ Start mit w = (0, 0, 0), b = 0. Dann 1000 Schritte Gradientenabstieg mit η = 0.
 >     w = w - 0.1 * X16.T @ (p - y16) / 12;   b = b - 0.1 * mittelwert(p - y16)
 > K2 = verlust danach; K3 = w[1]; K4 = b; K5 = mittelwert((p > 0.5) == (y16 == 1))
 > ```
+
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L16 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

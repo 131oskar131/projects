@@ -91,6 +91,9 @@ zsh zeigt am Ende `… total`, zum Beispiel `2:13.450 total`. Das sind 2 Minuten
 > 1500 mal: ix ziehen; x, y stapeln; L, g = gpt_verlust(p, x, y, 2, 4); adam_schritt(p, g, st, 0.003); ab und zu drucken
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L39 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

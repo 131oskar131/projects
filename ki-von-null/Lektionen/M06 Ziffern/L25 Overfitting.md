@@ -66,6 +66,9 @@ trainiere(p, Xklein, yklein, rng, 100, 0.001, batch=50, adam=True)
 > K1 = genauigkeit auf den 500;  K2 = genauigkeit auf der validierung;  K3 = K1 - K2
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L25 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

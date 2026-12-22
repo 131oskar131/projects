@@ -91,6 +91,9 @@ np.unravel_index(5, (3, 3))                   # (1, 2): Zeile und Spalte der fla
 > K3 = -mittelwert(ln P[va[:-1], va[1:]]);  K4 = exp(K3);  K5 = dasselbe mit tr;  K6 = P[c, h]
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L27 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

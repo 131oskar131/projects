@@ -73,13 +73,28 @@ Gleicher Seed und gleiche Reihenfolge der Züge geben dieselben Zahlen. Jeder zu
 | Abbrechen | Ctrl+C |
 | Letzter Befehl | Pfeil nach oben |
 
+## Schreibweisen
+| Zeichen | Bedeutung | Erstmals |
+|---|---|---|
+| η (eta) | Lernrate, im Code `lr` | [[L15 Gradientenabstieg]] |
+| ← | wird ersetzt durch: `w ← w − η · g` heißt im Code `w = w - lr * g` | [[L16 Das Neuron lernt]] |
+| ∂L/∂w, ∇L | partielle Ableitung nach einem Regler, Gradient = alle partiellen Ableitungen | [[L08 Gradient]] |
+| ln | natürlicher Logarithmus, in NumPy `np.log` | [[B2 Gradienten-Jagd]] |
+| ⊙ | Eintrag mal Eintrag, in NumPy `a * b` | [[L20 ReLU und Netz]] |
+| ᵀ | transponiert, in NumPy `a.T` oder `np.swapaxes(a, -1, -2)` | [[L04 Matrizen]] |
+| δᵢⱼ | 1 für i = j, sonst 0 | [[L31 Attention rückwärts]] |
+| N(0, 1) | Normalverteilung mit Mittelwert 0 und Streuung 1, in NumPy `rng.normal(0, 1, form)` | [[L23 Initialisierung]] |
+| P(b \| a) | Wahrscheinlichkeit für b, wenn a schon feststeht | [[L27 Bigramm]] |
+| T | Kontextlänge, bei dir 64 Zeichen | [[L29 Mehr Kontext]] |
+| τ (tau) | Temperatur beim Erzeugen | [[L40 Temperatur]] |
+
 ## Formeln
 | Was | Formel | Lektion |
 |---|---|---|
 | Ableitung, numerisch | (f(x + h) − f(x − h)) / (2h) | [[L06 Ableitung]] |
 | Sigmoid | σ(z) = 1 / (1 + e^−z) | [[L07 Kettenregel]] |
 | Neuron | p = σ(w · x + b) | [[L13 Das erste Neuron]] |
-| Gradientenabstieg | w ← w − lr · ∂L/∂w | [[L15 Gradientenabstieg]] |
+| Gradientenabstieg | w ← w − η · ∂L/∂w, im Code `lr` statt η | [[L15 Gradientenabstieg]] |
 | Softmax | softmax(z)ᵢ = e^zᵢ / Σⱼ e^zⱼ, vorher max(z) abziehen | [[L17 Softmax]] |
 | Kreuzentropie | L = −Mittelwert von ln pᵧ | [[L18 Kreuzentropie]] |
 | Lineare Schicht | out = x · W + b | [[L19 Lineare Schicht]] |

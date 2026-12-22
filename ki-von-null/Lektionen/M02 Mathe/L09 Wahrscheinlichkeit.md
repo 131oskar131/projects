@@ -83,6 +83,9 @@ np.random.default_rng(0).choice(3, size=5, p=[0.5, 0.3, 0.2])
 > gezogen = rng.choice(anzahl zeichen, size=10000, p=p);  K4 = mittelwert von (gezogen == index von "a")
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L09 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

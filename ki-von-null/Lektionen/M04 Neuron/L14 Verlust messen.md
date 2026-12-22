@@ -83,6 +83,9 @@ np.clip(np.array([0.0, 2.0]), 0.1, 1.0)      # array([0.1, 1. ])
 > K1 = log_verlust(neuron(X, w, b), y);  K2 = siehe aufgabe;  K3 = log_verlust(drei mal 0.5, y)
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L14 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

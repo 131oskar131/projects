@@ -73,6 +73,9 @@ len(np.fromfile("../daten/test.npz", dtype=np.uint8))      # Dateigröße in Byt
 > n = int(0.9 * länge text);  K6 = länge, K7 = n, K8 = länge - n
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L12 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

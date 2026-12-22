@@ -85,6 +85,9 @@ np.add.at(N3, (d[:-2], d[1:-1], d[2:]), 1)    # alle Dreier auf einmal zählen
 > K4 = 65 * log10(V);  K5 = mittelwert(N3[va[:-2], va[1:-1], va[2:]] == 0)
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L29 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

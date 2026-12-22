@@ -38,13 +38,13 @@ Jeder Begriff in einem Satz, dazu die Lektion, in der du ihn baust oder zum erst
 - **Halluzination:** Ein Modell erfindet etwas, das überzeugend klingt, aber nicht stimmt. → [[L54 Halluzinationen]]
 - **Hash, SHA-256:** Fingerabdruck einer Datei. Ein anderes Bit, und er ist völlig anders. → [[L10 Daten finden]], [[L45 Time Capsule]]
 - **He-Initialisierung:** Startgewichte mit Streuung √(2 / Eingänge), damit Signale durch ReLU-Netze nicht verschwinden. → [[B5 Gradienten-Prüfstand]], [[L23 Initialisierung]]
-- **Kettenregel:** Die Ableitung einer verketteten Funktion ist das Produkt der einzelnen Ableitungen. → [[L07 Kettenregel]]
+- **Kettenregel:** Die Ableitung von f(g(x)) ist f'(g(x)) · g'(x): äußere Ableitung an der Stelle g(x) mal innere Ableitung. → [[L07 Kettenregel]]
 - **Kontextfenster:** Wie viele Zeichen das Modell auf einmal sieht. Bei deinem GPT T = 64. → [[L29 Mehr Kontext]], [[L38 Mini-GPT]]
 - **Kreuzentropie:** Verlust für Klassen: minus der Logarithmus der Wahrscheinlichkeit für die richtige Klasse. → [[L18 Kreuzentropie]]
 
 ## L bis P
 - **LayerNorm:** Normiert jeden Vektor auf Mittelwert 0 und Streuung 1, dann skaliert mit γ und verschiebt mit β. → [[L35 LayerNorm]]
-- **Lernrate:** Wie groß ein Schritt beim Gradientenabstieg ist. → [[L15 Gradientenabstieg]]
+- **Lernrate (η, im Code lr):** Wie groß ein Schritt beim Gradientenabstieg ist. → [[L15 Gradientenabstieg]]
 - **Logits:** Die rohen Ausgaben eines Netzes vor softmax. → [[L17 Softmax]]
 - **Matrixmultiplikation:** `A @ B`: jede Zeile von A mal jede Spalte von B. → [[L04 Matrizen]]
 - **Maske, kausal:** Sorgt dafür, dass ein GPT beim Lernen nicht in die Zukunft des Texts schaut. → [[L30 Attention]]

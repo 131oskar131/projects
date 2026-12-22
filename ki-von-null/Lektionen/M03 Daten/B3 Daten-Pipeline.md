@@ -77,6 +77,9 @@ Dann in `b3_pipeline.py`:
 > drei = mittelwert von Xtr[ytr == 3] über achse 0 -> K3 = maximum, K4 = anzahl, K5 = Xtr.nbytes / 1e6
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B3 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

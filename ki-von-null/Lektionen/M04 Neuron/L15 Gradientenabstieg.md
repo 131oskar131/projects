@@ -83,6 +83,9 @@ print("K9", "%.4e" % 82818000.0)        # K9 8.2818e+07
 > K1, K2 = abstieg(0.04, 100);  K3 = f(abstieg(0.04, 10));  K4 = abstieg(0.11, 100)[1] als "%.4e"
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L15 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

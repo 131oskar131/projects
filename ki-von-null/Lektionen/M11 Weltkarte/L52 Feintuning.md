@@ -68,6 +68,9 @@ Feintuning: eine Kopie der Parameter, `rng = np.random.default_rng(0)`, Adam mit
 > K2 = verlust_auf(pf, tva);  K3 = K1 − K2;  K4 = verlust_auf(pf, va) − faust_vorher
 > ```
 
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L52 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|

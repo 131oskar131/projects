@@ -25,7 +25,7 @@ Sind alle Startwerte gleich, lernen alle Neuronen dasselbe. Sind sie zu groß, e
 
 ## Formel
 ```formel
-He:  W = Zufallszahl aus N(0, 1) · √(2 / din)        din = Eingänge der Schicht,  b = 0
+He:  W = Zufallszahl aus N(0, 1) · √(2 / din)        N(0, 1): Mittelwert 0, Streuung 1,  din = Eingänge,  b = 0
 Grund: Var(z) ≈ din · Var(w) · E[x²], und ReLU halbiert. Mit Var(w) = 2/din bleibt Var(z) konstant.
 ```
 Rechenbeispiel:
@@ -86,6 +86,9 @@ f(3), f(3, art="null")          # (6, 3)
 >     trainiere(p, Xtr, ytr, rng, 1, 0.1, max_schritte=300)
 >     K = mlp_verlust(p, Xva[:1000], yva[:1000])[0]
 > ```
+
+> [!notausgang]- Notausgang
+> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L23 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
