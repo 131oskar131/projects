@@ -53,6 +53,9 @@ dV[0, 0] = 1 + 0.3302 + 0.2483 ≈ 1.5785
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > Rechne dV[1, 0] genauso. Welche Spalte von A brauchst du?
 
+> [!success]- Sofort-Kontrolle
+> Spalte 1 von A: 0 + 0.6698 + 0.2483 ≈ 0.9180. Das ist dV[1, 0].
+
 ## Bild
 ```bild
  vorwärts:    q, k ──▶ S ──softmax──▶ A ──mal V──▶ out

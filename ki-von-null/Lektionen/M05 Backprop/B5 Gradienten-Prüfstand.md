@@ -36,7 +36,7 @@ Im nächsten Modul trainierst du dieses Netz auf 50 000 Bildern. Ein Fehler in d
 Schreib in deine `ki.py` die Funktion `mlp_init(rng, groessen)`. Für `groessen = [784, 16, 10]` legt sie W1, b1, W2, b2 an: jedes W als `rng.normal(0, 1, (din, daus)) * math.sqrt(2 / din)`, jedes b als Nullen. Warum genau dieser Faktor, klärt L23.
 
 > [!todo] ▶ Tu das: Startwerte (5 Min)
-> Schreib `mlp_init`. Test: `mlp_init(np.random.default_rng(0), [784, 16, 10])["W2"].shape` muss `(16, 10)` sein.
+> Schreib `mlp_init`. Test: `mlp_init(np.random.default_rng(0), [784, 16, 10])["W2"].shape` muss `(16, 10)` sein. K1 (Liste darunter) braucht `mlp_init` noch nicht: Du kannst ihn schon vorher messen und prüfen.
 
 In `b5_pruefstand.py`, mit den ersten 4 Trainingsbildern als `float64` und ihren Labels:
 - **K1:** Verlust mit winzigen Startwerten: `rng = np.random.default_rng(0)`, erst W1, dann W2 als `rng.normal(0, 1, Form) * 0.01`, b als Nullen.

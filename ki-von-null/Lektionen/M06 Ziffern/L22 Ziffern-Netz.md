@@ -46,7 +46,7 @@ np.argmax(np.array([[1, 9, 3], [7, 2, 0]]), axis=1)   # array([1, 0])
 ```
 
 > [!todo] ▶ Tu das: Werkzeuge (10 Min)
-> Schreib beide Funktionen in `ki.py`.
+> Fang mit K1 an (Liste darunter): Er braucht nur `mlp_init` und `mlp_verlust`, noch keine der beiden neuen Funktionen. Prüf ihn sofort, dann schreib beide Funktionen in `ki.py`.
 
 In `l22_ziffern.py`: `rng = np.random.default_rng(0)`, `p = mlp_init(rng, [784, 128, 10])`.
 - **K1:** Verlust auf den ersten 1000 Validierungsbildern, vor dem Training.

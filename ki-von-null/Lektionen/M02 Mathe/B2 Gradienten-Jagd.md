@@ -70,7 +70,10 @@ q[:2], q[2]                        # die ersten zwei, der letzte
 np.maximum(1e-8, np.array([0.0, 3.0]))   # array([1.e-08, 3.e+00])
 ```
 
-> [!todo] ▶ Tu das: Jagd (14 Min)
+> [!todo] ▶ Tu das: Jagd, Runde 1 (4 Min)
+> Rechne K1, den Verlust, und prüf ihn sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Jagd, Runde 2 (10 Min)
 > Rechne beide Varianten. Ist K5 winzig und K6 groß, hast du alle Fehler gefunden.
 
 ## Hinweise

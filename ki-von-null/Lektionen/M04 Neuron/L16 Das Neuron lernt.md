@@ -76,7 +76,7 @@ Start mit w = (0, 0, 0), b = 0. Dann 1000 Schritte Gradientenabstieg mit η = 0.
 - **K5:** Anteil richtig eingeordneter Mails (p > 0.5 heißt Phishing).
 
 > [!todo] ▶ Tu das: Trainieren (10 Min)
-> Schreib die Schleife. Drucke alle 100 Schritte den Verlust: Du siehst ihn fallen. Dann K1 bis K5.
+> Drucke zuerst K1, den Verlust vor dem ersten Schritt, und prüf ihn sofort. Dann schreib die Schleife. Drucke alle 100 Schritte den Verlust: Du siehst ihn fallen. Dann K2 bis K5.
 
 ## Hinweise
 

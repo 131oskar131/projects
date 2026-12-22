@@ -35,6 +35,9 @@ Rechenbeispiel mit f(x) = x² bei x = 3 und h = 0.1:
 > [!todo] ▶ Tu das: nachrechnen (2 Min)
 > Rechne das Beispiel mit h = 0.1 im Kopf oder in Python nach. Was kommt bei x = 5 raus?
 
+> [!success]- Sofort-Kontrolle
+> (5.1² − 4.9²) / 0.2 = (26.01 − 24.01) / 0.2 = 10.0, genau wie f'(5) = 2 · 5 = 10. Python zeigt 9.999999999999964: Das ist nur Rundung.
+
 ## Bild
 ```bild
    f(x)                    •  f(x+h)
@@ -62,7 +65,7 @@ print(g(3))              # 9
 ```
 
 > [!todo] ▶ Tu das: Bauen (8 Min)
-> `ki.py` beginnt mit `import numpy as np` und `import math`. Dein Testprogramm beginnt mit `from ki import *`. Dann `num_ableitung` und die vier Tests.
+> `ki.py` beginnt mit `import numpy as np` und `import math`. Dein Testprogramm beginnt mit `from ki import *`. Dann `num_ableitung` und die vier Tests. Prüf K1 gleich nach dem ersten Test.
 
 ## Hinweise
 

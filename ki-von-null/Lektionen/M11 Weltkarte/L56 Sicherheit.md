@@ -43,7 +43,7 @@ Rechenbeispiel mit ε = 0.1: Pixel 0.3 mit Gradient −2.5 wird 0.3 − 0.1 = 0.
 Erweitere in deiner `ki.py` die Funktion zu `mlp_verlust(p, X, y, mit_dx=False)`. Bisher wirfst du beim `linear_rueck` der ersten Schicht das erste Ergebnis mit `_` weg. Genau das ist dx, der Gradient nach dem Bild. Mit `mit_dx=True` gibt die Funktion `(verlust, g, dx)` zurück, sonst wie bisher `(verlust, g)`. So laufen deine alten Skripte weiter.
 
 > [!todo] ▶ Tu das: Erweitern (5 Min)
-> Bau die Erweiterung. Prüf: dx hat dieselbe Form wie X.
+> K1 (Liste darunter) braucht die Erweiterung noch nicht: Miss ihn zuerst und prüf ihn. Dann bau die Erweiterung. Prüf: dx hat dieselbe Form wie X.
 
 In `l56_sicherheit.py`: Lade dein Ziffern-Modell aus B6, nimm X = Xva[:1000] und y = yva[:1000]. Rechne dx einmal für diese Bilder.
 - **K1:** Genauigkeit auf X. **K2:** auf den Angriffsbildern mit ε = 0.05. **K3:** mit ε = 0.1.

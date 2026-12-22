@@ -68,7 +68,7 @@ f(3), f(3, art="null")          # (6, 3)
 ```
 
 > [!todo] ▶ Tu das: Kaputt machen (10 Min)
-> Erweitere `mlp_init`, lass die drei Läufe laufen, drucke K1 bis K3.
+> Erweitere `mlp_init`. Lass zuerst den Lauf „null“ laufen, drucke K1 und prüf ihn sofort. Dann „gross“ und „he“ für K2 und K3.
 
 ## Hinweise
 

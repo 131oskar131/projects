@@ -56,8 +56,11 @@ roh = np.fromfile("../daten/datei", dtype=np.uint8)   # alle Bytes als Array
 np.frombuffer(bytes([0, 0, 1, 0]), dtype=">i4")       # die Zahl 256 als Array
 ```
 
-> [!todo] ▶ Tu das: Bauen (12 Min)
-> Schreib beide Funktionen, drucke K1 bis K6 und dann `print(ascii_bild(bilder[0]))`. Stimmt die Ziffer mit K4 überein?
+> [!todo] ▶ Tu das: Bauen, Teil 1 (6 Min)
+> Schreib `lade_idx`, drucke K1 und K2 und prüf sie sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (6 Min)
+> Drucke K3 bis K6. Schreib `ascii_bild` und dann `print(ascii_bild(bilder[0]))`. Stimmt die Ziffer mit K4 überein?
 
 ## Hinweise
 

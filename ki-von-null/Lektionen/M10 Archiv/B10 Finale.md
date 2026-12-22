@@ -99,4 +99,4 @@ Der Ernstfall: Wirf die Time Capsule im Finder aus, mit dem Auswerfen-Symbol neb
 > Trainier wie in L39, aber mit `np.random.default_rng(1)`, und speichere als `mini_gpt_seed1.npz`. Die Website zeigt beide Modelle zur Auswahl. In der Referenz kam Seed 1 auf den Validierungsverlust 1.763, Seed 0 auf 1.784. Allein der Zufall macht diesen Unterschied.
 
 ## Hier geht es weiter
-Du hast eine KI von null gebaut, vom ersten Neuron bis zum GPT, das deinen Text fortsetzt. In [[L46 CNN]] beginnt die Weltkarte: Wie arbeiten die großen Modelle, und was davon kennst du schon?
+Du hast eine KI von null gebaut, vom ersten Neuron bis zum GPT, das deinen Text fortsetzt. Dein Rang heißt ab jetzt „KI von Null“. In [[L46 CNN]] beginnt die Weltkarte: Wie arbeiten die großen Modelle, und was davon kennst du schon?

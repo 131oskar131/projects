@@ -49,7 +49,7 @@ a.nbytes                                      # Speicher in Bytes
 ```
 
 > [!todo] ▶ Tu das: Werkzeuge (8 Min)
-> Schreib beide Funktionen. Test: `one_hot(np.array([2]), 4)` muss eine Zeile mit `0. 0. 1. 0.` ergeben.
+> Schreib zuerst `lade_mnist`, drucke K1 (Liste darunter) und prüf ihn sofort. Dann `one_hot`. Test: `one_hot(np.array([2]), 4)` muss eine Zeile mit `0. 0. 1. 0.` ergeben.
 
 Dann in `b3_pipeline.py`:
 - **K1:** Spaltenzahl von Xtr. **K2:** Summe von `one_hot(ytr[:5], 10)`.

@@ -66,8 +66,11 @@ np.argsort(np.array([5, 1, 9]))      # array([1, 0, 2]): Reihenfolge aufsteigend
 np.argsort(-np.array([5, 1, 9]))     # absteigend
 ```
 
-> [!todo] ▶ Tu das: Kampf (15 Min)
-> Rechne K1 bis K6, dann das Ranking.
+> [!todo] ▶ Tu das: Kampf, Runde 1 (4 Min)
+> Rechne K1 und K2 und prüf sie sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Kampf, Runde 2 (11 Min)
+> Rechne K3 bis K6, dann das Ranking.
 
 ## Hinweise
 

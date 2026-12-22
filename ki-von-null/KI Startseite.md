@@ -14,6 +14,8 @@ Du baust eine künstliche Intelligenz selbst, Zeile für Zeile: vom ersten Neuro
 1. [[L00 Systemstart]] richtet Terminal, Python und NumPy ein.
 2. Doppelklick auf `Website/Start.command`. Die Kurs-Website öffnet sich unter `http://127.0.0.1:1337` mit der Level-Karte.
 3. Ab dann: Lektion öffnen, die ▶-Kästen der Reihe nach machen, die Ausgabe deines Programms in den Prüfstand kopieren. Grün heißt: Deine Rechnung stimmt.
+4. Druck K1, sobald dein Programm ihn kennt, und prüf ihn sofort. Warte nicht, bis alles fertig ist.
+5. Jeder ▶-Kasten ist ein Haltepunkt. Danach darfst du aufhören, die Website merkt sich, wo du warst.
 
 ## So ist jede Notiz gebaut
 | Teil | Wozu |

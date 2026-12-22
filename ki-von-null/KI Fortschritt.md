@@ -13,9 +13,10 @@ Die Website zählt deinen Fortschritt von selbst: auf der Seite **Fortschritt** 
 | Lektion geschafft | 100 XP |
 | Bosskampf gewonnen | 300 XP |
 | nur die ⚡ 5-Minuten-Version | 40 XP |
+| Lektion mit geliehener Lösung (Notausgang) | 40 XP, bis du sie selbst baust |
 | jeder abgehakte ▶-Kasten | 5 XP |
 
-Dein Rang hängt an den gewonnenen Bosskämpfen:
+Dein Rang hängt an den gewonnenen Bosskämpfen. Nach B10 läuft deine eigene KI, darum heißt der Rang ab dann „KI von Null“:
 
 | Bosse | Rang |
 |---|---|
@@ -30,13 +31,13 @@ Dein Rang hängt an den gewonnenen Bosskämpfen:
 | 8 | Tokenschmied |
 | 9 | Attention-Architekt |
 | 10 | GPT-Baumeister |
-| 11 | Archivar |
-| 12 | KI von Null |
+| 11 | KI von Null |
+| 12 | KI-Wächter |
 
-## M0 Boot · 55 Minuten
-- [ ] [[L00 Systemstart]] · 15 Min · bauen
+## M0 Boot · 62 Minuten
+- [ ] [[L00 Systemstart]] · 18 Min · bauen
 - [ ] [[L01 Werkbank]] · 20 Min · vorhersagen
-- [ ] [[B0 Zugangscode]] · 20 Min · fehler jagen · Bosskampf
+- [ ] [[B0 Zugangscode]] · 24 Min · fehler jagen · Bosskampf
 
 ## M1 NumPy · 110 Minuten
 - [ ] [[L02 Arrays]] · 20 Min · bauen
@@ -87,7 +88,7 @@ Dein Rang hängt an den gewonnenen Bosskämpfen:
 - [ ] [[L29 Mehr Kontext]] · 20 Min · kaputt machen
 - [ ] [[B7 Neuronales Bigramm]] · 25 Min · bauen · Bosskampf
 
-## M8 Transformer · 195 Minuten
+## M8 Transformer · 192 Minuten
 - [ ] [[L30 Attention]] · 25 Min · vorhersagen
 - [ ] [[L31 Attention rückwärts]] · 20 Min · bauen
 - [ ] [[L32 Multi-Head]] · 20 Min · fehler jagen
@@ -98,8 +99,8 @@ Dein Rang hängt an den gewonnenen Bosskämpfen:
 - [ ] [[L37 Transformer-Block]] · 20 Min · bauen
 - [ ] [[B8 Transformer-Turm]] · 25 Min · fehler jagen · Bosskampf
 
-## M9 Mini-GPT · 135 Minuten
-- [ ] [[L38 Mini-GPT]] · 25 Min · bauen
+## M9 Mini-GPT · 132 Minuten
+- [ ] [[L38 Mini-GPT]] · 22 Min · bauen
 - [ ] [[L39 Training]] · 25 Min · vorhersagen
 - [ ] [[L40 Temperatur]] · 20 Min · kaputt machen
 - [ ] [[L41 Top-k]] · 20 Min · bauen
@@ -126,4 +127,4 @@ Dein Rang hängt an den gewonnenen Bosskämpfen:
 - [ ] [[L56 Sicherheit]] · 20 Min · kaputt machen
 - [ ] [[B11 Angriff und Abwehr]] · 25 Min · bauen · Bosskampf
 
-Alle 69 Notizen zusammen: 1480 Minuten. Mehr dazu im [[KI Masterplan]].
+Alle 69 Notizen zusammen: 1481 Minuten, also gut 24 Stunden 40 Minuten. Mehr dazu im [[KI Masterplan]].

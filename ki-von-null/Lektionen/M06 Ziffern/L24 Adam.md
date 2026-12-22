@@ -72,7 +72,7 @@ z["t"] += 1
 ```
 
 > [!todo] ▶ Tu das: Bauen (8 Min)
-> Schreib beide Funktionen in `ki.py`.
+> Schreib beide Funktionen in `ki.py`. Sobald `adam_schritt` läuft, drucke K1 und K2 (Liste darunter) und prüf sie sofort. Stimmte deine Vorhersage?
 
 In `l24_adam.py`:
 - Schüssel aus L15, Start (0, 0), lr = 0.1, Gewichte als `p = {"w": np.array([0.0, 0.0])}`. **K1, K2:** w nach dem ersten Schritt. **K3, K4:** w nach 200 Schritten, 4 Stellen.

@@ -9,7 +9,7 @@ titel: KI Masterplan
 
 ## Zeitbedarf
 - 12 Module mit 57 Lektionen und 12 Bosskämpfen, zusammen 69 Notizen.
-- Jede Notiz dauert 15 bis 25 Minuten. Die Summe aller Minuten-Angaben ist **1480 Minuten, also 24 Stunden 40 Minuten** reine Lernzeit.
+- Jede Notiz dauert 15 bis 25 Minuten. Die Summe aller Minuten-Angaben ist **1481 Minuten, also 24 Stunden 41 Minuten** reine Lernzeit.
 - Jede Notiz hat eine ⚡ 5-Minuten-Version für Tage mit wenig Energie.
 
 | Notizen pro Woche | Dauer |
@@ -22,7 +22,7 @@ titel: KI Masterplan
 ## Module
 | Modul | Lektionen | Boss | Notizen | Minuten |
 |---|---|---|---|---|
-| M0 Boot | [[L00 Systemstart\|L00]], [[L01 Werkbank\|L01]] | [[B0 Zugangscode\|B0]] | 3 | 55 |
+| M0 Boot | [[L00 Systemstart\|L00]], [[L01 Werkbank\|L01]] | [[B0 Zugangscode\|B0]] | 3 | 62 |
 | M1 NumPy | [[L02 Arrays\|L02]], [[L03 Rechnen ohne Schleifen\|L03]], [[L04 Matrizen\|L04]], [[L05 Fehler jagen\|L05]] | [[B1 Port-Scan-Matrix\|B1]] | 5 | 110 |
 | M2 Mathe | [[L06 Ableitung\|L06]], [[L07 Kettenregel\|L07]], [[L08 Gradient\|L08]], [[L09 Wahrscheinlichkeit\|L09]] | [[B2 Gradienten-Jagd\|B2]] | 5 | 105 |
 | M3 Daten | [[L10 Daten finden\|L10]], [[L11 Dateiformat knacken\|L11]], [[L12 Daten aufteilen\|L12]] | [[B3 Daten-Pipeline\|B3]] | 4 | 85 |
@@ -30,18 +30,18 @@ titel: KI Masterplan
 | M5 Backprop | [[L17 Softmax\|L17]], [[L18 Kreuzentropie\|L18]], [[L19 Lineare Schicht\|L19]], [[L20 ReLU und Netz\|L20]], [[L21 Gradientencheck\|L21]] | [[B5 Gradienten-Prüfstand\|B5]] | 6 | 135 |
 | M6 Ziffern | [[L22 Ziffern-Netz\|L22]], [[L23 Initialisierung\|L23]], [[L24 Adam\|L24]], [[L25 Overfitting\|L25]] | [[B6 Ziffernleser\|B6]] | 5 | 115 |
 | M7 Sprache | [[L26 Tokenizer\|L26]], [[L27 Bigramm\|L27]], [[L28 Embeddings\|L28]], [[L29 Mehr Kontext\|L29]] | [[B7 Neuronales Bigramm\|B7]] | 5 | 110 |
-| M8 Transformer | [[L30 Attention\|L30]], [[L31 Attention rückwärts\|L31]], [[L32 Multi-Head\|L32]], [[L33 Multi-Head rückwärts\|L33]], [[L34 Position\|L34]], [[L35 LayerNorm\|L35]], [[L36 Residuals\|L36]], [[L37 Transformer-Block\|L37]] | [[B8 Transformer-Turm\|B8]] | 9 | 195 |
-| M9 Mini-GPT | [[L38 Mini-GPT\|L38]], [[L39 Training\|L39]], [[L40 Temperatur\|L40]], [[L41 Top-k\|L41]], [[L42 Bewertung\|L42]] | [[B9 Dein Text\|B9]] | 6 | 135 |
+| M8 Transformer | [[L30 Attention\|L30]], [[L31 Attention rückwärts\|L31]], [[L32 Multi-Head\|L32]], [[L33 Multi-Head rückwärts\|L33]], [[L34 Position\|L34]], [[L35 LayerNorm\|L35]], [[L36 Residuals\|L36]], [[L37 Transformer-Block\|L37]] | [[B8 Transformer-Turm\|B8]] | 9 | 192 |
+| M9 Mini-GPT | [[L38 Mini-GPT\|L38]], [[L39 Training\|L39]], [[L40 Temperatur\|L40]], [[L41 Top-k\|L41]], [[L42 Bewertung\|L42]] | [[B9 Dein Text\|B9]] | 6 | 132 |
 | M10 Archiv | [[L43 Speichern\|L43]], [[L44 Laden\|L44]], [[L45 Time Capsule\|L45]] | [[B10 Finale\|B10]] | 4 | 90 |
 | M11 Weltkarte | [[L46 CNN\|L46]], [[L47 RNN\|L47]], [[L48 Diffusion\|L48]], [[L49 BPE\|L49]], [[L50 GPUs\|L50]], [[L51 Skalierung\|L51]], [[L52 Feintuning\|L52]], [[L53 RLHF\|L53]], [[L54 Halluzinationen\|L54]], [[L55 Bias\|L55]], [[L56 Sicherheit\|L56]] | [[B11 Angriff und Abwehr\|B11]] | 12 | 235 |
-| **Summe** | 57 Lektionen | 12 Bosse | 69 | **1480** |
+| **Summe** | 57 Lektionen | 12 Bosse | 69 | **1481** |
 
 Jedes Modul endet mit einem Bosskampf. Er verbindet alles aus dem Modul zu einem kleinen Projekt.
 
 ## Wochenplan mit 4 Notizen pro Woche
 | Woche | Notizen | Minuten |
 |---|---|---|
-| 1 | [[L00 Systemstart\|L00]], [[L01 Werkbank\|L01]], [[B0 Zugangscode\|B0]], [[L02 Arrays\|L02]] | 75 |
+| 1 | [[L00 Systemstart\|L00]], [[L01 Werkbank\|L01]], [[B0 Zugangscode\|B0]], [[L02 Arrays\|L02]] | 82 |
 | 2 | [[L03 Rechnen ohne Schleifen\|L03]], [[L04 Matrizen\|L04]], [[L05 Fehler jagen\|L05]], [[B1 Port-Scan-Matrix\|B1]] | 90 |
 | 3 | [[L06 Ableitung\|L06]], [[L07 Kettenregel\|L07]], [[L08 Gradient\|L08]], [[L09 Wahrscheinlichkeit\|L09]] | 80 |
 | 4 | [[B2 Gradienten-Jagd\|B2]], [[L10 Daten finden\|L10]], [[L11 Dateiformat knacken\|L11]], [[L12 Daten aufteilen\|L12]] | 85 |
@@ -51,8 +51,8 @@ Jedes Modul endet mit einem Bosskampf. Er verbindet alles aus dem Modul zu einem
 | 8 | [[L22 Ziffern-Netz\|L22]], [[L23 Initialisierung\|L23]], [[L24 Adam\|L24]], [[L25 Overfitting\|L25]] | 90 |
 | 9 | [[B6 Ziffernleser\|B6]], [[L26 Tokenizer\|L26]], [[L27 Bigramm\|L27]], [[L28 Embeddings\|L28]] | 90 |
 | 10 | [[L29 Mehr Kontext\|L29]], [[B7 Neuronales Bigramm\|B7]], [[L30 Attention\|L30]], [[L31 Attention rückwärts\|L31]] | 90 |
-| 11 | [[L32 Multi-Head\|L32]], [[L33 Multi-Head rückwärts\|L33]], [[L34 Position\|L34]], [[L35 LayerNorm\|L35]] | 80 |
-| 12 | [[L36 Residuals\|L36]], [[L37 Transformer-Block\|L37]], [[B8 Transformer-Turm\|B8]], [[L38 Mini-GPT\|L38]] | 95 |
+| 11 | [[L32 Multi-Head\|L32]], [[L33 Multi-Head rückwärts\|L33]], [[L34 Position\|L34]], [[L35 LayerNorm\|L35]] | 82 |
+| 12 | [[L36 Residuals\|L36]], [[L37 Transformer-Block\|L37]], [[B8 Transformer-Turm\|B8]], [[L38 Mini-GPT\|L38]] | 87 |
 | 13 | [[L39 Training\|L39]], [[L40 Temperatur\|L40]], [[L41 Top-k\|L41]], [[L42 Bewertung\|L42]] | 85 |
 | 14 | [[B9 Dein Text\|B9]], [[L43 Speichern\|L43]], [[L44 Laden\|L44]], [[L45 Time Capsule\|L45]] | 90 |
 | 15 | [[B10 Finale\|B10]], [[L46 CNN\|L46]], [[L47 RNN\|L47]], [[L48 Diffusion\|L48]] | 80 |

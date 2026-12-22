@@ -47,7 +47,7 @@ d.get("z", 99)                               # 99, weil "z" fehlt
 ```
 
 > [!todo] ▶ Tu das: Bauen (8 Min)
-> Schreib die drei Funktionen in `ki.py`.
+> Schreib die drei Funktionen in `ki.py`. Sobald `baue_tokenizer` steht, drucke K1 (Liste darunter) und prüf ihn sofort.
 
 In `l26_token.py`: Lies `faust.txt` und nimm die ersten 90 % als Training (wie in L12). Baue den Tokenizer nur aus dem Training.
 - **K1:** Anzahl der Zeichen. **K2:** Nummer von `"a"`. **K3:** `kodiere("Faust", stoi)`.

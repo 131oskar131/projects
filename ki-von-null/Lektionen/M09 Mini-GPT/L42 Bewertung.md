@@ -29,6 +29,11 @@ Perplexität = e^Verlust          Bits pro Zeichen = Verlust / ln 2          rei
 ```
 Rechenbeispiel: Verlust 0.6931 = ln 2. Dann ist die Perplexität 2 und es braucht 1 Bit pro Zeichen, wie ein Münzwurf.
 
+> [!warum]- Warum diese Formeln?
+> - **Perplexität:** Wie in L27 hergeleitet, ist e^Verlust = (1/p₁ · 1/p₂ · … · 1/p_N)^(1/N), das geometrische Mittel der Kehrwerte. Gibt das Modell jedem richtigen Zeichen p = 1/k, kommt genau k heraus.
+> - **Bits:** Ein guter Kompressor braucht für ein Zeichen mit Wahrscheinlichkeit p etwa −log₂ p Bits (Shannon, 1948). Beispiel: p = 1/2 kostet 1 Bit, p = 1/8 kostet 3 Bits.
+> - Wegen log₂ p = ln p / ln 2 ist der mittlere Bedarf −(1/N) · Σ log₂ pᵢ = Verlust / ln 2.
+
 > [!vorhersage] Vorhersage (1 Min)
 > Ein Modell rät gleichmäßig zwischen allen 72 Zeichen. Welche Perplexität hat es? Und dein GPT: eher 30, 6 oder 2?
 

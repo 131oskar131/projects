@@ -89,4 +89,4 @@ for i in range(1, 21):                        # i = 1, 2, …, 20;  break beende
 > Greif das verteidigte Netz mit ε = 0.3 und ε = 0.5 an. In der Referenz blieben etwa 0.6 und dann 0.0 richtig. Ab ε = 0.5 drückt der Angreifer helle Pixel auf 0.5, und deine Rundung macht sie schwarz. Die Verteidigung hilft nur gegen kleine Störungen.
 
 ## Hier geht es weiter
-Du hast die ganze Weltkarte bereist: vom ersten Neuron über dein eigenes GPT bis zu Angriff und Abwehr. Im [[KI Masterplan]] siehst du alles, was du gebaut hast. Zurück zum Anfang geht es über die [[KI Startseite]].
+Du hast die ganze Weltkarte bereist: vom ersten Neuron über dein eigenes GPT bis zu Angriff und Abwehr. Auf der Website wartet jetzt die Abschlussseite mit deiner Bilanz: Knopf „Abschluss ansehen“ unter dieser Lektion. In Obsidian siehst du im [[KI Fortschritt]] alles, was du gebaut hast. Zurück zum Anfang geht es über die [[KI Startseite]].

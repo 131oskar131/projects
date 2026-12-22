@@ -57,8 +57,11 @@ m.max(axis=1, keepdims=True)   # Form (Zeilen, 1) statt (Zeilen,)
 m[2, 5]                        # Zeile 2, Spalte 5
 ```
 
-> [!todo] ▶ Tu das: Rechnen (10 Min)
-> K1 bis K5 ausrechnen und drucken. Für K6 alle drei Rechnungen einzeln probieren.
+> [!todo] ▶ Tu das: Rechnen, Runde 1 (3 Min)
+> K1 und K2 ausrechnen, drucken und sofort im Prüfstand prüfen.
+
+> [!todo] ▶ Tu das: Rechnen, Runde 2 (7 Min)
+> K3 bis K5 ausrechnen und drucken. Für K6 alle drei Rechnungen einzeln probieren.
 
 ## Hinweise
 

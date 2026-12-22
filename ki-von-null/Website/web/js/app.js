@@ -610,7 +610,7 @@ function bauePruefstand(box, l, kontrollen, kurzIds, { schritte, verdeck }) {
     <p class="kurz-banner" id="kurz-banner" hidden></p>
     <div id="kontrollen"></div>
     ${kontrollen.length ? `<label class="sr-only" for="einfuegen">Programmausgabe einfügen</label>
-    <textarea class="einfuegen" id="einfuegen" spellcheck="false" placeholder="Ausgabe hier einfügen, zum Beispiel:&#10;K1 0.5&#10;K2 12"></textarea>` : ''}
+    <textarea class="einfuegen" id="einfuegen" spellcheck="false" placeholder="Ausgabe hier einfügen, zum Beispiel:&#10;K1 0.5&#10;K2 12&#10;&#10;Tipp: K1 drucken und sofort prüfen, nicht erst am Ende."></textarea>` : ''}
     <div class="urteil" id="urteil" aria-live="polite"></div>
   </section>
   <section class="panel">

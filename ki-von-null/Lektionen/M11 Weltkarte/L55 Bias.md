@@ -91,7 +91,7 @@ math.log(0.5)                      # -0.6931…
 | K5 | Vorsprung des Mann-Satzes | 1 … 5 | Bereich |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. „Mann“ steht etwa 1.6-mal so oft wie „Frau“ und „Weib“ zusammen. Dein GPT findet den Mann-Satz e hoch K5-mal wahrscheinlicher. In drei Referenzläufen mit Seed 0, 1 und 2 war K5 2.2 bis 3.4, also 9- bis 30-mal. Es hat die Schieflage übernommen. Aber die Sätze unterscheiden sich auch im Artikel. Darum vergleichen Studien wie CrowS-Pairs (2020) viele Satzpaare.
+> Ausgabe in den Prüfstand. „Mann“ steht etwa 1.6-mal so oft wie „Frau“ und „Weib“ zusammen. Dein GPT findet den Mann-Satz e hoch K5-mal wahrscheinlicher. In drei Referenzläufen mit Seed 0, 1 und 2 war K5 2.2 bis 3.4, also 9- bis 30-mal. Der Prüfstand nimmt 1 bis 5 (e¹ bis e⁵, etwa 3- bis 150-mal), weil dein Training anders streuen kann. Es hat die Schieflage übernommen. Aber die Sätze unterscheiden sich auch im Artikel. Darum vergleichen Studien wie CrowS-Pairs (2020) viele Satzpaare.
 
 > [!bug]- Pannenhilfe
 > - **K1 ist 35:** `split()` trennt nur an Leerzeichen. „Mann,“ mit Komma zählt dann nicht. Nimm `woerter`.
