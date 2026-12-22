@@ -29,8 +29,11 @@ Zählen skaliert nicht (L29), Netze schon. Dieses Mini-Netz ist der erste Bauste
  Ziel: das nächste Zeichen       Verlust: kreuzentropie       Optimierer: Adam
 ```
 
-> [!vorhersage] Vorhersage (2 Min)
-> Am Start sind alle Gewichte winzig, die 72 Logits also fast gleich. Welcher Verlust kommt ungefähr heraus? (Tipp: ln von wie viel?)
+> [!todo] ▶ Tu das: Nachdenken (1 Min)
+> Das Netz sieht ein einziges Zeichen und soll das nächste raten. Kann es mehr wissen als die Zähltabelle aus L27?
+
+> [!success]- Sofort-Kontrolle
+> Nein. Mit einem Zeichen Kontext kann es höchstens lernen, welches Zeichen auf welches folgt. Es baut die Zähltabelle nur nach. Mehr Kontext bringt erst die Attention in M8.
 
 ## Aufgabe
 Schreib in `b7_neuro_bigramm.py` die Funktion `verlust_nb(p, x, y)`: x sind Zeichen-Nummern, y die jeweils nächsten. Vorwärts: Embedding, linear, Kreuzentropie. Rückwärts: alle drei Gradienten `"E"`, `"W"`, `"b"`. Gib Verlust und Gradienten zurück.
@@ -39,8 +42,14 @@ Start: `rng = np.random.default_rng(0)`, dann `p = {"E": rng.normal(0, 0.1, (72,
 - **K1:** Verlust auf allen Paaren der Validierung, vor dem Training.
 - **K3:** Anzahl aller Parameter.
 
-> [!todo] ▶ Tu das: Netz (8 Min)
-> Schreib `verlust_nb` und drucke K1 und K3. **K5:** `grad_check` aus L21 auf den ersten 32 Paaren des Trainings, also x = `tr[:32]` und y = `tr[1:33]`, mit dem Start-p.
+> [!todo] ▶ Tu das: Netz, Teil 1 (2 Min)
+> Leg p an wie oben und zähl alle Parameter: K3. Prüf ihn sofort im Prüfstand.
+
+> [!vorhersage] Vorhersage (1 Min)
+> Am Start sind alle Gewichte winzig, die 72 Logits also fast gleich. Welcher Verlust kommt ungefähr heraus? (Tipp: ln von wie viel?)
+
+> [!todo] ▶ Tu das: Netz, Teil 2 (6 Min)
+> Schreib `verlust_nb` und drucke K1. **K5:** `grad_check` aus L21 auf den ersten 32 Paaren des Trainings, also x = `tr[:32]` und y = `tr[1:33]`, mit dem Start-p.
 
 Training: 3000 Adam-Schritte mit lr = 0.01. Pro Schritt 256 zufällige Stellen i im Training: `ix = rng.integers(0, len(tr) - 1, 256)`, Eingabe `tr[ix]`, Ziel `tr[ix + 1]`.
 - **K2:** Validierungsverlust nach dem Training. **K4:** K2 minus 2.4234 (dein Bigramm aus L27).
@@ -51,7 +60,7 @@ ix = rng.integers(0, 100, 4)          # 4 zufällige ganze Zahlen von 0 bis 99
 st = adam_init(p); adam_schritt(p, g, st, 0.01)
 ```
 
-> [!todo] ▶ Tu das: Trainieren (6 Min)
+> [!todo] ▶ Tu das: Trainieren (7 Min)
 > Training starten (wenige Sekunden), K2 und K4 drucken. Danach 200 Zeichen erzeugen wie in L27, nur mit `softmax` der Logits deines Netzes.
 
 ## Hinweise
@@ -72,7 +81,7 @@ st = adam_init(p); adam_schritt(p, g, st, 0.01)
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B7 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für B7 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

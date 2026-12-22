@@ -40,7 +40,7 @@ Neuronale Netze rechnen immer mit Tabellen (Matrizen). Zwei Tricks brauchst du s
                axis=0: entlang der Spalte, ein Wert pro Stunde
 ```
 
-> [!vorhersage] Vorhersage (2 Min)
+> [!vorhersage] Vorhersage (1 Min)
 > Schreib auf, bevor du rechnest: Welche Form hat `woche.mean(axis=0)`? Und welche hat `woche.mean(axis=1)`?
 
 ## Aufgabe
@@ -60,7 +60,7 @@ m[2, 5]                        # Zeile 2, Spalte 5
 > [!todo] ▶ Tu das: Rechnen, Runde 1 (3 Min)
 > K1 und K2 ausrechnen, drucken und sofort im Prüfstand prüfen.
 
-> [!todo] ▶ Tu das: Rechnen, Runde 2 (7 Min)
+> [!todo] ▶ Tu das: Rechnen, Runde 2 (8 Min)
 > K3 bis K5 ausrechnen und drucken. Für K6 alle drei Rechnungen einzeln probieren.
 
 ## Hinweise
@@ -81,7 +81,7 @@ m[2, 5]                        # Zeile 2, Spalte 5
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L03 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L03 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

@@ -38,12 +38,12 @@ export async function mount(el) {
     const zeile = (ort, m, erreichbar, ordner) => `<tr><td>${ort}</td><td>${esc(ordner || '–')}</td><td>${m ? esc(m.name) : erreichbar ? 'keine Modelldatei' : 'nicht erreichbar'}</td><td>${m ? (m.bytes / 1000).toFixed(1) + ' KB' : ''}</td><td>${m ? '<code>' + esc(m.sha256.slice(0, 16)) + '…</code>' : ''}</td></tr>`;
     let lage;
     if (tc && mac) lage = tc.sha256 === mac.sha256 ? '<span class="status-zeile ok">Beide Kopien sind Byte für Byte gleich (SHA-256 identisch).</span>' : '<span class="status-zeile fehler">Die Kopien unterscheiden sich. Kopiere die neueste Datei nochmal auf die Time Capsule (L45).</span>';
-    else if (!tc && mac) lage = `<span class="status-zeile">Plan B greift: ${liste.timecapsule_ordner ? 'Die Time Capsule ist gerade nicht erreichbar' : 'Kein Time-Capsule-Ordner eingestellt'}. Ich nehme die Kopie auf dem Mac.</span>`;
+    else if (!tc && mac) lage = `<span class="status-zeile">Plan B greift: ${!liste.timecapsule_ordner ? 'Kein Ordner für die Archiv-Kopie eingestellt' : liste.timecapsule_zustand === 'zugriff' ? 'macOS verweigert Terminal den Zugriff auf den Archiv-Ordner (was zu tun ist, steht in den Einstellungen)' : liste.timecapsule_zustand === 'zeit' ? 'Die Time Capsule antwortet gerade nicht, vielleicht läuft ihre Platte erst an' : 'Die Time Capsule ist gerade nicht erreichbar'}. Ich nehme die Kopie auf dem Mac.</span>`;
     else if (tc && !mac) lage = '<span class="status-zeile fehler">Nur auf der Time Capsule. Leg die zweite Kopie auf dem Mac an (L45), sonst ist das Modell bei einem Ausfall weg.</span>';
     else lage = '<span class="status-zeile">Noch kein eigenes Mini-GPT gefunden. Speichere es wie in L39 als <code>KI von Null/modelle/mini_gpt.npz</code>. Bis dahin kannst du das Demo-Modell testen.</span>';
 
     el.innerHTML = `<div class="widget">
-      <div class="widget-kopf"><h3>1 · Wo liegt deine KI?</h3><p>Hauptkopie: Time Capsule. Zweite Kopie: Mac.</p></div>
+      <div class="widget-kopf"><h3>1 · Wo liegt deine KI?</h3><p>Archiv-Kopie: Time Capsule oder Plan B. Zweite Kopie: Mac.</p></div>
       <div class="tabelle-wrap"><table><thead><tr><th>Ort</th><th>Ordner</th><th>Datei</th><th>Größe</th><th>SHA-256</th></tr></thead><tbody>
         ${zeile('Time Capsule', tc, liste.timecapsule_erreichbar, liste.timecapsule_ordner)}
         ${zeile('Mac', mac, true, liste.mac_ordner)}

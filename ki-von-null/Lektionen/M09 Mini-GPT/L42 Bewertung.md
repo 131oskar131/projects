@@ -18,7 +18,7 @@ weiter: B9
 > Ein Verlust von 1.78 sagt wenig. Du übersetzt ihn in Zahlen, die man fühlen kann, und vergleichst Raten, Bigramm und dein GPT.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur K1 und K3: K1 ist e hoch ln 72. K3 = `math.exp(val_verlust(p))` mit deinem Modell aus L39, geladen wie in L40. So siehst du deine eigene Zahl.
+> Nur K1 und K3: K1 rechnest du mit der Formel unter „Formel“. K3 = `math.exp(val_verlust(p))` mit deinem Modell aus L39, geladen wie in L40. So siehst du deine eigene Zahl.
 
 ## Wozu?
 Perplexität heißt: Das Modell ist im Schnitt so unsicher, als würfle es zwischen so vielen Zeichen. Bits pro Zeichen sagt, wie viel Platz ein Kompressor mit diesem Modell bräuchte. Vorhersagen und Komprimieren sind dasselbe Problem. Und der Abstand zwischen Trainings- und Validierungsverlust zeigt dir Overfitting, wie in L25.
@@ -47,20 +47,23 @@ Rechenbeispiel: Verlust 0.6931 = ln 2. Dann ist die Perplexität 2 und es brauch
 ```
 
 ## Aufgabe
-In `l42_bewertung.py` lädst du dein Modell wie in L40 und nimmst `val_verlust` aus L39.
+In `l42_bewertung.py` lädst du dein Modell wie in L40. `val_verlust` und die Zeilen, die `va` bauen, kopierst du aus `l39_training.py`. Nicht importieren: `import l39_training` startet das Training neu.
 - **K1:** Perplexität beim reinen Raten. **K2:** Perplexität deines Bigramms (Verlust 2.4234).
 - **K3:** Perplexität deines GPT. **K4:** seine Bits pro Zeichen.
-
-> [!todo] ▶ Tu das: Übersetzen (5 Min)
-> Rechne K1 bis K4 und trag dein GPT ins Bild ein.
-
-Overfitting-Test: `rng = np.random.default_rng(123)`, dann 256 Trainingsfenster mit `ix = rng.integers(0, len(tr) - 65, 256)`. Ihr Verlust mit `gpt_vor` und `kreuzentropie`, ohne Training.
-- **K5:** Trainingsverlust minus Validierungsverlust.
 
 Syntax (nicht die Lösung):
 ```python
 math.exp(1.0), math.log(2)       # e hoch 1 und ln 2
 ```
+
+> [!todo] ▶ Tu das: Übersetzen, Teil 1 (2 Min)
+> Rechne K1 und K2, dafür reicht `math`. Prüf beide sofort im Prüfstand. Stimmt deine Vorhersage fürs Raten?
+
+> [!todo] ▶ Tu das: Übersetzen, Teil 2 (3 Min)
+> Jetzt dein GPT: K3 und K4. Trag es ins Bild ein.
+
+Overfitting-Test: `rng = np.random.default_rng(123)`, dann 256 Trainingsfenster mit `ix = rng.integers(0, len(tr) - 65, 256)`. Ihr Verlust mit `gpt_vor` und `kreuzentropie`, ohne Training.
+- **K5:** Trainingsverlust minus Validierungsverlust.
 
 > [!todo] ▶ Tu das: Overfitting-Test (6 Min)
 > Miss K5. Ist dein GPT ein Auswendiglerner oder versteht es Muster?
@@ -81,7 +84,7 @@ math.exp(1.0), math.log(2)       # e hoch 1 und ln 2
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L42 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L42 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

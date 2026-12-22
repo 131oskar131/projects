@@ -23,18 +23,30 @@ weiter: L43
 ## Wozu?
 Das ist das Ziel des ganzen Kurses: Eine KI, die du selbst gebaut und trainiert hast, schreibt deinen Text weiter. Die Website rechnet dabei mit deinen gespeicherten Gewichten, in JavaScript statt Python. Stimmen beide Zeichen für Zeichen überein, ist bewiesen: Die Datei enthält wirklich deine KI.
 
-> [!vorhersage] Vorhersage (1 Min)
-> Du gibst „Der Hacker öffnete das Terminal und“ ein. Dein GPT kennt nur Faust. Wie schreibt es weiter?
-
 ## Bild
 ```bild
- dein Anfang ──▶ kodiere ──▶ GPT ──▶ verteilung (T, Top-k) ──▶ ziehen ──▶ anhängen ──┐
+ dein Anfang ──▶ kodiere ──▶ GPT ──▶ verteilung (τ, Top-k) ──▶ ziehen ──▶ anhängen ──┐
                                 ▲                                                  │
                                 └──────────────────── 300-mal ◀────────────────────┘
 ```
 
+> [!todo] ▶ Tu das: Kopfrechnen (1 Min)
+> Dein GPT schaut auf 64 Zeichen. Dein Anfang hat 40 Zeichen, du lässt 300 neue schreiben. Wie viele Zeichen sieht es beim letzten Schritt?
+
+> [!success]- Sofort-Kontrolle
+> Nur die letzten 64. Dein Anfang ist dann längst aus dem Fenster gerutscht. Genau dafür kürzt `gpt_logits_letzte` auf T Zeichen.
+
 ## Aufgabe
-Schreib `b9_fortsetzen.py`: Modell laden wie in L40, Anfang mit `input` abfragen, 300 Zeichen mit Temperatur 0.8 und top_k = 10 erzeugen, ausgeben. Nimm `np.random.default_rng()` ohne Zahl, dann kommt jedes Mal ein anderer Text. Für K2 kopierst du `val_verlust` und die Zeilen, die `va` bauen, aus `l39_training.py` in dein Skript.
+Schreib `b9_fortsetzen.py`. Zuerst der Echtheitsbeweis: Lade dein Modell wie in L40. Kopier `val_verlust` und die Zeilen, die `va` bauen, aus `l39_training.py` in dein Skript. Nicht importieren, sonst startet das Training neu.
+- **K2:** Validierungsverlust des geladenen Modells.
+
+> [!todo] ▶ Tu das: Echtheitsbeweis (3 Min)
+> Miss K2 und prüf ihn sofort im Prüfstand. Er muss zu K1 aus L39 passen, sonst hast du ein anderes Modell geladen.
+
+> [!vorhersage] Vorhersage (1 Min)
+> Du gibst „Der Hacker öffnete das Terminal und“ ein. Dein GPT kennt nur Faust. Wie schreibt es weiter?
+
+Dann das Programm: Anfang mit `input` abfragen, 300 Zeichen mit Temperatur 0.8 und top_k = 10 erzeugen, ausgeben. Nimm `np.random.default_rng()` ohne Zahl, dann kommt jedes Mal ein anderer Text. Den Echtheitsbeweis brauchst du danach nicht mehr: Setz ein `#` vor die Zeile, die K2 druckt, dann startet das Programm schneller.
 
 Syntax (nicht die Lösung):
 ```python
@@ -44,11 +56,6 @@ print(len("Hallo"))                    # 5
 
 > [!todo] ▶ Tu das: Dein Programm (8 Min)
 > Bau es und starte es dreimal mit verschiedenen Anfängen. **K1:** Länge des ganzen Texts minus Länge deines Anfangs.
-
-- **K2:** Validierungsverlust des geladenen Modells, mit `val_verlust` aus L39.
-
-> [!todo] ▶ Tu das: Echtheitsbeweis (3 Min)
-> Miss K2. Er muss zu K1 aus L39 passen, sonst hast du ein anderes Modell geladen.
 
 Jetzt das Duell. In Python: 40 Zeichen nach „FAUST:“ plus Zeilenumbruch, mit top_k = 1, also gierig. Auf der Website unten: Modell „Mein Modell auf dem Mac: mini_gpt.npz“, Häkchen bei „Gierig“, Anfangstext „FAUST:“ plus Zeilenumbruch, Länge 40.
 - **K3:** 1, wenn beide Texte gleich sind, sonst 0.
@@ -76,7 +83,7 @@ Jetzt das Duell. In Python: 40 Zeichen nach „FAUST:“ plus Zeilenumbruch, mit
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B9 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für B9 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

@@ -21,7 +21,7 @@ weiter: B6
 > Training laufen lassen, nur K1 prüfen. Danach K2 anschauen und staunen.
 
 ## Wozu?
-Ein Spamfilter, der nur deine alten Mails auswendig kennt, fällt bei jedem neuen Trick durch. Genau das heißt Overfitting: Das Modell merkt sich Einzelfälle statt Regeln. Die Validierung aus L12 ist dein Alarm dafür.
+Ein Spamfilter, der nur deine alten Mails auswendig kennt, fällt bei jedem neuen Trick durch. Das ist Overfitting: Das Modell merkt sich Einzelfälle statt Regeln. Die Validierung aus L12 ist dein Alarm dafür.
 
 > [!vorhersage] Vorhersage (1 Min)
 > Nach 100 Runden erkennt das Netz alle 500 Trainingsbilder richtig. Wie viel Prozent der 10 000 neuen Validierungsbilder schafft es? Tipp eine Zahl.
@@ -37,7 +37,7 @@ Ein Spamfilter, der nur deine alten Mails auswendig kennt, fällt bei jedem neue
 ```
 
 ## Aufgabe
-In `l25_overfitting.py`: `rng = np.random.default_rng(0)`, `mlp_init`, dann `trainiere` mit Adam, lr = 0.001, nur auf den ersten 500 Trainingsbildern, 100 Epochen, Stapelgröße 50.
+In `l25_overfitting.py`: `rng = np.random.default_rng(0)`, `mlp_init(rng, [784, 128, 10])`, dann `trainiere` mit Adam, lr = 0.001, auf den ersten 500 Trainingsbildern, 100 Epochen, Stapel 50.
 - **K1:** Genauigkeit auf diesen 500 Trainingsbildern.
 - **K2:** Genauigkeit auf der ganzen Validierung.
 - **K3:** die Lücke K1 − K2.
@@ -48,8 +48,11 @@ Xklein, yklein = Xtr[:500], ytr[:500]
 trainiere(p, Xklein, yklein, rng, 100, 0.001, batch=50, adam=True)
 ```
 
-> [!todo] ▶ Tu das: Kaputt machen (6 Min)
-> Starte das Training (nur Sekunden) und drucke K1 bis K3. Lag deine Vorhersage nah dran?
+> [!todo] ▶ Tu das: Kaputt machen, Teil 1 (3 Min)
+> Starte das Training (nur Sekunden). Drucke K1 und prüf ihn sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Kaputt machen, Teil 2 (3 Min)
+> Drucke K2 und K3. Lag deine Vorhersage nah dran?
 
 ## Hinweise
 
@@ -67,7 +70,7 @@ trainiere(p, Xklein, yklein, rng, 100, 0.001, batch=50, adam=True)
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L25 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L25 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

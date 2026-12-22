@@ -12,6 +12,8 @@ Etwas klemmt? Such hier die Überschrift, die passt, und geh die Schritte der Re
 
 ## Port 1337 belegt
 Das Terminal meldet `FEHLER: Port 1337 ist von einem anderen Programm belegt.`
+
+Meldet es stattdessen `FEHLER: Ein Kurs-Server aus einem anderen Ordner läuft schon:`, läuft noch ein Kurs-Server aus einer alten Kopie des Kursordners. Der Pfad dahinter sagt, aus welcher. Schließ sein Terminal-Fenster und doppelklicke `Start.command` neu.
 1. Öffne im Browser `http://127.0.0.1:1337`. Siehst du die Level-Karte, läuft der Kurs-Server schon in einem anderen Fenster. Dann ist alles in Ordnung.
 2. Sonst tippe im Terminal `lsof -nP -iTCP:1337 -sTCP:LISTEN` und Enter. In der Spalte COMMAND steht das Programm, in der Spalte PID seine Nummer.
 3. Ist es ein altes Terminal-Fenster des Kurses: Schließ es. Ist es ein anderes Programm: Beende es normal, zum Beispiel über sein Menü.
@@ -34,8 +36,9 @@ Der Port bleibt immer 1337, denn der Prüfstand und alle Links der Notizen zeige
 - „Start.command kann nicht geöffnet werden“ oder „Apple konnte nicht überprüfen …“:
   1. Im Fenster „Fertig“ klicken, nicht „In den Papierkorb legen“.
   2. Systemeinstellungen → Datenschutz & Sicherheit, ganz nach unten scrollen.
-  3. Bei „Start.command“ auf „Dennoch öffnen“ klicken und mit deinem Mac-Passwort bestätigen. Das brauchst du einmal pro `.command`-Datei.
-  4. Alternative im Terminal: `xattr -dr com.apple.quarantine ` mit Leerzeichen am Ende tippen, den Ordner „KI von Null“ ins Fenster ziehen, Enter.
+  3. Bei „Start.command“ auf „Dennoch öffnen“ klicken und mit deinem Mac-Passwort bestätigen.
+  4. Nochmal doppelklicken und im neuen Fenster „Dennoch öffnen“ klicken. Das brauchst du einmal pro `.command`-Datei.
+  5. Einmal für alle Dateien, wie in [[L00 Systemstart]], Schritt 2: im Terminal `xattr -dr com.apple.quarantine ` mit Leerzeichen am Ende tippen, den Ordner „KI von Null“ ins Fenster ziehen, Enter. Kommt keine Meldung, hat es geklappt. „No such xattr“ heißt: Die Datei war gar nicht gesperrt.
 - „Terminal möchte auf Dateien in deinem Ordner Schreibtisch zugreifen“: „Erlauben“ klicken. Hast du abgelehnt, meldet Python `Operation not permitted`. Dann: Systemeinstellungen → Datenschutz & Sicherheit → Dateien und Ordner → Terminal → „Schreibtischordner“ einschalten.
 - „Permission denied“: Im Terminal `chmod +x ` tippen, mit Leerzeichen am Ende, die Datei ins Fenster ziehen, Enter.
 
@@ -86,14 +89,19 @@ Der Fortschritt liegt doppelt: im Browser und in `Website/fortschritt.json`. Bei
 
 ## Die Time Capsule ist nicht erreichbar
 Die Website nimmt in der Zwischenzeit automatisch die Kopie auf dem Mac. Du verlierst also nichts.
-1. Ist sie verbunden? Im Terminal `mount | grep -i data`. Der Pfad steht hinter „on“, etwa `/Volumes/Data` oder `/Volumes/Data-1`. Nimm genau diesen Pfad.
+1. Ist sie verbunden? Im Terminal `ls /Volumes`. Steht dort „Data“ oder „Data-1“, ist sie verbunden. Nimm genau diesen Namen, also `/Volumes/Data` oder `/Volumes/Data-1`. „Macintosh HD“ ist dein Mac selbst.
 2. Nicht verbunden: bis macOS 26 Finder → „Gehe zu“ → „Netzwerk“ (⇧⌘K), Time Capsule doppelklicken, „Verbinden als …“, „Registrierter Benutzer“. Ab macOS 27 gibt es kein AFP mehr, dann `smb://Name.local` probieren oder Plan B. Alles in [[L45 Time Capsule]].
 3. Nach dem Ruhezustand weg: einmal im Finder auf ihren Namen klicken. Hast du das Kennwort im Schlüsselbund gesichert, verbindet sie sich ohne Nachfrage.
-4. `Permission denied` beim Kopieren: Du bist als Gast verbunden. Trennen und als registrierter Benutzer neu verbinden.
-5. Der Finder hängt: Auswerfen-Symbol neben ihrem Namen oder `diskutil unmount force /Volumes/Data`, dann neu verbinden.
-6. Fragt macOS, ob das Terminal auf ein Netzwerkvolume zugreifen darf: „Erlauben“. Ändern geht unter Systemeinstellungen → Datenschutz & Sicherheit → Dateien und Ordner → Terminal.
-7. Stimmt der Pfad in den Einstellungen der Website? Ordner im Finder auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“.
-8. Plan B mit iCloud Drive: Zeigt der Finder eine Wolke neben `mini_gpt.npz`, hat macOS die Datei ausgelagert, weil die SSD voll ist. Sie kommt beim nächsten Zugriff aus dem Netz zurück, ohne Internet nimmt die Website die Mac-Kopie.
+4. `Permission denied` bei `mkdir` oder beim Kopieren: Erst `ls /Volumes`. Fehlt „Data“, ist sie nicht verbunden, dann Schritt 2. Steht „Data“ da, bist du als Gast verbunden. Trennen und als registrierter Benutzer neu verbinden.
+5. Kurz „Plan B greift“, obwohl sie verbunden ist: Ihre Platte schläft und läuft erst an. Warte 15 Sekunden. Die Website fragt alle paar Sekunden neu und schaltet von selbst zurück.
+6. Der Finder hängt: Auswerfen-Symbol neben ihrem Namen oder `diskutil unmount force /Volumes/Data`, dann neu verbinden.
+7. Fragt macOS, ob das Terminal auf ein Netzwerkvolume, ein Wechselvolume oder iCloud Drive zugreifen darf: „Erlauben“. Das Fenster kann hinter dem Browser warten. Ändern geht unter Systemeinstellungen → Datenschutz & Sicherheit → Dateien und Ordner → Terminal. Danach Terminal mit ⌘Q beenden und `Start.command` neu starten. Melden die Einstellungen der Website „Kein Zugriff“, fehlt genau so eine Freigabe.
+8. Kein Schalter für Terminal zu sehen, obwohl du einmal „Ablehnen“ geklickt hast: `tccutil reset All com.apple.Terminal` setzt alle Freigaben des Terminals zurück. Danach fragt macOS bei jedem Ordner neu, und du klickst „Erlauben“. Das stammt aus dem Apple-Entwicklerforum und ist nicht auf einem echten Mac getestet.
+9. Stimmt der Pfad in den Einstellungen der Website? Ordner im Finder auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“. Oder im Terminal `cd` und ein Leerzeichen tippen, den Ordner ins Fenster ziehen, Enter, dann `pwd`. Anführungszeichen um den Pfad stören nicht, die Website entfernt sie.
+10. Plan B mit iCloud Drive: Zeigt der Finder eine Wolke neben `mini_gpt.npz`, hat macOS die Datei ausgelagert, weil die SSD voll ist. Sie kommt beim nächsten Zugriff aus dem Netz zurück, ohne Internet nimmt die Website die Mac-Kopie.
+11. Pfad mit Leerzeichen: Im Terminal in Anführungszeichen setzen. In Anführungszeichen wirkt `~` nicht, schreib dort `$HOME`, etwa `"$HOME/Library/Mobile Documents/com~apple~CloudDocs/KI-Modelle"`. In Python schreibst du den vollen Pfad, denn `np.load` versteht `~` nicht.
+12. Liegt in `mein-code` plötzlich ein Ordner namens `~`? Er entsteht, wenn `~` in Anführungszeichen stand. **Lösch ihn nie mit `rm -rf ~`: Das löscht deinen ganzen Benutzerordner.** Zieh ihn im Finder in den Papierkorb.
+13. USB-Stick meldet `Read-only file system`: Er ist mit NTFS formatiert, das kann der Mac nur lesen. Nimm einen Stick mit APFS oder exFAT. Umformatieren im Festplattendienstprogramm löscht alles auf dem Stick.
 
 ## Der Gradientencheck schlägt fehl
 - Rechne beim Check mit `float64`, nicht mit `float32`.

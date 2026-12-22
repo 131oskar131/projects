@@ -18,7 +18,13 @@ weiter: L37
 > Ein tiefes Netz verschluckt seinen Gradienten. Du misst das an 30 Schichten und rettest es mit einem einzigen Plus.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Daten wie unter „Aufgabe“. Nur ohne Umgehung: vorwärts die y-Liste füllen, rückwärts `d` durchreichen, K1 drucken. Stufe 3 der Hinweise zeigt den Ablauf. Das Plus holst du beim nächsten Mal nach.
+> Nur K1, ohne Umgehung.
+> 1. In `l36_tief.py`: `rng = np.random.default_rng(0)`, `x = rng.normal(0, 1, (1, 16))`, dann `Ws` aus der ersten Syntax-Zeile.
+> 2. Vorwärts: Start mit h = x. Für jedes W: h = tanh(h · W), und jedes neue h kommt in eine Liste ys.
+> 3. Rückwärts: d = Einsen der Form (1, 16). Für jedes Paar aus W und y, von hinten: d = (d ⊙ (1 − y²)) · Wᵀ, wie in der Formel.
+> 4. **K1:** `math.log10(np.linalg.norm(d))`.
+>
+> Das Plus holst du beim nächsten Mal nach.
 
 ## Wozu?
 Jede Schicht multipliziert den Gradienten mit ihrer Ableitung (Kettenregel, L07). Sind die Faktoren kleiner als 1, schrumpft er Schicht für Schicht. Die frühen Schichten lernen dann nichts mehr. Die Rettung: h_neu = h + f(h). Rückwärts lässt das Plus den Gradienten ungebremst durch. Wie eine Direktleitung neben einer langen Kette von Proxys: Selbst wenn jeder Proxy dämpft, kommt über die Direktleitung alles an. Eingeführt wurde das 2015 mit ResNet.
@@ -30,8 +36,8 @@ Jede Schicht multipliziert den Gradienten mit ihrer Ableitung (Kettenregel, L07)
 ```formel
 tanh(z) = (eᶻ − e⁻ᶻ) / (eᶻ + e⁻ᶻ)                liegt zwischen −1 und 1, in NumPy: np.tanh
 ohne Umgehung:  h_neu = tanh(h · W)              mit Umgehung:  h_neu = h + tanh(h · W)
-rückwärts:      dz = (dh_neu ⊙ (1 − y²)) · Wᵀ    mit y = tanh(h · W), denn tanh' = 1 − tanh²
-                ohne: dh = dz                    mit: dh = dh_neu + dz
+rückwärts:      dh_zweig = (dh_neu ⊙ (1 − y²)) · Wᵀ    mit y = tanh(h · W), denn tanh' = 1 − tanh²
+                ohne: dh = dh_zweig              mit: dh = dh_neu + dh_zweig
 ```
 
 > [!warum]- Warum tanh' = 1 − tanh²?
@@ -46,17 +52,20 @@ Rechenbeispiel mit Zahlen statt Matrizen, jede Schicht hat die Ableitung 0.1: Oh
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > Rechne 0.5¹⁰ und 0.5³⁰ mit dem Taschenrechner. Wie viele Nullen nach dem Komma?
 
+> [!success]- Sofort-Kontrolle
+> 0.5¹⁰ ≈ 0.000977, also 3 Nullen nach dem Komma. 0.5³⁰ ≈ 0.00000000093, also 9 Nullen. Zwanzig Schichten mehr kosten sechs Nullen.
+
 ## Bild
 ```bild
- ohne:  x ──▶ [tanh] ──▶ [tanh] ──▶ … 30 × … ──▶ Ausgang      Gradient: 4 → 2.3 → … → 0.0000000025
+ ohne:  x ──▶ [tanh] ──▶ [tanh] ──▶ … 30 × … ──▶ Ausgang      Gradient: 4 → 2.3 → … → ?
  mit:   x ──┬─▶ [tanh] ──(+)──┬─▶ [tanh] ──(+)── … ──▶ Ausgang
-            └───────────────┘  └───────────────┘              Gradient: 4 → 4.2 → … → 16
+            └───────────────┘  └───────────────┘              Gradient: 4 → 4.2 → … → ?
 ```
 
 ## Aufgabe
 Baue in `l36_tief.py` einen Turm aus 30 tanh-Schichten, nur mit NumPy. Daten: `rng = np.random.default_rng(0)`, dann `x = rng.normal(0, 1, (1, 16))`, danach die 30 Matrizen wie in der ersten Syntax-Zeile unten.
 
-> [!todo] ▶ Tu das: Vorwärts (4 Min)
+> [!todo] ▶ Tu das: Vorwärts (3 Min)
 > Rechne den Turm vorwärts, einmal ohne und einmal mit Umgehung. Drucke jeweils `np.abs(h).mean()` am Ende. Was fällt dir auf?
 
 Rückwärts startest du mit d = Einsen der Form (1, 16). Am Ende misst du `math.log10(np.linalg.norm(d))`.
@@ -68,8 +77,11 @@ for W, y in zip(reversed(Ws), reversed(ys)): pass                # rückwärts d
 math.log10(np.linalg.norm(d))                                     # Größenordnung der Länge
 ```
 
-> [!todo] ▶ Tu das: Kaputt machen (6 Min)
-> Rechne rückwärts. **K1:** Messung ohne Umgehung. **K2:** dieselbe Messung mit Umgehung, vorwärts und rückwärts.
+> [!todo] ▶ Tu das: Kaputt machen, Teil 1 (3 Min)
+> Rechne rückwärts ohne Umgehung. **K1:** die Messung. Prüf ihn sofort im Prüfstand. Stimmt deine Vorhersage?
+
+> [!todo] ▶ Tu das: Kaputt machen, Teil 2 (4 Min)
+> **K2:** dieselbe Messung mit Umgehung, vorwärts und rückwärts.
 
 Jetzt wird es kürzer: Starte neu mit Seed 0, ziehe x und nur 10 Matrizen.
 - **K3:** die Messung ohne Umgehung bei 10 Schichten.
@@ -77,25 +89,28 @@ Jetzt wird es kürzer: Starte neu mit Seed 0, ziehe x und nur 10 Matrizen.
 > [!todo] ▶ Tu das: Tiefe ändern (3 Min)
 > K3 messen. Wie viele Zehnerstellen verliert der Gradient pro 10 Schichten ungefähr?
 
+> [!interaktiv] schalter
+> So wirken die Residuals im fertigen Demo-GPT: einmal mit, einmal ohne Umgehung. Auf der Website siehst du den Vergleich hier: http://127.0.0.1:1337/#/l/L36
+
 ## Hinweise
 
 > [!tip]- Stufe 1 · Tipp
 > Speichere vorwärts jedes y in einer Liste. Rückwärts brauchst du y für tanh' = 1 − y² und W zum Transponieren.
 
 > [!example]- Stufe 2 · Ansatz
-> Vorwärts: `y = np.tanh(h @ W)`, dann `h = h + y` (mit) oder `h = y` (ohne). Rückwärts: `dz = (d * (1 - y**2)) @ W.T`, dann `d = d + dz` (mit) oder `d = dz` (ohne).
+> Vorwärts: `y = np.tanh(h @ W)`, dann `h = h + y` (mit) oder `h = y` (ohne). Rückwärts: `dh_zweig = (d * (1 - y**2)) @ W.T`, dann `d = d + dh_zweig` (mit) oder `d = dh_zweig` (ohne).
 
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
 > h = x;  ys = leere liste
 > für jedes W in Ws:  y = tanh(h @ W);  ys anhängen;  h = h + y (mit) oder y (ohne)
 > d = einsen(1, 16)
-> für W, y rückwärts:  dz = (d * (1 − y²)) @ Wᵀ;  d = d + dz (mit) oder dz (ohne)
+> für W, y rückwärts:  dh_zweig = (d * (1 − y²)) @ Wᵀ;  d = d + dh_zweig (mit) oder dh_zweig (ohne)
 > K = log10(länge von d)
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L36 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L36 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -108,7 +123,7 @@ Jetzt wird es kürzer: Starte neu mit Seed 0, ziehe x und nur 10 Matrizen.
 > Ausgabe in den Prüfstand. Ohne Umgehung kommen am Eingang ein paar Milliardstel an, mit Umgehung etwa 16. Dein Transformer bekommt darum zwei Pluszeichen pro Block.
 
 > [!bug]- Pannenhilfe
-> - **K2 ist etwa −15.3:** Das Plus steht nur vorwärts. Rückwärts fehlt `d = d + dz`.
+> - **K2 ist etwa −15.3:** Das Plus steht nur vorwärts. Rückwärts fehlt `d = d + dh_zweig`.
 > - **K2 ist etwa 1.94:** tanh' fehlt. Rückwärts gehört `(1 - y**2)` dazu.
 > - **K3 weicht ab:** Neuer Generator mit Seed 0, erst x, dann genau 10 Matrizen.
 > - **`math domain error`:** Die Länge ist 0. Prüf, ob d überhaupt Werte bekommt.

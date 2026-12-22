@@ -152,13 +152,14 @@ function kopf(q, k, v, o, A, zeile, t0, L, d, ho, dh, skala) {
 
 // Vorwärtslauf über die letzten ≤ T Zeichen. Liefert Logits der letzten Position und optional Attention.
 // Ohne Heatmap rechnet der letzte Block nur die letzte Position fertig: gleiche Zahlen, etwa doppelt so schnell.
-export function gptVorwaerts(m, ids, mitAttention = false) {
+// aus schaltet zum Vergleich ein Bauteil ab: pos (Positionen), kopf (nur Kopf 0), ln (LayerNorm in den Blöcken), res (Residuals).
+export function gptVorwaerts(m, ids, mitAttention = false, aus = {}) {
   const ctx = ids.slice(-m.T);
   const L = ctx.length, d = m.d, H = m.nHead, dh = d / H, skala = 1 / Math.sqrt(dh);
   let x = new Float64Array(L * d);
   for (let t = 0; t < L; t++) {
     const to = ctx[t] * d, po = t * d;
-    for (let i = 0; i < d; i++) x[t * d + i] = m.tok[to + i] + m.pos[po + i];
+    for (let i = 0; i < d; i++) x[t * d + i] = m.tok[to + i] + (aus.pos ? 0 : m.pos[po + i]);
   }
   const attention = [];
   const nB = m.bloecke.length;
@@ -166,13 +167,13 @@ export function gptVorwaerts(m, ids, mitAttention = false) {
     const b = m.bloecke[bi];
     const t0 = !mitAttention && bi === nB - 1 ? L - 1 : 0; // erste Position, die eine Ausgabe braucht
     const R = L - t0;
-    const a = layernorm(x, L, d, b.ln1_g, b.ln1_b);
+    const a = aus.ln ? x.slice() : layernorm(x, L, d, b.ln1_g, b.ln1_b);
     const k = linear(a, L, d, b.Wk, null, d), v = linear(a, L, d, b.Wv, null, d);
     const q = linear(a.subarray(t0 * d), R, d, b.Wq, null, d);
     const o = new Float64Array(R * d);
     const schicht = [];
     const zeile = new Float64Array(L);
-    for (let h = 0; h < H; h++) {
+    for (let h = 0; h < (aus.kopf ? 1 : H); h++) {
       const A = new Float64Array(mitAttention ? L * L : 0);
       kopf(q, k, v, o, A, zeile, t0, L, d, h * dh, dh, skala);
       if (mitAttention) schicht.push(A);
@@ -180,12 +181,12 @@ export function gptVorwaerts(m, ids, mitAttention = false) {
     if (mitAttention) attention.push(schicht);
     const proj = linear(o, R, d, b.Wo, b.bo, d);
     const xn = t0 ? x.slice(t0 * d) : x;
-    for (let i = 0; i < xn.length; i++) xn[i] += proj[i];
-    const n2 = layernorm(xn, R, d, b.ln2_g, b.ln2_b);
+    for (let i = 0; i < xn.length; i++) xn[i] = (aus.res ? 0 : xn[i]) + proj[i];
+    const n2 = aus.ln ? xn.slice() : layernorm(xn, R, d, b.ln2_g, b.ln2_b);
     const hid = linear(n2, R, d, b.W1, b.b1, 4 * d);
     for (let i = 0; i < hid.length; i++) if (hid[i] < 0) hid[i] = 0;
     const mlp = linear(hid, R, 4 * d, b.W2, b.b2, d);
-    for (let i = 0; i < xn.length; i++) xn[i] += mlp[i];
+    for (let i = 0; i < xn.length; i++) xn[i] = (aus.res ? 0 : xn[i]) + mlp[i];
     x = xn;
   }
   const Lx = x.length / d;

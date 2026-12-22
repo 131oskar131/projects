@@ -35,6 +35,9 @@ Backprop-Fehler stürzen fast nie ab. Das Netz lernt nur schlechter, und du such
 > [!todo] ▶ Tu das: Verstehen (2 Min)
 > `num_gradient` verändert das Array `p[name]` direkt, Eintrag für Eintrag. Überlege: Warum darf deine Verlustfunktion dann das Argument ignorieren und einfach `p` benutzen?
 
+> [!success]- Sofort-Kontrolle
+> Weil `p[name]` dasselbe Array ist, das `num_gradient` verändert. Python kopiert ein Array beim Übergeben nicht. Wer `p` liest, sieht also schon den verschobenen Eintrag.
+
 ## Aufgabe
 Schreib in deine `ki.py` die Funktion `grad_check(f, p, g)`. Dabei ist `f()` eine Funktion ohne Argument, die den Verlust mit dem aktuellen `p` ausrechnet. `g` sind deine Gradienten. Zurück kommt der größte `rel_fehler` über alle Namen.
 
@@ -74,7 +77,7 @@ Jetzt die Jagd:
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L21 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L21 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

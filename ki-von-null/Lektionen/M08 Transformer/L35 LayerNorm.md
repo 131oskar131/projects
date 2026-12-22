@@ -39,11 +39,14 @@ Rechenbeispiel für x = [0, 0, 3, 3]: μ = 1.5, σ² = 2.25, s = √2.25001 ≈ 
 ```bild
  Zeichen-Vektor:  [ 1    2    3    4 ]      Mittelwert 2.5, Streuung 1.118
  normiert x̂:      [−1.34 −0.45 0.45 1.34]   Mittelwert 0,   Streuung 1
- y = γ·x̂ + β:     das Netz lernt, wie breit und wo es die Werte haben will
+ y = γ ⊙ x̂ + β:   das Netz lernt, wie breit und wo es die Werte haben will
 ```
 
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > Was kommt für x = [2, 4, 6, 8] heraus? Vergleich mit dem Bild. Was lernst du daraus über die Größe der Eingabe?
+
+> [!success]- Sofort-Kontrolle
+> Mittelwert 5, Abstände −3, −1, 1, 3, Streuung √5 ≈ 2.236. Also wieder [−1.34, −0.45, 0.45, 1.34], genau wie im Bild. LayerNorm vergisst, wie groß die Zahlen waren. Nur ihr Muster bleibt.
 
 ## Aufgabe
 Schreib in `ki.py` die Funktion `layernorm_vor(x, g, b, eps=1e-5)` mit Rückgabe `(y, cache)` und `cache = (x̂, s, g)`.
@@ -56,7 +59,7 @@ a.sum(axis=(0, 1))                   # Form (2, 3, 5) wird zu (5,)
 ```
 
 > [!todo] ▶ Tu das: Vorwärts (5 Min)
-> Schreib `layernorm_vor`. In `l35_layernorm.py` mit x = [1, 2, 3, 4], g = Einsen, b = Nullen: **K1** `y[0]`, **K2** `abs(y.mean())`, **K3** `y.std()`.
+> Schreib `layernorm_vor`. In `l35_layernorm.py` mit x = [1, 2, 3, 4], g = Einsen, b = Nullen: **K1** `y[0]`, **K2** `abs(y.mean())`, **K3** `y.std()`. Prüf alle drei sofort im Prüfstand.
 
 Jetzt `layernorm_rueck(dy, cache)` mit Rückgabe `(dx, dg, db)`. γ und β gelten für alle Zeichen, darum summierst du ihre Gradienten über alle Zeichen (alle Achsen außer der letzten):
 ```formel
@@ -67,7 +70,8 @@ dx = (dx̂ − mittel(dx̂) − x̂ ⊙ mittel(dx̂ ⊙ x̂)) / s          mitte
 > [!warum]- Woher kommt die dx-Zeile?
 > Ein Vektor mit n Zahlen. Jedes xᵢ steckt dreimal in x̂ⱼ: direkt, in μ und in s.
 > ```formel
-> 1.  ∂s/∂xᵢ = x̂ᵢ / n                                  weil Σⱼ (xⱼ − μ) = 0
+> 1.  ∂σ²/∂xᵢ = (2/n) · (xᵢ − μ)                       der μ-Anteil fällt weg, weil Σⱼ (xⱼ − μ) = 0
+>     ∂s/∂xᵢ = 1/(2s) · (2/n) · (xᵢ − μ) = x̂ᵢ / n        denn s = √(σ² + ε) und x̂ᵢ = (xᵢ − μ) / s
 > 2.  ∂x̂ⱼ/∂xᵢ = (δᵢⱼ − 1/n − x̂ᵢ · x̂ⱼ / n) / s          Quotientenregel, δᵢⱼ = 1 für i = j, sonst 0
 > 3.  dxᵢ = Σⱼ dx̂ⱼ · ∂x̂ⱼ/∂xᵢ = (dx̂ᵢ − mittel(dx̂) − x̂ᵢ · mittel(dx̂ ⊙ x̂)) / s
 > ```
@@ -82,6 +86,9 @@ dx = (dx̂ − mittel(dx̂) − x̂ ⊙ mittel(dx̂ ⊙ x̂)) / s          mitte
 > 3. x, g und b in ein dict stecken
 >
 > Miss K4.
+
+> [!interaktiv] schalter
+> So wirkt LayerNorm im fertigen Demo-GPT: einmal mit, einmal ohne. Auf der Website siehst du den Vergleich hier: http://127.0.0.1:1337/#/l/L35
 
 ## Hinweise
 
@@ -101,7 +108,7 @@ dx = (dx̂ − mittel(dx̂) − x̂ ⊙ mittel(dx̂ ⊙ x̂)) / s          mitte
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L35 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L35 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

@@ -37,8 +37,14 @@ w_neu = (0, 0) − 0.04 · (−6, 20) = (0.24, −0.8)
 > [!interaktiv] gebirge
 > Auf der Website rollt hier der Ball durch das Gebirge: http://127.0.0.1:1337/#/l/L15
 
+> [!vorhersage] Vorhersage (1 Min)
+> η = 0.11 ist nicht mal dreimal so groß wie 0.04. Was passiert: schneller im Tal, langsamer, oder Chaos?
+
 > [!todo] ▶ Tu das: Ball rollen (2 Min)
-> Lass im Widget die „Schüssel aus L15“ mit η = 0.04 laufen. Schieb η dann langsam hoch. Ab wann schaukelt sich der Ball auf?
+> Lass im Widget die „Schüssel aus L15“ mit η = 0.04 laufen. Schieb η dann langsam hoch. Ab wann schaukelt sich der Ball auf? Stimmt deine Vorhersage?
+
+> [!success]- Sofort-Kontrolle
+> Ab η = 0.1. In w₂-Richtung ist die Schüssel steil: Jeder Schritt multipliziert den Abstand zum Tal mit 1 − 20·η. Bei η = 0.1 ist das −1, der Ball springt ewig hin und her. Bei 0.11 ist es −1.2, jeder Sprung wird größer.
 
 ## Bild
 ```bild
@@ -57,14 +63,14 @@ Syntax (nicht die Lösung):
 ```python
 w = np.array([0.0, 0.0])
 for schritt in range(3): w = w - 0.5 * np.array([1.0, 2.0])
-print("K9", "%.4e" % 82818000.0)        # K9 8.2818e+07
+print("K9", "%.4e" % 12345678.9)        # K9 1.2346e+07
 ```
 
-> [!vorhersage] Vorhersage (1 Min)
-> η = 0.11 ist nicht mal dreimal so groß wie 0.04. Was passiert: schneller im Tal, langsamer, oder Chaos?
+> [!todo] ▶ Tu das: Bauen, Teil 1 (3 Min)
+> Schreib die Schleife mit η = 0.04, drucke K1 und K2 und prüf sie sofort im Prüfstand.
 
-> [!todo] ▶ Tu das: Bauen und sprengen (8 Min)
-> Schreib die Schleife, drucke K1 bis K3. Dann η auf 0.11 und K4.
+> [!todo] ▶ Tu das: Sprengen (5 Min)
+> Drucke K3. Dann η auf 0.11 und K4.
 
 ## Hinweise
 
@@ -84,7 +90,7 @@ print("K9", "%.4e" % 82818000.0)        # K9 8.2818e+07
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L15 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L15 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

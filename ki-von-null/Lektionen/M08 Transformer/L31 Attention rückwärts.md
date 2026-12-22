@@ -23,7 +23,7 @@ weiter: L32
 ## Wozu?
 Gleich bekommen Query, Key und Value eigene lernbare Matrizen. Die lernen nur, wenn der Gradient durch die Attention zurückfließt. Rückwärts sind es vier Zeilen. Drei davon kennst du schon von der linearen Schicht aus L19. Neu ist nur Softmax rückwärts.
 
-> [!vorhersage] Vorhersage (2 Min)
+> [!vorhersage] Vorhersage (1 Min)
 > Zeichen 0 schaut nur auf sich selbst: A[0] = [1, 0, 0], egal wie seine Query aussieht. Wie groß ist dann dQ[0]? Tipp: Was ändert ein kleines Wackeln an der Query von Zeichen 0?
 
 ## Formel
@@ -39,11 +39,14 @@ rückwärts:  dV = Aᵀ·dout      dA = dout·Vᵀ
 > ```formel
 > ∂aⱼ/∂uᵢ = aⱼ · (δᵢⱼ − aᵢ)        δᵢⱼ = 1 für i = j, sonst 0
 > ```
-> Für i = j kommt aⱼ − aⱼ² heraus, für i ≠ j kommt −aⱼ · aᵢ heraus. Jetzt die Kettenregel über alle j:
+> Mit Σ = Σₖ e^(uₖ): Für i = j ist das (e^(uᵢ) · Σ − e^(uᵢ) · e^(uᵢ)) / Σ² = aᵢ − aᵢ², für i ≠ j ist es (0 · Σ − e^(uⱼ) · e^(uᵢ)) / Σ² = −aⱼ · aᵢ. Jetzt die Kettenregel mit mehreren Wegen aus L19, über alle j:
 > ```formel
 > duᵢ = Σⱼ daⱼ · aⱼ · (δᵢⱼ − aᵢ) = aᵢ · daᵢ − aᵢ · Σⱼ daⱼ · aⱼ = aᵢ · (daᵢ − Σⱼ daⱼ · aⱼ)
 > ```
 > Für jede Zeile von S gleichzeitig ist das genau dS = A ⊙ (dA − Zeilensumme(dA ⊙ A)). Der Faktor s kommt erst danach: S = s · (Q·Kᵀ), also bekommen dQ und dK ein s.
+
+> [!warum]- Woher kommt dK = s·dSᵀ·Q?
+> Zwei Regeln fürs Transponieren: (A·B)ᵀ = Bᵀ·Aᵀ und (Aᵀ)ᵀ = A. In S = s·Q·Kᵀ spielt Kᵀ die Rolle von W aus L19. Also ist d(Kᵀ) = s·Qᵀ·dS, und dK = (s·Qᵀ·dS)ᵀ = s·dSᵀ·(Qᵀ)ᵀ = s·dSᵀ·Q.
 
 Rechenbeispiel mit A aus L30 und dout = lauter Einsen: dV[0, 0] ist die Summe der Spalte 0 von A.
 ```formel
@@ -74,8 +77,11 @@ np.swapaxes(A, -1, -2) @ dout          # Aᵀ für Stapel, nie A.T bei 3D!
 t = {"q": q, "k": k, "v": v}           # grad_check prüft jedes Array im dict
 ```
 
-> [!todo] ▶ Tu das: Bauen (8 Min)
-> Schreib `attention_rueck`. In `l31_rueck.py`: X und `cache` wie in L30, dann `dq, dk, dv = attention_rueck(np.ones((3, 2)), cache)`. Drucke **K1** `dv[0, 0]`, **K2** `dq[0, 0]` und **K3** `dq[2, 0]`.
+> [!todo] ▶ Tu das: Bauen, Teil 1 (3 Min)
+> Fang `attention_rueck` mit dv an, das ist eine Zeile. In `l31_rueck.py`: X und `cache` wie in L30, dann `dq, dk, dv = attention_rueck(np.ones((3, 2)), cache)`. Drucke **K1** `dv[0, 0]` und prüf ihn sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (6 Min)
+> Jetzt dq und dk. Drucke **K2** `dq[0, 0]` und **K3** `dq[2, 0]`. Stimmt deine Vorhersage?
 
 **K4, der Beweis:** Die Testfunktion ist f = Summe von `out * R`. Prüf mit deinem `grad_check` aus L21.
 
@@ -105,7 +111,7 @@ t = {"q": q, "k": k, "v": v}           # grad_check prüft jedes Array im dict
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L31 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L31 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

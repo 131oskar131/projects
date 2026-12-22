@@ -31,8 +31,11 @@ Parameter pro Block: 12d² + 10d
 ```
 Rechenbeispiel für d = 8: 12 · 64 + 10 · 8 = 768 + 80 = 848 Parameter.
 
-> [!vorhersage] Vorhersage (2 Min)
-> Woher kommen 12d² und 10d? Zähl die Matrizen und Vektoren im Bild. Wie viele Parameter hat ein Block mit d = 64?
+> [!todo] ▶ Tu das: Zählen (2 Min)
+> Woher kommen 12d² und 10d? Zähl die Matrizen und Vektoren im Bild unten.
+
+> [!success]- Sofort-Kontrolle
+> Matrizen: Wq, Wk, Wv, Wo mit je d² sind 4d², dazu W₁ und W₂ mit je 4d². Zusammen 12d². Vektoren: bo (d), b₁ (4d), b₂ (d) und γ, β von LN₁ und LN₂ (4d). Zusammen 10d.
 
 ## Bild
 ```bild
@@ -49,7 +52,7 @@ Schreib in `ki.py`:
 Namen: `ln1_g`, `ln1_b`, `Wq`, `Wk`, `Wv`, `Wo`, `bo`, `ln2_g`, `ln2_b`, `W1`, `b1`, `W2`, `b2`.
 
 > [!todo] ▶ Tu das: Bausatz (4 Min)
-> Schreib `block_init`. **K1:** Anzahl aller Zahlen in `block_init(np.random.default_rng(0), 64, "b0_")`.
+> Schreib `block_init`. **K1:** Anzahl aller Zahlen in `block_init(np.random.default_rng(0), 64, "b0_")`. Prüf ihn sofort im Prüfstand. Passt er zu 12d² + 10d?
 
 Syntax (nicht die Lösung):
 ```python
@@ -83,7 +86,7 @@ sum(v.size for v in q.values())                     # Anzahl aller Zahlen im dic
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L37 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L37 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

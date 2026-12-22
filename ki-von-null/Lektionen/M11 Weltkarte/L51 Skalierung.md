@@ -30,7 +30,7 @@ D_optimal ≈ 20 · N          N: Parameter,  D: Trainings-Tokens
 Rechenbeispiel: Das Zwerg-GPT aus L38 hat 981 Parameter, also D_optimal ≈ 20 · 981 = 19620 Tokens.
 
 > [!todo] ▶ Tu das: Dein GPT (3 Min)
-> **K1:** D_optimal für dein GPT mit 113096 Parametern. **K2:** Deine echten Tokens aus L50, 1500 · 32 · 64, geteilt durch K1.
+> **K1:** D_optimal für dein GPT mit 113096 Parametern. **K2:** Deine echten Tokens aus L50, 1500 · 32 · 64, geteilt durch K1. Prüf beide sofort im Prüfstand.
 
 ## Bild
 ```bild
@@ -67,7 +67,7 @@ Syntax (nicht die Lösung):
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L51 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L51 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

@@ -36,8 +36,11 @@ KI-Sicherheit ist ein Wettrennen: Jede Verteidigung muss gegen einen Angreifer b
 In `b11_boss.py`, wie in L56: dein Ziffern-Modell, X = Xva[:1000], y = yva[:1000] und dx einmal aus diesen sauberen Bildern.
 - **K1:** das kleinste ε aus 0.01, 0.02, …, 0.20, bei dem die Genauigkeit unter 0.5 fällt.
 
-> [!todo] ▶ Tu das: Angriff (6 Min)
-> Bau die Schleife und finde K1. Druck für jedes ε die Genauigkeit mit.
+> [!todo] ▶ Tu das: Aufwärmen (2 Min)
+> Lauf deinen Angriff aus L56 mit ε = 0.1 noch einmal. Erwartet: dieselbe Genauigkeit wie dein K3 aus L56.
+
+> [!todo] ▶ Tu das: Angriff (4 Min)
+> Bau die Schleife und finde K1. Druck für jedes ε die Genauigkeit mit. Prüf K1 sofort im Prüfstand.
 
 Jetzt die Verteidigung: `verteidige(X)` setzt jedes Pixel über 0.5 auf 1.0, alle anderen auf 0.0. Sie läuft direkt vor dem Netz, also nach dem Angriff.
 - **K2:** Genauigkeit mit Verteidigung auf den sauberen Bildern.
@@ -68,7 +71,7 @@ for i in range(1, 21):                        # i = 1, 2, …, 20;  break beende
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B11 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für B11 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

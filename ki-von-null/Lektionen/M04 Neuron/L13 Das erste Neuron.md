@@ -30,7 +30,7 @@ Ein Neuron ist der kleinste Baustein jeder KI. Es nimmt ein paar Zahlen, gewicht
  x₃ Absender fremd ─ w₃ = 2.0 ──╯      b = −6
 ```
 
-> [!vorhersage] Vorhersage (2 Min)
+> [!vorhersage] Vorhersage (1 Min)
 > Mail A: 4 Links, 3 Drängelwörter („sofort“, „gesperrt“), fremder Absender. Mail B: 0, 1, bekannt. Mail C: 2, 2, fremd. Ordne die drei nach Gefahr. Schätz p für Mail C.
 
 ## Formel
@@ -49,6 +49,9 @@ z = 0.8·1 + 1.2·1 + 2.0·0 − 6 = −4          p = σ(−4) = 0.017986      
 > [!todo] ▶ Tu das: Regler (2 Min)
 > Stell im Widget „Mail A“ ein. Dreh dann w₃ (fremder Absender) auf 0. Wie tief fällt die Wahrscheinlichkeit?
 
+> [!success]- Sofort-Kontrolle
+> Von etwa 94 % auf etwa 69 %. Mit w₃ = 0 fällt der Beitrag 2.0 · 1 weg, z sinkt von 2.8 auf 0.8, und σ(0.8) ≈ 0.69.
+
 ## Aufgabe
 Schreib in deine `ki.py` die Funktion `neuron(X, w, b)`. X hat eine Mail pro Zeile, die Funktion gibt für jede Mail p zurück.
 
@@ -63,8 +66,11 @@ M @ v                    # array([12., 34.]): eine Zahl pro Zeile
 "ABC"[2]                 # 'C'
 ```
 
-> [!todo] ▶ Tu das: Bauen (8 Min)
-> Schreib `neuron`, drucke K1 bis K4. Lag deine Vorhersage richtig?
+> [!todo] ▶ Tu das: Bauen, Teil 1 (3 Min)
+> Schreib `neuron`, drucke K1 für Mail A und prüf ihn sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (6 Min)
+> Drucke K2 bis K4. Lag deine Vorhersage richtig?
 
 ## Hinweise
 
@@ -83,7 +89,7 @@ M @ v                    # array([12., 34.]): eine Zahl pro Zeile
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L13 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L13 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

@@ -30,7 +30,7 @@ P(A besser als B) = σ(r_A − r_B) = 1 / (1 + e^−(r_A − r_B))          Verl
 Rechenbeispiel: Gleiche Punkte, r_A = r_B. Dann ist P = σ(0) = 0.5 und der Verlust ln 2 ≈ 0.693.
 
 > [!todo] ▶ Tu das: Belohnungsmodell (4 Min)
-> Menschen fanden Antwort A besser. Das Belohnungsmodell gibt r_A = 1.2 und r_B = 0.4. **K1:** P(A besser als B). **K2:** der Verlust.
+> Menschen fanden Antwort A besser. Das Belohnungsmodell gibt r_A = 1.2 und r_B = 0.4. **K1:** P(A besser als B). **K2:** der Verlust. Prüf beide sofort im Prüfstand.
 
 ## Bild
 ```bild
@@ -40,7 +40,7 @@ Rechenbeispiel: Gleiche Punkte, r_A = r_B. Dann ist P = σ(0) = 0.5 und der Verl
 
 ## Aufgabe
 Best-of-8 mit einer einfachen Belohnung: dem Anteil echter Wörter. `woerter(s)` kommt in `ki.py` und trennt einen Text an allen Zeichen, die keine Buchstaben sind. Der Wortschatz ist die Menge aller Wörter deines Faust-Trainingstexts, als String.
-- 8 Texte mit je 150 Zeichen nach „FAUST:“ plus Zeilenumbruch, Temperatur 1.0, ohne Top-k, alle mit einem einzigen `rng = np.random.default_rng(3)`.
+- 8 Texte mit je 150 Zeichen nach „FAUST:“ plus Zeilenumbruch, Temperatur 1.0, ohne Top-k, alle mit demselben `rng = np.random.default_rng(3)`. Bewerte jeden Text samt Anfang.
 - **K3:** höchste Belohnung. **K4:** mittlere Belohnung. **K5:** K3 − K4.
 
 Syntax (nicht die Lösung):
@@ -69,7 +69,7 @@ Syntax (nicht die Lösung):
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L53 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L53 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

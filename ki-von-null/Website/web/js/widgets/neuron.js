@@ -104,7 +104,8 @@ export function mount(el) {
     ctx.fillStyle = FARBE.platine; ctx.fill(); ctx.strokeStyle = FARBE.signal; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = FARBE.papier; ctx.textAlign = 'center'; ctx.font = '600 12px ui-monospace, Menlo, monospace';
     ctx.fillText('Σ+b', sx, sy - 2); ctx.font = '11px ui-monospace, Menlo, monospace'; ctx.fillStyle = FARBE.nebel;
-    ctx.fillText('z=' + s.z.toFixed(2), sx, sy + 13); ctx.textAlign = 'left';
+    // schmal: z unter den Knoten, sonst ragt die Zahl über den Kreis
+    ctx.fillText('z=' + s.z.toFixed(2), sx, eng ? sy + 40 : sy + 13); ctx.textAlign = 'left';
     // Sigmoid-Kurve
     const gx = sx + (eng ? 36 : 50), gw = breite - gx - 16, gy = 30, gh = 180;
     ctx.strokeStyle = FARBE.bahn; ctx.lineWidth = 1;

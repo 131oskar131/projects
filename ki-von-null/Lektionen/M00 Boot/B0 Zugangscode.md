@@ -29,7 +29,7 @@ Angreifer können Trainingsdaten manipulieren. Dann lernt die KI etwas Falsches.
 > shasum -a 256 ../daten/faust.txt
 > wc -l ../daten/faust.txt
 > ```
-> Die ersten 8 Zeichen des Fingerabdrucks sind K1. Die Zeilenzahl ist K2.
+> Die ersten 8 Zeichen des Fingerabdrucks sind K1. Die Zeilenzahl ist K2. Trag beide sofort in den Prüfstand ein: Grün heißt, deine Daten sind echt.
 
 ## Bild
 ```bild
@@ -53,7 +53,7 @@ for zeile in text.split("\n"):      # Zeile für Zeile durchgehen
 > [!todo] ▶ Tu das: Bauen und stoppen (8 Min)
 > Starte dein Programm mit Stoppuhr: `time python3 b0_zugang.py`. Am Ende der letzten Zeile steht zum Beispiel `0.080 total`. Die Zahl vor `total` ist K6 in Sekunden.
 
-Ein Kollege zählt die Faust-Reden mit `text.count("FAUST")` und meldet 352. Zwei zu viel. Irgendwo steht „FAUST“, ohne dass eine Rede von Faust allein beginnt.
+Ein Kollege zählt die Faust-Reden mit `text.count("FAUST")` und meldet 352. Zwei zu viel. Als Faust-Rede zählt jede Zeile, die auf `FAUST:` endet, auch die gemeinsame `HELENA UND FAUST:`. Zweimal steht „FAUST“ aber in einer Zeile ohne `FAUST:`.
 
 > [!todo] ▶ Tu das: Fehler jagen (5 Min)
 > Rechne die 352 nach. Dann such die Zeilen, die „FAUST“ enthalten, aber kein `FAUST:`. **K7:** der Text dieser Zeile.
@@ -76,7 +76,7 @@ Ein Kollege zählt die Faust-Reden mit `text.count("FAUST")` und meldet 352. Zwe
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B0 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für B0 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -87,7 +87,7 @@ Ein Kollege zählt die Faust-Reden mit `text.count("FAUST")` und meldet 352. Zwe
 | K4 | Reden von Mephisto | 444 | exakt |
 | K5 | Reden von Faust | 350 | exakt |
 | K6 | Laufzeit (Zahl vor `total`) in Sekunden | ≤ 5 | Grenze |
-| K7 | Zeile mit „FAUST“, die keine Faust-Rede ist | "HELENA, FAUST UND CHOR:" | exakt |
+| K7 | Zeile mit „FAUST“, aber ohne `FAUST:` | "HELENA, FAUST UND CHOR:" | exakt |
 
 > [!todo] ▶ Prüfen (1 Min)
 > Füg deine Ausgabe in den Prüfstand ein, K1, K2 und K6 tippst du von Hand. Alles grün? Boss besiegt.

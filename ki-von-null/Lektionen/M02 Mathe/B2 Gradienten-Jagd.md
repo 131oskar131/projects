@@ -35,13 +35,13 @@ Die Formeln der Kollegin:
 > Welche Stelle sieht in jeder Zeile verdächtig aus? Rate einmal pro Zeile, bevor du rechnest.
 
 ## Formel
-Das Neuron: Merkmale x, Gewichte w, Bias b (verschiebbare Schwelle). Label 1 heißt Phishing. L ist der Verlust, ln der natürliche Logarithmus (`np.log`).
+Merkmale x, Gewichte w, Bias b (verschiebbare Schwelle). Label 1 heißt Phishing, L ist der Verlust.
 
 > [!warum]- Schreibweise: ln, d und ∂
-> Im ganzen Kurs heißt Logarithmus immer ln, nie log₁₀ wie auf dem Taschenrechner. In Python ist das `np.log` oder `math.log`. Die Regel (−ln p)' = −1/p gilt nur für ln. d steht für die Ableitung nach einer einzigen Größe, ∂ für partielle Ableitungen wie in L08. Der Verlust misst den Fehler: je kleiner, desto besser (mehr in L14).
+> ln ist der natürliche Logarithmus, nicht log₁₀ wie auf dem Taschenrechner. Meint der Kurs eine andere Basis, schreibt er sie dazu, etwa log₁₀ in L29 oder log₂ in L42. In Python ist das `np.log` oder `math.log`. Die Regel (−ln p)' = −1/p gilt nur für ln. d steht für die Ableitung nach einer einzigen Größe, ∂ für partielle Ableitungen wie in L08. Der Verlust misst den Fehler: je kleiner, desto besser (mehr in L14).
 
 ```formel
-z = w₀·x₀ + w₁·x₁ + b          p = σ(z)          L = −ln(p)
+z = w₀·x₀ + w₁·x₁ + b          p = σ(z)          L = −ln(p), denn die Mail ist Phishing: y = 1
 Kettenglieder:   dL/dp = −1/p     dp/dz = p·(1 − p)     dz/dw₀ = x₀     dz/dw₁ = x₁     dz/db = 1
 rel_fehler(a, n) = max über alle Einträge von  |a − n| / max(1e-8, |a| + |n|)
 ```
@@ -51,13 +51,16 @@ L = −ln(0.5) = 0.693147         dL/dz = (−1/0.5) · 0.5 · 0.5 = −0.5
 rel_fehler([1.0, 2.0], [1.1, 2.0]) = max(0.1 / 2.1 , 0 / 4.0) = 0.047619
 ```
 
-> [!todo] ▶ Tu das: Papier (3 Min)
+> [!todo] ▶ Tu das: Papier (2 Min)
 > Multipliziere dL/dp und dp/dz allgemein. Was bleibt für dL/dz übrig? Prüf dein Ergebnis mit dem Rechenbeispiel.
+
+> [!success]- Sofort-Kontrolle
+> dL/dz = (−1/p) · p · (1 − p) = −(1 − p) = p − 1. Im Rechenbeispiel: 0.5 − 1 = −0.5, passt.
 
 ## Aufgabe
 Daten: `x = np.array([2.0, -1.0])`, `w = np.array([0.5, 0.25])`, `b = 0.1`.
 
-Schreib `rel_fehler(a, b)` in deine `ki.py`. Dann in `b2_jagd.py`:
+Schreib `rel_fehler(a, n)` in deine `ki.py`. Dann in `b2_jagd.py`:
 - **K1:** Verlust L, 6 Stellen.
 - **K2, K3, K4:** deine richtigen ∂L/∂w₀, ∂L/∂w₁, ∂L/∂b, je 6 Stellen.
 - **K5:** `rel_fehler` deiner drei Werte gegen `num_gradient`.
@@ -73,7 +76,7 @@ np.maximum(1e-8, np.array([0.0, 3.0]))   # array([1.e-08, 3.e+00])
 > [!todo] ▶ Tu das: Jagd, Runde 1 (4 Min)
 > Rechne K1, den Verlust, und prüf ihn sofort im Prüfstand.
 
-> [!todo] ▶ Tu das: Jagd, Runde 2 (10 Min)
+> [!todo] ▶ Tu das: Jagd, Runde 2 (11 Min)
 > Rechne beide Varianten. Ist K5 winzig und K6 groß, hast du alle Fehler gefunden.
 
 ## Hinweise
@@ -95,7 +98,7 @@ np.maximum(1e-8, np.array([0.0, 3.0]))   # array([1.e-08, 3.e+00])
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B2 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für B2 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

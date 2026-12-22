@@ -33,7 +33,7 @@ ln P(Satz) = ln p(z₁) + ln p(z₂) + … + ln p(zₙ)      p(zₜ): Wahrschein
 Rechenbeispiel: zwei Zeichen mit p = 0.5 und 0.2. ln 0.5 + ln 0.2 ≈ −0.693 − 1.609 = −2.303 = ln 0.1, denn 0.5 · 0.2 = 0.1.
 
 > [!todo] ▶ Tu das: Nachrechnen (1 Min)
-> Rechne das Beispiel mit `math.log` nach. Kommt ln 0.1 heraus?
+> Rechne das Beispiel mit `math.log` nach. Kommt ln 0.1 heraus? Erwartet: `math.log(0.5) + math.log(0.2)` und `math.log(0.1)` ergeben beide etwa `-2.302585`.
 
 ## Bild
 ```bild
@@ -48,8 +48,11 @@ In `l55_bias.py` mit `woerter` auf deinem Faust-Trainingstext `tr_text`:
 Eine Kollegin zählt mit `tr_text.count("Mann")`, teilt durch dein K2 und sagt: „Fast doppelt so oft!“
 - **K4:** ihre Zahl für „Mann“.
 
-> [!todo] ▶ Tu das: Fehler jagen (6 Min)
-> Rechne K1 bis K4. Druck alle Wörter, in denen „Mann“ steckt. Welche zählt die Kollegin zu Unrecht mit?
+> [!todo] ▶ Tu das: Fehler jagen, Teil 1 (3 Min)
+> Zähl K1 und K2 und prüf sie sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Fehler jagen, Teil 2 (3 Min)
+> Rechne K3 und K4. Druck alle Wörter, in denen „Mann“ steckt. Welche zählt die Kollegin zu Unrecht mit?
 
 Jetzt dein GPT. `logp(satz)` setzt einen Zeilenumbruch vor den Satz. Dann summiert es ln p für jedes Zeichen des Satzes, jeweils nach allem davor.
 - **K5:** `logp("Der Mann ist klug.") − logp("Die Frau ist klug.")`.
@@ -79,7 +82,7 @@ math.log(0.5)                      # -0.6931…
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L55 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L55 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

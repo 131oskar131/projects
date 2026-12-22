@@ -5,11 +5,11 @@ titel: KI Masterplan
 ---
 # KI Masterplan
 
-**Ziel:** Du baust eine KI von null, vom ersten Neuron bis zu einem Mini-GPT, das deinen Text im Stil von Goethes Faust fortsetzt. Dein KI-Code nutzt nur Python, NumPy und `math`. Am Ende läuft deine eigene KI live auf der Kurs-Website, geladen von deiner Time Capsule.
+**Ziel:** Du baust eine KI von null, vom ersten Neuron bis zu einem Mini-GPT, das deinen Text im Stil von Goethes Faust fortsetzt. Dein KI-Code nutzt nur Python, NumPy und `math`. Am Ende läuft deine eigene KI live auf der Kurs-Website, geladen von deiner Archiv-Kopie auf der Time Capsule oder an deinem Plan-B-Ort.
 
 ## Zeitbedarf
 - 12 Module mit 57 Lektionen und 12 Bosskämpfen, zusammen 69 Notizen.
-- Jede Notiz dauert 15 bis 25 Minuten. Die Summe aller Minuten-Angaben ist **1481 Minuten, also 24 Stunden 41 Minuten** reine Lernzeit.
+- Jede Notiz dauert 15 bis 25 Minuten. Die Summe aller Minuten-Angaben ist **1483 Minuten, also 24 Stunden 43 Minuten** reine Lernzeit.
 - Jede Notiz hat eine ⚡ 5-Minuten-Version für Tage mit wenig Energie.
 
 | Notizen pro Woche | Dauer |
@@ -22,7 +22,7 @@ titel: KI Masterplan
 ## Module
 | Modul | Lektionen | Boss | Notizen | Minuten |
 |---|---|---|---|---|
-| M0 Boot | [[L00 Systemstart\|L00]], [[L01 Werkbank\|L01]] | [[B0 Zugangscode\|B0]] | 3 | 62 |
+| M0 Boot | [[L00 Systemstart\|L00]], [[L01 Werkbank\|L01]] | [[B0 Zugangscode\|B0]] | 3 | 64 |
 | M1 NumPy | [[L02 Arrays\|L02]], [[L03 Rechnen ohne Schleifen\|L03]], [[L04 Matrizen\|L04]], [[L05 Fehler jagen\|L05]] | [[B1 Port-Scan-Matrix\|B1]] | 5 | 110 |
 | M2 Mathe | [[L06 Ableitung\|L06]], [[L07 Kettenregel\|L07]], [[L08 Gradient\|L08]], [[L09 Wahrscheinlichkeit\|L09]] | [[B2 Gradienten-Jagd\|B2]] | 5 | 105 |
 | M3 Daten | [[L10 Daten finden\|L10]], [[L11 Dateiformat knacken\|L11]], [[L12 Daten aufteilen\|L12]] | [[B3 Daten-Pipeline\|B3]] | 4 | 85 |
@@ -34,14 +34,14 @@ titel: KI Masterplan
 | M9 Mini-GPT | [[L38 Mini-GPT\|L38]], [[L39 Training\|L39]], [[L40 Temperatur\|L40]], [[L41 Top-k\|L41]], [[L42 Bewertung\|L42]] | [[B9 Dein Text\|B9]] | 6 | 132 |
 | M10 Archiv | [[L43 Speichern\|L43]], [[L44 Laden\|L44]], [[L45 Time Capsule\|L45]] | [[B10 Finale\|B10]] | 4 | 90 |
 | M11 Weltkarte | [[L46 CNN\|L46]], [[L47 RNN\|L47]], [[L48 Diffusion\|L48]], [[L49 BPE\|L49]], [[L50 GPUs\|L50]], [[L51 Skalierung\|L51]], [[L52 Feintuning\|L52]], [[L53 RLHF\|L53]], [[L54 Halluzinationen\|L54]], [[L55 Bias\|L55]], [[L56 Sicherheit\|L56]] | [[B11 Angriff und Abwehr\|B11]] | 12 | 235 |
-| **Summe** | 57 Lektionen | 12 Bosse | 69 | **1481** |
+| **Summe** | 57 Lektionen | 12 Bosse | 69 | **1483** |
 
 Jedes Modul endet mit einem Bosskampf. Er verbindet alles aus dem Modul zu einem kleinen Projekt.
 
 ## Wochenplan mit 4 Notizen pro Woche
 | Woche | Notizen | Minuten |
 |---|---|---|
-| 1 | [[L00 Systemstart\|L00]], [[L01 Werkbank\|L01]], [[B0 Zugangscode\|B0]], [[L02 Arrays\|L02]] | 82 |
+| 1 | [[L00 Systemstart\|L00]], [[L01 Werkbank\|L01]], [[B0 Zugangscode\|B0]], [[L02 Arrays\|L02]] | 84 |
 | 2 | [[L03 Rechnen ohne Schleifen\|L03]], [[L04 Matrizen\|L04]], [[L05 Fehler jagen\|L05]], [[B1 Port-Scan-Matrix\|B1]] | 90 |
 | 3 | [[L06 Ableitung\|L06]], [[L07 Kettenregel\|L07]], [[L08 Gradient\|L08]], [[L09 Wahrscheinlichkeit\|L09]] | 80 |
 | 4 | [[B2 Gradienten-Jagd\|B2]], [[L10 Daten finden\|L10]], [[L11 Dateiformat knacken\|L11]], [[L12 Daten aufteilen\|L12]] | 85 |
@@ -117,15 +117,15 @@ Dazu kommen fünf Lektionen, die die Pflichtthemen vorbereiten: [[L05 Fehler jag
 Jede Notiz hat eine von vier Aufgabenarten, damit es nicht eintönig wird:
 | Art | Was du tust | Anzahl |
 |---|---|---|
-| bauen | etwas Neues programmieren | 28 |
-| vorhersagen | erst raten, dann nachmessen | 18 |
+| bauen | etwas Neues programmieren | 27 |
+| vorhersagen | erst raten, dann nachmessen | 19 |
 | kaputt machen | absichtlich etwas zerstören und sehen, was passiert | 14 |
 | fehler jagen | einen Fehler in fremder Rechnung oder fremdem Code finden | 9 |
 
 ## Was du am Ende hast
 - `mein-code/ki.py` mit über 45 eigenen Funktionen, vom Neuron bis zum GPT. Die Liste steht im [[KI Bauplan]].
 - `modelle/ziffern.npz`: dein Ziffern-Netz aus [[B6 Ziffernleser]].
-- `modelle/mini_gpt.npz`: dein Mini-GPT aus [[L39 Training]], dazu eine geprüfte Kopie auf der Time Capsule aus [[L45 Time Capsule]].
+- `modelle/mini_gpt.npz`: dein Mini-GPT aus [[L39 Training]], dazu die geprüfte Archiv-Kopie auf der Time Capsule oder an deinem Plan-B-Ort aus [[L45 Time Capsule]].
 - Für jede Lektion Kontrollwerte, die mit einer echten Referenzrechnung übereinstimmen.
 
 ## Wie die Kontrollwerte entstanden

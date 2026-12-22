@@ -41,7 +41,7 @@ Byte ≈ Anzahl der Zahlen · Byte pro Zahl          float64: 8 Byte          fl
 Rechenbeispiel: Das Zwerg-GPT aus L38 hat 981 Parameter. In float64 sind das 981 · 8 = 7848 Byte, also etwa 7.8 KB.
 
 > [!todo] ▶ Tu das: Nachrechnen (1 Min)
-> Rechne mit der Formel die Größe deines GPT in KB. Das ist K5. Wie weit lag deine Vorhersage daneben?
+> Rechne mit der Formel die Größe deines GPT in KB. Das ist K5. Prüf ihn sofort im Prüfstand. Wie weit lag deine Vorhersage daneben?
 
 ## Aufgabe
 In `l43_speichern.py` öffnest du dein Modell mit `allow_pickle=False`.
@@ -75,7 +75,7 @@ print(len(open("x.npz", "rb").read()))                      # Dateigröße in By
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L43 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L43 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

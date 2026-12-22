@@ -30,14 +30,17 @@ Eine KI, die man mit den Prüfungsfragen trainiert, besteht jede Prüfung und ka
  Faust-Text             ──▶ [ erste 90 % Training ][ letzte 10 % Validierung ]
 ```
 
-> [!vorhersage] Vorhersage (1 Min)
-> 100 Labels: erst 50 Nullen, dann 50 Einsen. Du nimmst die ersten 80 als Training, die letzten 20 als Validierung. Wie viele Nullen landen in der Validierung?
+> [!todo] ▶ Tu das: Nachdenken (1 Min)
+> Warum schneidest du den Faust-Text am Stück, statt jedes zehnte Zeichen in die Validierung zu legen?
+
+> [!success]- Sofort-Kontrolle
+> Dann stünde jedes Validierungszeichen mitten in Sätzen, die das Modell im Training gesehen hat. Es kennt die Prüfungsfragen dann fast schon. Ein Stück am Ende ist echtes Neuland.
 
 ## Aufgabe
 In `l12_aufteilen.py`, drei Teile.
 
 **Teil 1, MNIST:** Lade alle vier Dateien mit `lade_idx`. Training = die ersten 50 000, Validierung = die letzten 10 000 der Trainingsdatei, Test = die Testdatei. Speichere alles als `../daten/mnist.npz` mit den Namen `x_train`, `y_train`, `x_val`, `y_val`, `x_test`, `y_test`.
-- **K1:** Siebenen in der Validierung. **K2:** mittlerer Pixelwert des Trainings, auf 0 bis 1 skaliert. **K3:** Größe von `mnist.npz` in MB.
+- **K1:** Siebenen in der Validierung. **K2:** mittlerer Pixelwert des Trainings, auf 0 bis 1 skaliert. **K3:** Größe von `mnist.npz` in MB (10⁶ Bytes).
 
 Syntax (nicht die Lösung):
 ```python
@@ -46,8 +49,14 @@ text = open("../daten/faust.txt", encoding="utf-8").read()
 len(np.fromfile("../daten/test.npz", dtype=np.uint8))      # Dateigröße in Bytes
 ```
 
-> [!todo] ▶ Tu das: Teil 1 (8 Min)
-> Teilen, speichern, K1 bis K3 drucken.
+> [!todo] ▶ Tu das: Teil 1a (3 Min)
+> Laden und teilen. Drucke K1 und prüf ihn sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Teil 1b (5 Min)
+> Speichern, dann K2 und K3 drucken.
+
+> [!vorhersage] Vorhersage (1 Min)
+> 100 Labels: erst 50 Nullen, dann 50 Einsen. Du nimmst die ersten 80 als Training, die letzten 20 als Validierung. Wie viele Nullen landen in der Validierung?
 
 **Teil 2, kaputt machen:** `ys = np.repeat([0, 1], 50)`. **K4:** Nullen unter den letzten 20 ohne Mischen. **K5:** dasselbe, nachdem du `ys` mit `np.random.default_rng(0).permutation(100)` gemischt hast.
 
@@ -74,7 +83,7 @@ len(np.fromfile("../daten/test.npz", dtype=np.uint8))      # Dateigröße in Byt
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L12 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L12 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -95,7 +104,7 @@ len(np.fromfile("../daten/test.npz", dtype=np.uint8))      # Dateigröße in Byt
 > `mnist.npz` ist da und K1 ist grün? Dann lösch die Rohdateien mit `rm ../daten/*-ubyte`. Das spart 55 MB. L10 holt sie jederzeit zurück.
 
 > [!bug]- Pannenhilfe
-> - **Der Mac wird zäh:** `x_train / 255` legt eine Kopie mit 314 MB an. Nimm den Weg aus Stufe 2.
+> - **Der Mac wird zäh:** `x_train / 255` legt eine Kopie mit 314 MB an. Rechne `x_train.mean() / 255`, das Ergebnis ist gleich.
 > - **K5 liegt außerhalb:** Du hast die Labels vor dem Mischen schon geteilt. Erst mischen, dann die letzten 20 nehmen.
 > - **K6 ist größer als 494441:** Du zählst Bytes statt Zeichen. Umlaute brauchen 2 Bytes. `open(…, encoding="utf-8").read()` zählt Zeichen.
 

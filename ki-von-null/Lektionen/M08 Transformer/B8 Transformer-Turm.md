@@ -15,16 +15,13 @@ weiter: L38
 # B8 Transformer-Turm
 
 > [!boss] Bosskampf
-> Erst baust du den Rückweg eines Blocks. Dann stapelst du zwei Blöcke und baust zwei Fehler ein: einen, den der Gradientencheck findet, und einen, den er nicht sieht.
+> Du stapelst zwei Blöcke zu einem Turm und baust seinen Rückweg. Dann baust du zwei Fehler ein: einen, den der Gradientencheck findet, und einen, den er nicht sieht.
 
 > [!kurz]- ⚡ 5-Minuten-Version
 > Nur den Turm vorwärts rechnen (Daten unter „Aufgabe“, `block_vor` hast du schon) und K2 prüfen. Den Rückweg baust du beim nächsten Mal.
 
 ## Wozu?
 Dein GPT ist genau so ein Turm. Bevor du ihn in M9 trainierst, muss er sicher stimmen. Dabei lernst du die wichtigste Regel für Tests: Ein grüner Gradientencheck heißt nur, dass vorwärts und rückwärts zusammenpassen. Ob vorwärts überhaupt das Richtige rechnet, verrät er nicht. Dafür brauchst du einen Kontrollwert der Ausgabe.
-
-> [!vorhersage] Vorhersage (1 Min)
-> Gleich baust du Fehler B ein: Ein Plus fehlt vorwärts und rückwärts gleichzeitig. Wird der Gradientencheck dann rot oder grün?
 
 ## Bild
 ```bild
@@ -33,13 +30,14 @@ Dein GPT ist genau so ein Turm. Bevor du ihn in M9 trainierst, muss er sicher st
  Fehler B: dasselbe Plus fehlt vorwärts und rückwärts
 ```
 
+> [!todo] ▶ Tu das: Kopfrechnen (1 Min)
+> Ein Block mit d = 8 hat 12d² + 10d Parameter. Wie viele hat dein Turm aus zwei Blöcken?
+
+> [!success]- Sofort-Kontrolle
+> Ein Block: 12 · 64 + 10 · 8 = 848. Zwei Blöcke: 1696 Zahlen, und jede braucht einen richtigen Gradienten.
+
 ## Aufgabe
-Zuerst der Rückweg: Schreib in `ki.py` die Funktion `block_rueck(dy, cache, g, pre)`. Die Gradienten kommen in g unter `pre + name`, zurück gibt sie dx.
-
-> [!todo] ▶ Tu das: Rückweg (8 Min)
-> Schreib `block_rueck`. Prüf ihn in `l37_block.py` an einem Block mit dem R von dort: rückwärts mit dy = R, dann `g["x"] = dx`. Testfunktion f = Summe von `block_vor(t["x"], t, "b0_", 2)[0] * R` mit `t = dict(p, x=x)`. **K1:** `grad_check(f, t, g)`.
-
-Daten für den Turm in `b8_turm.py`, genau in dieser Reihenfolge:
+Zuerst der Turm vorwärts. Daten für den Turm in `b8_turm.py`, genau in dieser Reihenfolge:
 1. `rng = np.random.default_rng(0)`
 2. `p = block_init(rng, 8, "b0_", 0.3)`, dann `p.update(block_init(rng, 8, "b1_", 0.3))`
 3. x und R, jedes mit `rng.normal(size=(2, 4, 8))`, dazu h = 2
@@ -50,13 +48,24 @@ y, c1 = block_vor(x, p, "b0_", 2)       # Ausgabe des einen Blocks ist Eingabe d
 d = block_rueck(R, c2, g, "b1_")        # rückwärts: zuerst der obere Block
 ```
 
-> [!todo] ▶ Tu das: Turm bauen (5 Min)
-> Schick x durch beide Blöcke. **K2:** `y.sum()`. Dann rückwärts mit R, zuerst b1_, dann b0_. **K3:** Gradientencheck über alle Parameter und x.
+> [!todo] ▶ Tu das: Turm vorwärts (3 Min)
+> Schick x durch beide Blöcke. **K2:** `y.sum()`. Prüf ihn sofort im Prüfstand.
 
-Kopiere `block_rueck` als `block_rueck_kaputt` und gib dort am Ende nur da zurück statt `dx + da`.
+Dann der Rückweg: Schreib in `ki.py` die Funktion `block_rueck(dy, cache, g, pre)`. Die Gradienten kommen in g unter `pre + name`, zurück gibt sie dx.
+
+> [!todo] ▶ Tu das: Rückweg (7 Min)
+> Schreib `block_rueck`. Prüf ihn in einer neuen Datei `b8_block.py`, damit sich die Ausgaben nicht mit K1 bis K3 aus L37 mischen. Kopier die Datenzeilen aus `l37_block.py` hinein (rng, p, x und R) und prüf einen Block: rückwärts mit dy = R, dann `g["x"] = dx`. Testfunktion f = Summe von `block_vor(t["x"], t, "b0_", 2)[0] * R` mit `t = dict(p, x=x)`. **K1:** `grad_check(f, t, g)`.
+
+> [!todo] ▶ Tu das: Turm rückwärts (3 Min)
+> Jetzt den Turm rückwärts mit R, zuerst b1_, dann b0_. **K3:** Gradientencheck über alle Parameter und x.
+
+> [!vorhersage] Vorhersage (1 Min)
+> Gleich baust du Fehler B ein: Ein Plus fehlt vorwärts und rückwärts gleichzeitig. Wird der Gradientencheck dann rot oder grün?
+
+Kopiere `block_rueck` als `block_rueck_kaputt`. Lass dort im ersten Teil (schauen) die Umgehung weg: Zurück gibst du nur den Gradienten über den MHA-Zweig, ohne den Anteil, der über das Plus direkt nach x fließt. Im Pseudocode von Stufe 3 heißt das `da` statt `dx + da`.
 - **K4 (Fehler A):** Gradientencheck mit richtigem `block_vor`, aber `block_rueck_kaputt`.
 
-Kopiere `block_vor` als `block_vor_kaputt`: Aus `x + a` wird nur a.
+Kopiere `block_vor` als `block_vor_kaputt`. Lass dort im ersten Plus das x weg: Statt a = x + MHA(LN₁(x)) rechnest du nur a = MHA(LN₁(x)).
 - **K5 (Fehler B):** Gradientencheck mit beiden kaputten Kopien. **K6:** `y.sum()` mit `block_vor_kaputt`.
 
 > [!todo] ▶ Tu das: Fehler jagen (7 Min)
@@ -81,7 +90,7 @@ Kopiere `block_vor` als `block_vor_kaputt`: Aus `x + a` wird nur a.
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B8 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für B8 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

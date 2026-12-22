@@ -33,8 +33,11 @@ Ab M4 holt jede Lektion die Ziffern mit einer einzigen Zeile. Fehler in der Pipe
  one_hot   (50000, 10)       5 ──▶ [0 0 0 0 0 1 0 0 0 0]
 ```
 
-> [!vorhersage] Vorhersage (2 Min)
-> Xtr hat 50 000 × 784 Zahlen, jede `float32` belegt 4 Bytes. Wie viele MB sind das? Rechne im Kopf. Mit `float64` wäre es doppelt so viel, bei 8 GB RAM zählt das.
+> [!todo] ▶ Tu das: Nachrechnen (1 Min)
+> Ein Bild hat 784 Pixel. Wie viele Bytes braucht es als `uint8` (1 Byte pro Zahl), wie viele als `float32` (4 Bytes pro Zahl)?
+
+> [!success]- Sofort-Kontrolle
+> 784 Bytes als `uint8`, 784 · 4 = 3136 Bytes als `float32`. Skalieren kostet also viermal so viel Speicher.
 
 ## Aufgabe
 Schreib in deine `ki.py`:
@@ -48,15 +51,21 @@ m = np.zeros((2, 3)); m[[0, 1], [2, 0]] = 1   # Zeile 0 Spalte 2 und Zeile 1 Spa
 a.nbytes                                      # Speicher in Bytes
 ```
 
-> [!todo] ▶ Tu das: Werkzeuge (8 Min)
-> Schreib zuerst `lade_mnist`, drucke K1 (Liste darunter) und prüf ihn sofort. Dann `one_hot`. Test: `one_hot(np.array([2]), 4)` muss eine Zeile mit `0. 0. 1. 0.` ergeben.
+> [!todo] ▶ Tu das: Werkzeuge, Teil 1 (3 Min)
+> Schreib zuerst `lade_mnist`, drucke K1 (Liste darunter) und prüf ihn sofort im Prüfstand.
+
+> [!vorhersage] Vorhersage (1 Min)
+> Xtr hat 50 000 × 784 Zahlen, jede `float32` belegt 4 Bytes. Wie viele MB sind das? Rechne im Kopf. Mit `float64` wäre es doppelt so viel, bei 8 GB RAM zählt das.
+
+> [!todo] ▶ Tu das: Werkzeuge, Teil 2 (5 Min)
+> Jetzt `one_hot`. Test: `one_hot(np.array([2]), 4)` muss eine Zeile mit `0. 0. 1. 0.` ergeben.
 
 Dann in `b3_pipeline.py`:
 - **K1:** Spaltenzahl von Xtr. **K2:** Summe von `one_hot(ytr[:5], 10)`.
 - **K3:** Durchschnittsbild aller Dreien im Training: sein hellster Wert, 4 Stellen.
 - **K4:** Anzahl der Dreien im Training. **K5:** Speicher von Xtr in MB.
 
-> [!todo] ▶ Tu das: Messen (7 Min)
+> [!todo] ▶ Tu das: Messen (8 Min)
 > Drucke K1 bis K5. Zum Schluss: `print(ascii_bild(drei.reshape(28, 28), schwelle=0.3))`.
 
 ## Hinweise
@@ -78,7 +87,7 @@ Dann in `b3_pipeline.py`:
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B3 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für B3 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

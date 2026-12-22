@@ -7,7 +7,7 @@ modulname: Transformer
 art: lektion
 aufgabe: vorhersagen
 minuten: 25
-kurzversion: K1, K4
+kurzversion: K1, K2
 mathe: ja
 weiter: L31
 ---
@@ -18,12 +18,12 @@ weiter: L31
 > Jedes Zeichen darf auf frühere Zeichen schauen und sich holen, was es braucht. Du baust diesen Blick, die Attention, und sagst vorher, wohin jedes Zeichen schaut.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur die Vorhersage machen, `attention_vor` bauen und K1 und K4 prüfen.
+> Nur rechnen, noch ohne Funktion. Rechne das Rechenbeispiel A[1] in Python mit 6 Stellen nach, die Softmax hast du aus L17. **K1** ist der zweite Wert. Dann A[2] aus dem Kasten „Kopfrechnen“: **K2** ist der letzte Wert. `attention_vor` baust du beim nächsten Mal.
 
 ## Wozu?
 Das Bigramm sieht ein Zeichen zurück, und Zähltabellen für mehr Kontext explodieren (L29). Attention löst das: Jedes Zeichen stellt eine Frage (Query), jedes frühere Zeichen trägt ein Schild (Key) und einen Inhalt (Value). Passt die Frage gut zum Schild, holt sich das Zeichen viel von diesem Inhalt. Wie ein SIEM, das zu jedem neuen Log-Eintrag die passenden früheren Einträge heraussucht.
 
-> [!vorhersage] Vorhersage (2 Min)
+> [!vorhersage] Vorhersage (1 Min)
 > Zeichen 0 darf nur auf sich selbst schauen. Wie groß sind dann A[0, 0] und A[0, 1]? Und wie groß ist die Summe aller Einträge von A bei 3 Zeichen?
 
 ## Formel
@@ -89,7 +89,7 @@ kT = np.swapaxes(k, -1, -2)                          # nur die letzten zwei Achs
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L30 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L30 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

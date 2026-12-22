@@ -63,7 +63,7 @@ Deine `ki.py` beginnt mit `import numpy as np` und `import math`. Deine Skripte 
 | `vereine_koepfe(x)` | aus (B, h, T, d/h) wird (B, T, d) | [[L32 Multi-Head]] |
 | `mha_vor(x, p, pre, h)` | `(y, cache)` | [[L32 Multi-Head]] |
 | `mha_rueck(dy, cache, g, pre)` | dx; Gradienten landen in g | [[L33 Multi-Head rückwärts]] |
-| `layernorm_vor(x, g, b, eps=1e-5)` | `(y, cache)` mit `cache = (x̂, σ, g)` | [[L35 LayerNorm]] |
+| `layernorm_vor(x, g, b, eps=1e-5)` | `(y, cache)` mit `cache = (x̂, s, g)`, s = √(σ² + ε) | [[L35 LayerNorm]] |
 | `layernorm_rueck(dy, cache)` | `(dx, dg, db)` | [[L35 LayerNorm]] |
 | `block_init(rng, d, pre, std=0.02)` | dict mit allen Namen eines Blocks, pre davor | [[L37 Transformer-Block]] |
 | `block_vor(x, p, pre, h)` | `(y, cache)` | [[L37 Transformer-Block]] |
@@ -73,7 +73,7 @@ Deine `ki.py` beginnt mit `import numpy as np` und `import math`. Deine Skripte 
 | `gpt_verlust(p, idx, ziel, n_layer, h)` | `(verlust, g)` | [[L38 Mini-GPT]] |
 | `gpt_logits_letzte(p, ids, n_layer, h, T)` | Logits der letzten Stelle, nur die letzten T Nummern zählen | [[L40 Temperatur]] |
 | `stichprobe(logits, temperatur, top_k, rng)` | eine gezogene Nummer | [[L40 Temperatur]] |
-| `generiere(p, start_ids, n, n_layer, h, T, temperatur=1.0, top_k=0, rng=None)` | ganze Liste: Start plus n neue Nummern | [[L40 Temperatur]] |
+| `generiere(p, start_ids, n, n_layer, h, T, temperatur=1.0, top_k=0, rng=None)` | ganze Liste: Start plus n neue Nummern. Ist rng None, nimmt sie `np.random.default_rng()` | [[L40 Temperatur]] |
 | `verteilung(logits, temperatur, top_k)` | Wahrscheinlichkeiten nach Temperatur und Top-k; top_k = 0 heißt aus | [[L41 Top-k]] |
 
 Diese Funktionen schreibst du direkt in die Lektionsskripte, nicht in `ki.py`: `val_verlust(p)` ([[L39 Training]]), `verlust_auf(p, daten)` ([[L52 Feintuning]]), `belohnung(text)` ([[L53 RLHF]]), `logp(satz)` ([[L55 Bias]]) und `verteidige(X)` ([[B11 Angriff und Abwehr]]).

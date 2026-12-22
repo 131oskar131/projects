@@ -23,8 +23,8 @@ weiter: L03
 ## Wozu?
 Eine KI rechnet mit Tausenden Zahlen gleichzeitig. Ein NumPy-Array ist eine Liste von Zahlen, mit der das in einem Rutsch geht, ohne Schleife. Fast jede Zeile deiner KI wird Arrays benutzen.
 
-> [!todo] ▶ Tu das: Daten holen (2 Min)
-> Leg `l02_arrays.py` an und kopier diese Zeile hinein. Es sind die fehlgeschlagenen SSH-Logins pro Stunde, Stunde 0 bis 23:
+> [!todo] ▶ Tu das: Daten holen (1 Min)
+> Leg `l02_arrays.py` an wie in L01. Schreib oben `import numpy as np` und kopier diese Zeile darunter. Es sind die fehlgeschlagenen SSH-Logins pro Stunde, Stunde 0 bis 23:
 > ```python
 > fehl = np.array([3, 1, 0, 0, 2, 1, 4, 9, 15, 7, 5, 6, 4, 3, 8, 22, 41, 12, 6, 5, 3, 2, 30, 4])
 > ```
@@ -54,8 +54,11 @@ a > 3                     # array([ True,  True, False])
 round(3.14159, 2)         # 3.14
 ```
 
-> [!todo] ▶ Tu das: Bauen (10 Min)
-> Rechne K1 bis K6 aus und drucke sie als Kontrollzeilen. Danach Bonus fürs Auge: Für jede Stunde eine Zeile mit so vielen `#` wie Fehlversuchen.
+> [!todo] ▶ Tu das: Bauen, Teil 1 (2 Min)
+> Rechne K1 und K2, drucke sie als Kontrollzeilen und prüf sie sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (9 Min)
+> Rechne K3 bis K6 aus und drucke sie. Danach Bonus fürs Auge: Für jede Stunde eine Zeile mit so vielen `#` wie Fehlversuchen.
 
 ## Hinweise
 
@@ -74,7 +77,7 @@ round(3.14159, 2)         # 3.14
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L02 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L02 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

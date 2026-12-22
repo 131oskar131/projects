@@ -35,7 +35,7 @@ Dein Ziffern-Netz aus M6 sieht jedes Pixel einzeln. Verschiebst du die Ziffer um
 ```
 
 > [!todo] ▶ Tu das: Kopfrechnen (2 Min)
-> Leg den Filter auf Zeile 0 bis 2 und Spalte 1 bis 3 des Bildes. Multipliziere jedes Feld mit dem Filterwert darüber und addiere alles. Das ist **K1**.
+> Leg den Filter auf Zeile 0 bis 2 und Spalte 1 bis 3 des Bildes. Multipliziere jedes Feld mit dem Filterwert darüber und addiere alles. Das ist **K1**. Trag ihn sofort in den Prüfstand ein.
 
 ## Formel
 ```formel
@@ -78,7 +78,7 @@ np.sum(a * b)                # elementweise mal, dann alles addieren
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L46 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L46 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -89,7 +89,7 @@ np.sum(a * b)                # elementweise mal, dann alles addieren
 | K4 | Gewichte einer normalen Schicht | 576 | exakt |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. Der Filter schlägt nur dort an, wo links dunkel und rechts hell ist. 9 Gewichte statt 576, und er funktioniert an jeder Stelle des Bildes.
+> Ausgabe in den Prüfstand. Der Filter schlägt nur dort an, wo links dunkel und rechts hell ist. 9 Gewichte statt K4, und er funktioniert an jeder Stelle des Bildes.
 
 > [!bug]- Pannenhilfe
 > - **K1 ist -3.0:** Dein Filter ist gespiegelt. Links steht -1, rechts 1.

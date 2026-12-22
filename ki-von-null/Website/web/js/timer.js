@@ -170,7 +170,7 @@ export function knopf(el, minuten, wo) {
 
 export function zeigeNeu() { zeichne(); }
 
-export function einrichten({ ende }) {
+export function einrichten({ ende, tonHinweis }) {
   beiEnde = ende || (() => {});
   const kopf = document.getElementById('kopf-timer');
   if (kopf) kopf.addEventListener('click', () => {
@@ -188,5 +188,8 @@ export function einrichten({ ende }) {
   // Nach Neuladen: Ton erst nach einer Berührung möglich (Regel der Browser)
   document.addEventListener('pointerdown', tonVorbereiten, { once: true });
   document.addEventListener('keydown', tonVorbereiten, { once: true });
-  if (zustand.ende) { los(); tick(); } else zeichne();
+  if (zustand.ende) {
+    los(); tick();
+    if (tonHinweis && localStorage.getItem('kivn.ton') !== '0') tonHinweis();
+  } else zeichne();
 }

@@ -43,7 +43,7 @@ h'(1) = 6 · 2 = 12
 > Der erste Faktor ist σ(z). Der zweite ist 1 − σ(z), denn 1 − 1/(1 + e^(−z)) = e^(−z)/(1 + e^(−z)). Probe bei z = 0: σ = 0.5, also σ' = 0.25.
 
 > [!todo] ▶ Tu das: Papier (3 Min)
-> Rechne von Hand die Ableitung von (x² + 1)³ an der Stelle x = 1. Das ist K4.
+> Rechne von Hand die Ableitung von (x² + 1)³ an der Stelle x = 1. Das ist K4. Trag sie gleich in den Prüfstand ein.
 
 ## Bild
 ```bild
@@ -86,7 +86,7 @@ math.exp(1.0)                  # nur für einzelne Zahlen
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L07 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L07 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

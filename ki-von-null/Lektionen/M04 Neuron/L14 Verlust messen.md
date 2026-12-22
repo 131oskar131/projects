@@ -64,8 +64,11 @@ np.log(np.array([1.0, 0.5]))                 # array([ 0.        , -0.69314718])
 np.clip(np.array([0.0, 2.0]), 0.1, 1.0)      # array([0.1, 1. ])
 ```
 
-> [!todo] ▶ Tu das: Bauen (8 Min)
-> Schreib `log_verlust`, drucke K1 bis K3.
+> [!todo] ▶ Tu das: Bauen, Teil 1 (2 Min)
+> Schreib `log_verlust`. Rechne zuerst K3, das faule Modell, und prüf ihn sofort im Prüfstand. Stimmt er mit deiner Vorhersage?
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (6 Min)
+> Drucke K1 und K2.
 
 ## Hinweise
 
@@ -84,7 +87,7 @@ np.clip(np.array([0.0, 2.0]), 0.1, 1.0)      # array([0.1, 1. ])
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L14 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L14 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -94,11 +97,11 @@ np.clip(np.array([0.0, 2.0]), 0.1, 1.0)      # array([0.1, 1. ])
 | K3 | faules Modell mit p = 0.5 | 0.693147 | ± 0.000001 |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. Merk dir K3 = 0.693147 = ln(2): So groß ist der Verlust, wenn ein Modell gar nichts weiß. Du siehst diese Zahl noch oft.
+> Ausgabe in den Prüfstand. Merk dir K3, er ist ln(2): So groß ist der Verlust, wenn ein Modell gar nichts weiß. Du siehst diese Zahl noch oft.
 
 > [!bug]- Pannenhilfe
 > - **K2 ist `inf` oder `RuntimeWarning: divide by zero encountered in log`:** Die Begrenzung fehlt.
-> - **K1 ist 0.760377:** Du hast summiert statt gemittelt.
+> - **K1 ist 0.760376:** Du hast summiert statt gemittelt.
 > - **K1 ist negativ:** Das Minus vor der Klammer fehlt.
 
 > [!nebenquest]- Nebenquest: Wie hart ist die Strafe?

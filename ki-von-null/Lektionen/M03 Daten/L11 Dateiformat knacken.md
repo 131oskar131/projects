@@ -23,7 +23,7 @@ weiter: L12
 ## Wozu?
 Echte Daten kommen selten als hübsche Tabelle. Wer rohe Bytes lesen kann, kommt an jede Quelle. Genau so analysieren Forensiker unbekannte Dateien.
 
-> [!vorhersage] Vorhersage (2 Min)
+> [!vorhersage] Vorhersage (1 Min)
 > `train-images-idx3-ubyte` ist 47 040 016 Bytes groß. 60 000 Bilder mit 28 × 28 Pixeln sind 47 040 000 Bytes. Was steckt in den 16 Bytes, die übrig sind? Schreib deinen Tipp auf.
 
 ## Bild
@@ -37,12 +37,12 @@ Echte Daten kommen selten als hübsche Tabelle. Wer rohe Bytes lesen kann, kommt
 ```
 Jede Zahl im Kopf belegt 4 Bytes, das größte Byte zuerst („big-endian“).
 
-> [!todo] ▶ Tu das: Erster Blick (3 Min)
-> In `l11_format.py`: Lies die Bilder-Datei mit `np.fromfile` (Syntax unten) und drucke die ersten 16 Bytes. Findest du die 28 zweimal?
+> [!todo] ▶ Tu das: Erster Blick (2 Min)
+> In `l11_format.py`: Lies die Bilder-Datei mit `np.fromfile` (Syntax unten) und drucke die ersten 16 Bytes. Erwartet: `[  0   0   8   3   0   0 234  96   0   0   0  28   0   0   0  28]`. Findest du die 28 zweimal?
 
 ## Aufgabe
 Schreib in deine `ki.py`:
-- `lade_idx(pfad)`: gibt `(kopf, daten)` zurück. Bilder als Array der Form (Anzahl, 28, 28), Labels als (Anzahl,).
+- `lade_idx(pfad)`: gibt `(kopf, daten)` zurück. `kopf` ist ein Array mit den Kopfzahlen aus dem Bild oben. Bilder als Array der Form (Anzahl, 28, 28), Labels als (Anzahl,).
 - `ascii_bild(bild, schwelle=128)`: ein Text mit `#` für Pixel über der Schwelle, sonst `.`, eine Zeile pro Bildzeile.
 
 Dann in `l11_format.py` für die Trainingsdateien:
@@ -56,10 +56,10 @@ roh = np.fromfile("../daten/datei", dtype=np.uint8)   # alle Bytes als Array
 np.frombuffer(bytes([0, 0, 1, 0]), dtype=">i4")       # die Zahl 256 als Array
 ```
 
-> [!todo] ▶ Tu das: Bauen, Teil 1 (6 Min)
+> [!todo] ▶ Tu das: Bauen, Teil 1 (5 Min)
 > Schreib `lade_idx`, drucke K1 und K2 und prüf sie sofort im Prüfstand.
 
-> [!todo] ▶ Tu das: Bauen, Teil 2 (6 Min)
+> [!todo] ▶ Tu das: Bauen, Teil 2 (8 Min)
 > Drucke K3 bis K6. Schreib `ascii_bild` und dann `print(ascii_bild(bilder[0]))`. Stimmt die Ziffer mit K4 überein?
 
 ## Hinweise
@@ -81,7 +81,7 @@ np.frombuffer(bytes([0, 0, 1, 0]), dtype=">i4")       # die Zahl 256 als Array
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L11 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L11 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

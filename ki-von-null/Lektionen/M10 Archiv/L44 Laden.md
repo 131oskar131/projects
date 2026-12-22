@@ -44,8 +44,11 @@ np.savez("b.npz", **{k: d[k] for k in d.files})    # alle Arrays einer Datei neu
 np.max(np.abs(a - b))                               # größte Abweichung
 ```
 
-> [!todo] ▶ Tu das: Zwillinge (6 Min)
-> Miss K1 und K2.
+> [!todo] ▶ Tu das: Zwillinge, Teil 1 (2 Min)
+> Speichern, laden, K1 messen. Prüf ihn sofort im Prüfstand. Stimmt deine Vorhersage?
+
+> [!todo] ▶ Tu das: Zwillinge, Teil 2 (4 Min)
+> Lass beide schreiben und miss K2.
 
 Jetzt kaputt machen. `np.save("../modelle/objekt.npy", np.array([{"a": 1}], dtype=object))` speichert ein Objekt-Array als Pickle.
 - **K3:** Lade es mit `allow_pickle=False`. Wie heißt der Fehler?
@@ -78,7 +81,7 @@ except Exception as e: print(type(e).__name__)                   # Name des Fehl
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L44 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L44 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -101,4 +104,4 @@ except Exception as e: print(type(e).__name__)                   # Name des Fehl
 > Vor dem Aufräumen, im Terminal: `shasum -a 256 ../modelle/mini_gpt.npz ../modelle/kopie_gpt.npz`. In der Referenz sind beide Hashes gleich, denn `np.savez` schreibt bei gleichen Arrays dieselben Bytes. Hänge mit `echo x >> ../modelle/kopie_gpt.npz` zwei Byte an und miss nochmal: Der Hash ist ein völlig anderer.
 
 ## Hier geht es weiter
-Dein Modell übersteht Speichern und Laden ohne Verlust. In [[L45 Time Capsule]] bekommt es ein Archiv im Netzwerk und eine zweite Kopie.
+Dein Modell übersteht Speichern und Laden ohne Verlust. In [[L45 Time Capsule]] bekommt es eine Archiv-Kopie im Netzwerk. Die Datei in `modelle/` bleibt als zweite Kopie auf dem Mac.

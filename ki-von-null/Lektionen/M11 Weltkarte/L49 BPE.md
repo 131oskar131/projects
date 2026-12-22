@@ -31,7 +31,7 @@ Dein GPT kennt 72 Zeichen. GPT-2 kennt 50257 Tokens, meist häufige Wörter und 
 ```
 
 > [!todo] ▶ Tu das: Von Hand (3 Min)
-> Zähl in „aaabdaaabac“ alle Nachbarpaare. Welches ist das häufigste? Das wird **K1**.
+> Zähl in „aaabdaaabac“ alle Nachbarpaare. Welches ist das häufigste? Das wird **K1**. Trag es sofort in den Prüfstand ein.
 
 ## Aufgabe
 Die Regel: Zähle alle Nachbarpaare. Das häufigste wird zu einem neuen Token verschmolzen, bei Gleichstand das Paar, das zuerst vorkommt. Wiederhole das so oft wie gewünscht.
@@ -66,7 +66,7 @@ max(z, key=lambda q: z[q])                         # Schlüssel mit dem größte
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L49 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L49 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -76,7 +76,7 @@ max(z, key=lambda q: z[q])                         # Schlüssel mit dem größte
 | K3 | Tokens nach 3 Merges | 5 | exakt |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. Aus 11 Zeichen wurden 5 Tokens, das häufige „aaab“ ist jetzt eins.
+> Ausgabe in den Prüfstand. Aus 11 Zeichen wurden K3 Tokens, das häufige „aaab“ ist jetzt eins.
 
 > [!bug]- Pannenhilfe
 > - **K2 ist 11:** Nach einem Verschmelzen springst du nur einen Platz weiter. Dann wird das mittlere „a“ von „aaa“ doppelt benutzt.

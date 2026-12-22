@@ -46,7 +46,7 @@ const VERFAHREN = [
 export function mount(el) {
   const u = eindeutig('geb');
   el.innerHTML = `<div class="widget">
-    <div class="widget-kopf"><h3>Ball im Fehlergebirge</h3><p>Der Ball rollt bergab, Schritt für Schritt entgegen dem Gradienten. Ziehen dreht, Klick in die Karte rechts setzt den Start.</p></div>
+    <div class="widget-kopf"><h3>Ball im Fehlergebirge</h3><p>Der Ball rollt bergab, Schritt für Schritt entgegen dem Gradienten. Ziehen dreht, ein Klick in die Draufsicht setzt den Start.</p></div>
     <div class="eingabe-zeile">
       <select class="feld" id="${u}-land" aria-label="Landschaft">${Object.entries(LANDSCHAFTEN).map(([k, l]) => `<option value="${k}">${l.name}</option>`).join('')}</select>
       ${VERFAHREN.map((v, i) => `<label class="knopf klein" style="border-color:${v.farbe}"><input type="checkbox" data-v="${v.key}" ${i === 0 ? 'checked' : ''}> ${v.name}</label>`).join('')}
@@ -69,8 +69,9 @@ export function mount(el) {
     <div class="werte" id="${u}-werte" aria-live="polite"></div>
   </div>`;
   const c3 = el.querySelector('#' + u + '-3d'), ck = el.querySelector('#' + u + '-karte');
-  const B = Math.min(560, Math.max(300, (el.clientWidth || 600) - 220)), H = Math.round(B * 0.66);
-  const ctx = leinwand(c3, B, H);
+  const breiteFuer = () => Math.min(560, Math.max(300, (el.clientWidth || 600) - (el.clientWidth > 760 ? 220 : 24)));
+  let B = breiteFuer(), H = Math.round(B * 0.66);
+  let ctx = leinwand(c3, B, H);
   const K = 180;
   const kctx = leinwand(ck, K, K);
   const etaR = el.querySelector('#' + u + '-eta'), etaO = el.querySelector('#' + u + '-eta-wert');
@@ -279,5 +280,14 @@ export function mount(el) {
   });
   zeigeEta();
   berechneGitter(); zeichneFlaeche(); zeichneDraufsicht(); neueBaelle(); zeichne();
-  return () => { cancelAnimationFrame(anim); cancelAnimationFrame(geplant); };
+  // Fenster schmaler oder breiter: Leinwand neu anlegen statt verzerrt skalieren
+  const beobachter = new ResizeObserver(() => {
+    const nb = breiteFuer();
+    if (Math.abs(nb - B) < 4) return;
+    B = nb; H = Math.round(B * 0.66); ctx = leinwand(c3, B, H);
+    zeichneFlaeche();
+    zeichne();
+  });
+  beobachter.observe(el);
+  return () => { cancelAnimationFrame(anim); cancelAnimationFrame(geplant); beobachter.disconnect(); };
 }

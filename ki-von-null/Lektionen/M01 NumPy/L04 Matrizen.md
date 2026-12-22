@@ -35,7 +35,7 @@ Rechenbeispiel:
 ```
 
 > [!todo] ▶ Tu das: von Hand (3 Min)
-> Rechne den Eintrag unten rechts (50) selbst nach. Prüf dann mit NumPy: `np.array([[1, 2], [3, 4]]) @ np.array([[5, 6], [7, 8]])`.
+> Rechne den Eintrag unten rechts (50) selbst nach. Prüf dann mit NumPy: `np.array([[1, 2], [3, 4]]) @ np.array([[5, 6], [7, 8]])`. Erwartet: unten rechts `50`. Dann hast du Zeile mal Spalte verstanden.
 
 ## Bild
 ```bild
@@ -62,8 +62,11 @@ M = np.array([[1, 0], [0, 1]])   # 2×2-Matrix
 (M @ M).shape                    # (2, 2)
 ```
 
-> [!todo] ▶ Tu das: Bauen (12 Min)
-> Schreib das Programm, drucke K1 bis K6.
+> [!todo] ▶ Tu das: Bauen, Teil 1 (3 Min)
+> Rechne `A @ B`, drucke K1 und K2 und prüf sie sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (9 Min)
+> Drucke K3 bis K6.
 
 ## Hinweise
 
@@ -81,7 +84,7 @@ M = np.array([[1, 0], [0, 1]])   # 2×2-Matrix
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L04 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L04 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

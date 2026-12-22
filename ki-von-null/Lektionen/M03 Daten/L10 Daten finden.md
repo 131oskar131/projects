@@ -38,8 +38,11 @@ Lade die vier Dateien vom Spiegelserver. Das ist ein Terminal-Befehl, kein KI-Co
 for f in train-images-idx3-ubyte train-labels-idx1-ubyte t10k-images-idx3-ubyte t10k-labels-idx1-ubyte; do curl -fLO https://storage.googleapis.com/cvdf-datasets/mnist/$f.gz; done
 ```
 
-> [!todo] ▶ Tu das: Laden und prüfen (5 Min)
-> Lade die Dateien. Dann `shasum -a 256 *.gz` und `ls -l *.gz`. Lies K1 bis K3 ab. Erst wenn alles stimmt: `gunzip *.gz`.
+> [!todo] ▶ Tu das: Laden, erster Fingerabdruck (3 Min)
+> Lade die Dateien mit dem Befehl oben. Dann `shasum -a 256 train-images-idx3-ubyte.gz`. Die ersten 8 Zeichen sind K1. Trag K1 sofort in den Prüfstand ein. Grün heißt: Die Datei ist Byte für Byte die echte.
+
+> [!todo] ▶ Tu das: Rest prüfen (2 Min)
+> `shasum -a 256 *.gz` und `ls -l *.gz`. Lies K2 und K3 ab. Erst wenn alles stimmt: `gunzip *.gz`.
 
 - **K1:** die ersten 8 Zeichen des Fingerabdrucks von `train-images-idx3-ubyte.gz`.
 - **K2:** dasselbe für `t10k-images-idx3-ubyte.gz`.
@@ -62,7 +65,7 @@ for f in train-images-idx3-ubyte train-labels-idx1-ubyte t10k-images-idx3-ubyte 
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L10 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L10 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

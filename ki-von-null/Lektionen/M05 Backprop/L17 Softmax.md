@@ -40,10 +40,13 @@ mit Trick: z − max = (−ln 3, 0)  ->  (1/3, 1) / (4/3) = (0.25, 0.75)     gle
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > Was ist softmax(5, 5)? Und softmax(0, 0, 0, 0)?
 
+> [!success]- Sofort-Kontrolle
+> softmax(5, 5) = (0.5, 0.5) und softmax(0, 0, 0, 0) = (0.25, 0.25, 0.25, 0.25). Gleiche Logits geben gleiche Wahrscheinlichkeiten, egal wie groß sie sind.
+
 > [!interaktiv] softmax
 > Auf der Website schiebst du hier Logits und siehst die Wahrscheinlichkeiten: http://127.0.0.1:1337/#/l/L17
 
-> [!todo] ▶ Tu das: Schieben (2 Min)
+> [!todo] ▶ Tu das: Schieben (1 Min)
 > Zieh im Widget alle drei Logits um denselben Betrag hoch. Was passiert mit den Wahrscheinlichkeiten?
 
 ## Bild
@@ -66,7 +69,7 @@ np.exp(np.array([1000.0]))           # array([inf]) mit Warnung: zu groß für f
 ```
 
 > [!todo] ▶ Tu das: Bauen (5 Min)
-> Einfache Softmax schreiben, K1 bis K3 drucken.
+> Einfache Softmax schreiben, K1 bis K3 drucken und sofort im Prüfstand prüfen.
 
 > [!vorhersage] Vorhersage (1 Min)
 > Was liefert deine Softmax für `np.array([1000.0, 1001.0])`? Tipp, dann probier es aus.
@@ -94,7 +97,7 @@ np.exp(np.array([1000.0]))           # array([inf]) mit Warnung: zu groß für f
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L17 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L17 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

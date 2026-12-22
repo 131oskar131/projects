@@ -23,7 +23,7 @@ weiter: L27
 ## Wozu?
 Dein Mini-GPT liest und schreibt Text. Intern sieht es nur Nummern: „Faust“ wird zu fünf Zahlen. Der Tokenizer ist die Brücke. Wir nehmen einzelne Zeichen als Token, das ist am einfachsten. Große Modelle nutzen Wortstücke (BPE, L49).
 
-> [!vorhersage] Vorhersage (2 Min)
+> [!vorhersage] Vorhersage (1 Min)
 > Wie viele verschiedene Zeichen stecken im Faust-Text? Denk an große und kleine Buchstaben, Umlaute, ß, Satzzeichen, Leerzeichen, Zeilenumbruch. Schätz eine Zahl.
 
 ## Bild
@@ -46,8 +46,11 @@ d = {c: i for i, c in enumerate("abc")}      # {'a': 0, 'b': 1, 'c': 2}
 d.get("z", 99)                               # 99, weil "z" fehlt
 ```
 
-> [!todo] ▶ Tu das: Bauen (8 Min)
-> Schreib die drei Funktionen in `ki.py`. Sobald `baue_tokenizer` steht, drucke K1 (Liste darunter) und prüf ihn sofort.
+> [!todo] ▶ Tu das: Bauen, Teil 1 (2 Min)
+> Schreib `baue_tokenizer` in `ki.py`, drucke K1 (Liste darunter) und prüf ihn sofort im Prüfstand. Wie nah war deine Schätzung?
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (7 Min)
+> Jetzt `kodiere` und `dekodiere`.
 
 In `l26_token.py`: Lies `faust.txt` und nimm die ersten 90 % als Training (wie in L12). Baue den Tokenizer nur aus dem Training.
 - **K1:** Anzahl der Zeichen. **K2:** Nummer von `"a"`. **K3:** `kodiere("Faust", stoi)`.
@@ -73,7 +76,7 @@ In `l26_token.py`: Lies `faust.txt` und nimm die ersten 90 % als Training (wie i
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L26 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L26 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

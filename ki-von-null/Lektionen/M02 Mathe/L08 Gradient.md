@@ -36,6 +36,9 @@ Rechenbeispiel mit g(a, b) = a²·b an der Stelle (1, 3):
 > [!todo] ▶ Tu das: Kopfrechnen (2 Min)
 > Wie lautet ∇g an der Stelle (2, 1)? Rechne beide Einträge im Kopf.
 
+> [!success]- Sofort-Kontrolle
+> ∂g/∂a = 2·2·1 = 4 und ∂g/∂b = 2² = 4, also ∇g(2, 1) = (4, 4).
+
 ## Bild
 ```bild
  w = [ w₀ , w₁ ]
@@ -44,7 +47,7 @@ Rechenbeispiel mit g(a, b) = a²·b an der Stelle (1, 3):
 ```
 
 > [!vorhersage] Vorhersage (4 Min)
-> f(w) = (w₀ − 1)² + 2·(w₁ + 0.5)² + w₀·w₁. Leite von Hand ab und setz w = (0, 0) ein. Das sind deine Tipps für K1 und K2. Auf Papier schreiben!
+> f(w) = (w₀ − 1)² + 2·(w₁ + 0.5)² + w₀·w₁. Leite von Hand ab und setz w = (0, 0) ein. Das sind deine Tipps für K1 und K2. Auf Papier schreiben, dann gleich in den Prüfstand eintragen. Grün heißt: Du kannst von Hand ableiten.
 
 ## Aufgabe
 Schreib `num_gradient(f, w, h=1e-5)` in deine `ki.py`. f bekommt ein ganzes Array w und gibt eine Zahl zurück. Deine Funktion wackelt an jedem Eintrag von w einzeln und gibt ein Array gleicher Form mit allen Steigungen zurück. Wichtig: Sie muss später auch mit Matrizen klappen und w am Ende unverändert lassen.
@@ -83,7 +86,7 @@ g = np.zeros_like(w)             # gleiche Form, lauter Nullen
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L08 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L08 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -102,7 +105,7 @@ g = np.zeros_like(w)             # gleiche Form, lauter Nullen
 > - **Der zweite Test liefert Unsinn:** Du hast w nach dem Wackeln nicht zurückgesetzt.
 
 > [!nebenquest]- Nebenquest: Wo ist der Tiefpunkt?
-> Setz beide Ableitungen gleich 0 und löse das Gleichungssystem. Prüf mit `num_gradient`: Dort muss (0, 0) rauskommen.
+> Setz beide Ableitungen gleich 0 und löse das Gleichungssystem. Prüf mit `num_gradient`: Dort muss der Gradient (0, 0) herauskommen.
 
 ## Hier geht es weiter
 Du misst Steigungen für viele Regler. In [[L09 Wahrscheinlichkeit]] kommt die zweite Säule der KI: Zufall und Wahrscheinlichkeiten, an einem Wort.

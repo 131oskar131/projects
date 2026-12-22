@@ -15,7 +15,7 @@ weiter: L46
 # B10 Finale
 
 > [!boss] Bosskampf
-> Das Finale: Deine selbst trainierte KI läuft live auf der Website, geladen von der Time Capsule. Du beweist, dass beide Kopien und dein Python exakt gleich antworten. Dann testest du den Ernstfall.
+> Das Finale: Deine selbst trainierte KI läuft live auf der Website, geladen von der Archiv-Kopie auf der Time Capsule oder an deinem Plan-B-Ort. Du beweist, dass beide Kopien und dein Python exakt gleich antworten. Dann testest du den Ernstfall.
 
 > [!kurz]- ⚡ 5-Minuten-Version
 > Finale öffnen, „Beide laden und vergleichen“ klicken, K3 und K4 eintragen.
@@ -39,13 +39,16 @@ Hier läuft alles zusammen: deine Gewichte aus L39, die Datei aus L43, das Archi
 - **K1:** erste 8 Zeichen des SHA-256 der Time-Capsule-Kopie. **K2:** dasselbe für die Mac-Kopie.
 - **K3:** Klick „Beide laden und vergleichen“: größte Abweichung der Logits. **K4:** 1, wenn dort „Texte gleich: ja“ steht.
 
-> [!todo] ▶ Tu das: Vergleich (4 Min)
-> Lies K1 bis K4 ab. Stimmte deine Vorhersage?
+> [!todo] ▶ Tu das: Vergleich, Teil 1 (2 Min)
+> Klick im Finale unten „Beide laden und vergleichen“. Lies K3 und K4 ab und trag sie sofort in den Prüfstand ein. Stimmte deine Vorhersage?
+
+> [!todo] ▶ Tu das: Vergleich, Teil 2 (2 Min)
+> Lies K1 und K2 aus der Tabelle ab. Sind sie gleich, sind beide Kopien dieselbe Datei. Schon ein einziges geändertes Bit ergäbe einen ganz anderen Fingerabdruck.
 
 > [!interaktiv] finale
 > Auf der Website läuft hier das Finale: http://127.0.0.1:1337/#/l/B10
 
-Jetzt dein Python. In `b10_finale.py` lädst du das Modell direkt von der Time Capsule, also `/Volumes/Data/KI-Modelle/mini_gpt.npz` oder dein Plan-B-Ordner. Erzeuge gierig 120 Zeichen nach „Habe nun, ach! “ mit Leerzeichen am Ende, wie im Duell aus B9.
+Jetzt dein Python. In `b10_finale.py` lädst du das Modell direkt von der Archiv-Kopie, also `/Volumes/Data/KI-Modelle/mini_gpt.npz` oder dein Plan-B-Ordner. Schreib den vollen Pfad, nie `~`. Erzeuge gierig 120 Zeichen nach „Habe nun, ach! “ mit Leerzeichen am Ende, wie im Duell aus B9.
 - **K5:** 1, wenn dein Text genau dem Text der Website entspricht.
 
 > [!todo] ▶ Tu das: Python gegen Website (8 Min)
@@ -63,7 +66,7 @@ Der Ernstfall: Wirf die Time Capsule im Finder aus, mit dem Auswerfen-Symbol neb
 > Alles hast du schon: Laden aus L40, gierig heißt top_k = 1 wie in B9. Neu ist nur der Pfad zur Datei.
 
 > [!example]- Stufe 2 · Ansatz
-> `daten = np.load("/Volumes/Data/KI-Modelle/mini_gpt.npz", allow_pickle=False)`, dann weiter wie in B9 mit „Habe nun, ach! “ und 120 Zeichen.
+> `daten = np.load("/Volumes/Data/KI-Modelle/mini_gpt.npz", allow_pickle=False)`, dann weiter wie in B9 mit „Habe nun, ach! “ und 120 Zeichen. Bei Plan B setzt du den vollen Pfad aus „… als Pfadname kopieren“ ein.
 
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
@@ -73,7 +76,7 @@ Der Ernstfall: Wirf die Time Capsule im Finder aus, mit dem Auswerfen-Symbol neb
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B10 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für B10 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

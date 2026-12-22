@@ -5,7 +5,7 @@ titel: KI Fortschritt
 ---
 # KI Fortschritt
 
-Die Website zählt deinen Fortschritt von selbst: auf der Seite **Fortschritt** und oben im Rang-Balken. Sie speichert ihn im Browser und in `Website/fortschritt.json`, so übersteht er einen Neustart. Diese Notiz ist die Obsidian-Version zum Abhaken von Hand.
+Die Website zählt deinen Fortschritt von selbst: auf der Seite **Fortschritt** und oben im Rang-Balken. Sie speichert ihn im Browser und in `Website/fortschritt.json`, so übersteht er einen Neustart. Diese Notiz ist freiwillig: die Obsidian-Version zum Abhaken von Hand. Was zählt, rechnet die Website.
 
 ## Punkte und Ränge
 | Wofür | Punkte |
@@ -34,8 +34,8 @@ Dein Rang hängt an den gewonnenen Bosskämpfen. Nach B10 läuft deine eigene KI
 | 11 | KI von Null |
 | 12 | KI-Wächter |
 
-## M0 Boot · 62 Minuten
-- [ ] [[L00 Systemstart]] · 18 Min · bauen
+## M0 Boot · 64 Minuten
+- [ ] [[L00 Systemstart]] · 20 Min · bauen
 - [ ] [[L01 Werkbank]] · 20 Min · vorhersagen
 - [ ] [[B0 Zugangscode]] · 24 Min · fehler jagen · Bosskampf
 
@@ -127,4 +127,4 @@ Dein Rang hängt an den gewonnenen Bosskämpfen. Nach B10 läuft deine eigene KI
 - [ ] [[L56 Sicherheit]] · 20 Min · kaputt machen
 - [ ] [[B11 Angriff und Abwehr]] · 25 Min · bauen · Bosskampf
 
-Alle 69 Notizen zusammen: 1481 Minuten, also gut 24 Stunden 40 Minuten. Mehr dazu im [[KI Masterplan]].
+Alle 69 Notizen zusammen: 1483 Minuten, also 24 Stunden 43 Minuten. Mehr dazu im [[KI Masterplan]].

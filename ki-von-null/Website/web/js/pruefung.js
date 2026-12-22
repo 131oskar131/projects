@@ -7,6 +7,7 @@
 //   [18, 39, 59]     Liste                  Bereich, Grenze  (Sollwert sagt alles)
 //   440fcabf…        Anfang eines Textes
 //   = K1             gleich deinem Wert bei K1
+//   = Hash(mac:x.npz)  Anfang des SHA-256, den der Server für modelle/x.npz misst (tc: Archiv-Kopie)
 
 const ZAHL = /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i;
 
@@ -57,11 +58,22 @@ function nahe(ist, soll, tol) {
 }
 
 // Liefert { ok: true|false|null, hinweis } – null bedeutet: noch nichts eingegeben
-export function pruefe(kontrolle, eingabe, alleEingaben = {}) {
+export function pruefe(kontrolle, eingabe, alleEingaben = {}, kontext = {}) {
   const roh = String(eingabe ?? '').trim();
   if (!roh) return { ok: null, hinweis: '' };
   let soll = String(kontrolle.soll || '').trim();
   const tol = toleranz(kontrolle.toleranz);
+
+  // Hash einer Modelldatei, die die Website selbst sieht
+  const hash = soll.match(/^=\s*Hash\((mac|tc):([^)]+)\)$/i);
+  if (hash) {
+    const schluessel = hash[1].toLowerCase() + ':' + hash[2].trim();
+    const echt = String((kontext.hashes || {})[schluessel] || '').toLowerCase();
+    const ein = ohneAnfuehrung(roh).toLowerCase();
+    if (!/^[0-9a-f]{8,64}$/.test(ein)) return { ok: false, hinweis: 'Erwarte mindestens 8 Zeichen aus 0–9 und a–f.' };
+    if (!echt) return { ok: false, hinweis: 'Die Website sieht ' + (hash[1].toLowerCase() === 'mac' ? 'modelle/' : 'im Archiv-Ordner ') + hash[2].trim() + ' noch nicht. Liegt die Datei dort, prüft sie deinen Hash.' };
+    return { ok: echt.startsWith(ein), hinweis: 'Die Website vergleicht mit dem Hash, den sie selbst misst.' };
+  }
 
   // Verweis auf eine andere Kontrolle
   const verweis = soll.match(/^=\s*(K\d+)$/i);

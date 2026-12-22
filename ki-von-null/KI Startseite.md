@@ -10,6 +10,27 @@ Du baust eine künstliche Intelligenz selbst, Zeile für Zeile: vom ersten Neuro
 > [!tip] Heute nur eins
 > Fang mit [[L00 Systemstart]] an. Eine Notiz dauert 15 bis 25 Minuten. Mehr musst du heute nicht schaffen.
 
+## Das brauchst du vorher
+Python-Grundlagen reichen: Variablen, Listen, `for`, `if` und eigene Funktionen mit `def`. NumPy lernst du hier von null. Für die Mathe genügt der LK.
+
+> [!todo] ▶ Tu das: Selbsttest (3 Min)
+> Sag ohne Ausprobieren, was diese drei Zeilen drucken:
+> 1. `print([x * x for x in range(4)])`
+> 2. `print(sum(1 for w in "a bb ccc".split() if len(w) > 1))`
+> 3. `def f(a, b=2): return a * b`, danach `print(f(3), f(3, 5))`
+
+> [!success]- Auflösung
+> 1. `[0, 1, 4, 9]` · 2. `2` · 3. `6 15`. Alles richtig? Dann los mit L00. Eins falsch? Mach vorher die Nebenquest.
+
+> [!nebenquest]- Nebenquest: Python in 20 Minuten
+> Schreib in eine Datei `aufwaermen.py`, Schritt für Schritt:
+> 1. `zahlen = [3, 1, 4, 1, 5]`. Drucke Länge und Summe. Erwartet: `5 14`.
+> 2. Drucke mit `for` und `if` nur die Zahlen größer als 2. Erwartet: 3, 4 und 5.
+> 3. Schreib `def mittel(liste):`, die den Mittelwert zurückgibt. Erwartet für `zahlen`: `2.8`.
+> 4. Zähl mit einem Dictionary, wie oft jede Zahl vorkommt. Erwartet: `{3: 1, 1: 2, 4: 1, 5: 1}`.
+>
+> Hängst du, schau im [[KI Spickzettel]] unter „Python“ nach.
+
 ## So startest du
 1. [[L00 Systemstart]] richtet Terminal, Python und NumPy ein.
 2. Doppelklick auf `Website/Start.command`. Die Kurs-Website öffnet sich unter `http://127.0.0.1:1337` mit der Level-Karte.

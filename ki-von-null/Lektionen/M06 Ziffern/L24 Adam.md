@@ -26,39 +26,33 @@ Gradientenabstieg macht in steilen Richtungen zu große und in flachen zu kleine
 > [!todo] ▶ Tu das: Erinnern (1 Min)
 > Wohin ging in L15 der erste normale Schritt mit η = 0.04 vom Start (0, 0)? Schreib ihn auf, gleich vergleichst du mit Adam.
 
+> [!success]- Sofort-Kontrolle
+> Nach (0.24, −0.8), denn (0, 0) − 0.04 · (−6, 20) = (0.24, −0.8). Der steile Gradient in w₂-Richtung macht dort den großen Sprung.
+
 ## Formel
 ```formel
-t = t + 1
-m = β₁·m + (1 − β₁)·g          v = β₂·v + (1 − β₂)·g²          Start: m = v = 0
+t ← t + 1
+m ← β₁·m + (1 − β₁)·g          v ← β₂·v + (1 − β₂)·g²          Start: m = v = 0
 m̂ = m / (1 − β₁ᵗ)              v̂ = v / (1 − β₂ᵗ)
-w = w − lr · m̂ / (√v̂ + ε)      β₁ = 0.9,  β₂ = 0.999,  ε = 1e−8
+w ← w − η · m̂ / (√v̂ + ε)       β₁ = 0.9,  β₂ = 0.999,  ε = 1e−8,  im Code lr statt η
 ```
 Rechenbeispiel für den ersten Schritt (t = 1) mit g = 4:
 ```formel
 m = 0.4   v = 0.016   m̂ = 0.4 / 0.1 = 4   v̂ = 0.016 / 0.001 = 16
-Schritt = lr · 4 / √16 = lr · 1
+Schritt = η · 4 / √16 = η · 1
 ```
 
 > [!warum]- Was sind m und v, und warum die Korrektur?
-> lr ist die Lernrate, in L15 hieß sie η. m ist ein gleitender Mittelwert der Gradienten g, v einer von g². Jeder neue Gradient zählt mit (1 − β), die alten werden mit β schwächer. Am Start sind m und v gleich 0 und darum zu klein: Nach t Schritten summieren sich die Gewichte nur zu 1 − βᵗ. Die Division durch 1 − βᵗ gleicht das aus. Bei t = 1 ist m̂ genau g, siehe Rechenbeispiel. Ergebnis: Jedes Gewicht macht Schritte der Größe etwa lr, egal wie groß sein Gradient ist.
+> η ist die Lernrate wie in L15, im Code heißt sie lr. m ist ein gleitender Mittelwert der Gradienten g, v einer von g². Jeder neue Gradient zählt mit (1 − β), die alten werden mit β schwächer. Am Start sind m und v gleich 0 und darum zu klein. Bei immer gleichem g ist nach t Schritten m = (1 − β) · (1 + β + … + βᵗ⁻¹) · g = (1 − βᵗ) · g, eine geometrische Summe. Die Division durch 1 − βᵗ gibt genau g zurück. Bei t = 1 ist m̂ genau g, siehe Rechenbeispiel. Ergebnis: Jedes Gewicht macht Schritte der Größe etwa η, egal wie groß sein Gradient ist.
 
-> [!vorhersage] Vorhersage (2 Min)
-> Auf der Schüssel aus L15 ist der Gradient am Start (−6, 20). Wie weit bewegt der erste Adam-Schritt mit lr = 0.1 jedes der beiden Gewichte, und in welche Richtung?
+> [!vorhersage] Vorhersage (1 Min)
+> Auf der Schüssel aus L15 ist der Gradient am Start (−6, 20). Wie weit bewegt der erste Adam-Schritt mit η = 0.1 jedes der beiden Gewichte, und in welche Richtung?
 
 ## Bild
 ```bild
- Gradientenabstieg:  Schritt = lr · g             steil = Riesenschritt, flach = Schneckentempo
- Adam:               Schritt ≈ lr · g / |g|        jedes Gewicht etwa lr weit, Richtung vom Gradienten
+ Gradientenabstieg:  Schritt = η · g              steil = Riesenschritt, flach = Schneckentempo
+ Adam:               Schritt ≈ η · g / |g|         jedes Gewicht etwa η weit, Richtung vom Gradienten
 ```
-
-> [!interaktiv] gebirge
-> Auf der Website lässt du hier Gradientenabstieg und Adam gegeneinander rollen: http://127.0.0.1:1337/#/l/L24
-
-> [!todo] ▶ Tu das: Wettrennen (3 Min)
-> Wähle im Widget das „Bananental“ und schalte Gradientenabstieg und Adam ein. Runde 1 mit dem voreingestellten η = 0.0015: Wer liegt nach 300 Schritten vorn? Runde 2: Schieb η auf 0.02, klick „Zurück zum Start“ und lass beide noch einmal rollen. Was passiert jetzt?
-
-> [!example]- Auflösung Wettrennen
-> Runde 1: Gradientenabstieg liegt vorn, nach 300 Schritten etwa Verlust 3.3 gegen 5.8. Adam macht nur Schritte von etwa η = 0.0015 und kriecht. Runde 2: Gradientenabstieg explodiert nach 4 Schritten, weil die Gradienten am steilen Hang riesig sind. Adam bleibt stabil und ist nach 1000 Schritten fast im Minimum (1, 1). Adam verträgt riesige Gradienten, braucht aber ein passendes η.
 
 ## Aufgabe
 Schreib in deine `ki.py`:
@@ -72,13 +66,22 @@ z["t"] += 1
 ```
 
 > [!todo] ▶ Tu das: Bauen (8 Min)
-> Schreib beide Funktionen in `ki.py`. Sobald `adam_schritt` läuft, drucke K1 und K2 (Liste darunter) und prüf sie sofort. Stimmte deine Vorhersage?
+> Schreib beide Funktionen in `ki.py`. Sobald `adam_schritt` läuft, drucke K1 und K2 (Liste darunter) und prüf sie sofort im Prüfstand. Stimmte deine Vorhersage?
 
 In `l24_adam.py`:
 - Schüssel aus L15, Start (0, 0), lr = 0.1, Gewichte als `p = {"w": np.array([0.0, 0.0])}`. **K1, K2:** w nach dem ersten Schritt. **K3, K4:** w nach 200 Schritten, 4 Stellen.
 - Ziffern: `rng = np.random.default_rng(0)`, `p = mlp_init(rng, [784, 128, 10])` wie in L22, 1 Epoche mit Adam, lr = 0.001. **K5:** Genauigkeit auf der Validierung.
 
-> [!todo] ▶ Tu das: Testen (5 Min)
+> [!interaktiv] gebirge
+> Auf der Website lässt du hier Gradientenabstieg und Adam gegeneinander rollen: http://127.0.0.1:1337/#/l/L24
+
+> [!todo] ▶ Tu das: Wettrennen (3 Min)
+> Wähle im Widget das „Bananental“ und schalte Gradientenabstieg und Adam ein. Runde 1 mit dem voreingestellten η = 0.0015: Wer liegt nach 300 Schritten vorn? Runde 2: Schieb η auf 0.02, klick „Zurück zum Start“ und lass beide noch einmal rollen. Was passiert jetzt?
+
+> [!example]- Auflösung Wettrennen
+> Runde 1: Gradientenabstieg liegt vorn, nach 300 Schritten etwa Verlust 3.3 gegen 5.8. Adam macht nur Schritte von etwa η = 0.0015 und kriecht. Runde 2: Gradientenabstieg explodiert nach 4 Schritten, weil die Gradienten am steilen Hang riesig sind. Adam bleibt stabil und ist nach 1000 Schritten fast im Minimum (1, 1). Adam verträgt riesige Gradienten, braucht aber ein passendes η.
+
+> [!todo] ▶ Tu das: Testen (6 Min)
 > Gib `trainiere` einen Schalter `adam=False`. Drucke K1 bis K5.
 
 ## Hinweise
@@ -98,7 +101,7 @@ In `l24_adam.py`:
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L24 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L24 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

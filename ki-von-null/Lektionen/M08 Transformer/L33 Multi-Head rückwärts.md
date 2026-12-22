@@ -23,9 +23,6 @@ weiter: L34
 ## Wozu?
 Wq, Wk, Wv und Wo lernen nur mit Gradienten. Rückwärts gehst du jeden Vorwärts-Schritt in umgekehrter Reihenfolge. Der Trick: Teilen und Vereinen sortieren nur um, sie rechnen nichts. Darum ist Vereinen das Rückwärts von Teilen und Teilen das Rückwärts von Vereinen.
 
-> [!vorhersage] Vorhersage (2 Min)
-> x geht in drei Wege: q, k und v. Wie kommen die drei Beiträge zu dx zusammen: Mittelwert, Summe oder Maximum? Und wenn dy lauter Einsen der Form (1, 3, 4) ist: Wie groß ist der Gradient von bo an Stelle 0?
-
 ## Bild
 ```bild
  vorwärts:   x ──┬── Wq ──▶ q ── teilen ──┐
@@ -35,17 +32,26 @@ Wq, Wk, Wv und Wo lernen nur mit Gradienten. Rückwärts gehst du jeden Vorwärt
 ```
 
 > [!warum]- Warum die Summe?
-> f hängt über drei Wege von x ab: f(q(x), k(x), v(x)). Die Kettenregel mit mehreren Wegen sagt: Jeder Weg liefert seinen Beitrag, und die Beiträge addieren sich.
+> f hängt über drei Wege von x ab: f(q(x), k(x), v(x)). Die Kettenregel mit mehreren Wegen aus L19 sagt: Jeder Weg liefert seinen Beitrag, und die Beiträge addieren sich.
 > ```formel
 > df/dx = ∂f/∂q · dq/dx  +  ∂f/∂k · dk/dx  +  ∂f/∂v · dv/dx
 > ```
 > Kennst du schon als Produktregel: f(x) = x · x = g(x) · h(x) mit g = h = x. Weg über g gibt h, Weg über h gibt g, zusammen f'(x) = h + g = 2x.
 
-## Werkbank-Upgrade
-Ab jetzt sind Daten 3D. Vorwärts klappt `x @ W` schon. Rückwärts nicht: `x.T` dreht alle Achsen, und `sum(axis=0)` summiert nur über B. Mach `linear_vor` und `linear_rueck` darum flach: `x.reshape(-1, x.shape[-1])`, am Ende zurück in die alte Form.
+> [!todo] ▶ Tu das: Kopfrechnen (1 Min)
+> f(x) = x · x · x hängt über drei Wege von x ab. Was liefert jeder Weg, was die Summe?
 
-> [!todo] ▶ Tu das: Upgrade (4 Min)
-> `out, c = linear_vor(np.ones((2, 3, 4)), np.ones((4, 5)), np.zeros(5))`, dann `dx, dW, db = linear_rueck(np.ones((2, 3, 5)), c)`. Drucke **K1** `db[0]`. Lass danach `l20` noch einmal laufen: Die alten Werte müssen bleiben.
+> [!success]- Sofort-Kontrolle
+> Jeder Weg liefert das Produkt der beiden anderen Faktoren: x · x = x². Zusammen 3x², genau die Ableitung von x³.
+
+## Werkbank-Upgrade
+Ab jetzt sind Daten 3D. Vorwärts klappt `x @ W` schon, `linear_vor` bleibt also, wie es ist, und legt x unverändert in den Cache: `cache = (x, W)` wie im [[KI Bauplan]]. Rückwärts nicht: `x.T` dreht alle Achsen, und `sum(axis=0)` summiert nur über B. Mach darum in `linear_rueck` x und dout flach, mit `reshape(-1, Länge der letzten Achse)`, rechne wie bisher und bring dx am Ende zurück in `x.shape`.
+
+> [!todo] ▶ Tu das: Upgrade (3 Min)
+> `out, c = linear_vor(np.ones((2, 3, 4)), np.ones((4, 5)), np.zeros(5))`, dann `dx, dW, db = linear_rueck(np.ones((2, 3, 5)), c)`. Drucke **K1** `db[0]` und prüf ihn sofort im Prüfstand. Lass danach `l20` noch einmal laufen: Die alten Werte müssen bleiben.
+
+> [!vorhersage] Vorhersage (1 Min)
+> x geht in drei Wege: q, k und v. Wie kommen die drei Beiträge zu dx zusammen: Mittelwert, Summe oder Maximum? Und wenn dy lauter Einsen der Form (1, 3, 4) ist: Wie groß ist der Gradient von bo an Stelle 0?
 
 ## Aufgabe
 Schreib in `ki.py` die Funktion `mha_rueck(dy, cache, g, pre)`. Sie bekommt den Cache aus `mha_vor`. Die Gradienten schreibt sie in das dict g unter `pre + "Wq"`, `pre + "Wk"`, `pre + "Wv"`, `pre + "Wo"` und `pre + "bo"`. Zurück gibt sie dx.
@@ -60,7 +66,12 @@ t = dict(p, x=x)           # Kopie von p plus Eintrag "x"
 > [!todo] ▶ Tu das: Bauen (6 Min)
 > Schreib `mha_rueck`. In `l33_mha_rueck.py`: x, p und cache wie bei K4 in L32, dann `g = {}` und `dx = mha_rueck(np.ones((1, 3, 4)), cache, g, "")`. Drucke **K2** `g["bo"][0]`, **K3** `dx[0, 2, 1]` und **K4** `g["Wq"][1, 2]`.
 
-**K5, der Beweis:** `R = np.random.default_rng(5).normal(size=(1, 3, 4))`. Rechne `mha_rueck(R, cache, g, "")` und setz `g["x"] = dx`. Mit `t = dict(p, x=x)` und f = Summe von `mha_vor(t["x"], t, "", 2)[0] * R` prüft `grad_check` alle sechs Arrays auf einmal.
+**K5, der Beweis:** `R = np.random.default_rng(5).normal(size=(1, 3, 4))`. Rechne `dx = mha_rueck(R, cache, g, "")` und setz `g["x"] = dx`. Dann prüft `grad_check` alle sechs Arrays auf einmal. Das Prüfgerüst darfst du so übernehmen:
+```python
+t = dict(p, x=x)                                        # alle Arrays plus x
+f = lambda: (mha_vor(t["x"], t, "", 2)[0] * R).sum()    # eine Zahl, die von allen abhängt
+print("K5", grad_check(f, t, g))
+```
 
 > [!todo] ▶ Tu das: Beweisen (3 Min)
 > K5 messen. Unter 1e-6? Dann lernen alle Köpfe richtig.
@@ -68,10 +79,10 @@ t = dict(p, x=x)           # Kopie von p plus Eintrag "x"
 ## Hinweise
 
 > [!tip]- Stufe 1 · Tipp
-> Upgrade: In `linear_vor` x flach machen und die alte Form im Cache merken. In `linear_rueck` dout flach machen, rechnen, dx in die alte Form zurück. `mha_rueck`: Geh den Cache rückwärts durch: erst Wo, dann die Köpfe, dann Wq, Wk und Wv. Bei den Formen hilft: Was 4D ist, muss vereint werden, bevor es in `linear_rueck` geht.
+> Upgrade: `linear_vor` bleibt. In `linear_rueck` x und dout flach machen, rechnen, dx zurück in `x.shape`. `mha_rueck`: Geh den Cache rückwärts durch: erst Wo, dann die Köpfe, dann Wq, Wk und Wv. Bei den Formen hilft: Was 4D ist, muss vereint werden, bevor es in `linear_rueck` geht.
 
 > [!example]- Stufe 2 · Ansatz
-> Upgrade: Die neue Ausgabeform ist `x.shape[:-1] + (W.shape[1],)`. `mha_rueck`: `linear_rueck(dy, co)` gibt do, dWo und dbo. do wird geteilt und geht in `attention_rueck`. Die drei Ergebnisse vereinst du und gibst sie je in `linear_rueck` mit cq, ck und cv. Die drei dx addierst du.
+> Upgrade: Flach heißt `x.reshape(-1, x.shape[-1])` und `dout.reshape(-1, dout.shape[-1])`. Danach rechnest du wie in L19 und gibst `dx.reshape(x.shape)` zurück. `mha_rueck`: `linear_rueck(dy, co)` gibt do, dWo und dbo. do wird geteilt und geht in `attention_rueck`. Die drei Ergebnisse vereinst du und gibst sie je in `linear_rueck` mit cq, ck und cv. Die drei dx addierst du.
 
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
@@ -84,7 +95,7 @@ t = dict(p, x=x)           # Kopie von p plus Eintrag "x"
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L33 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L33 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

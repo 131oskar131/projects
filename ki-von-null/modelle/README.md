@@ -17,7 +17,7 @@ Die genauen Namen und Formen aller Arrays stehen im [[KI Bauplan]].
 ## Damit die Website ein Modell erkennt
 - Ein GPT braucht „gpt“ im Dateinamen, ein Ziffern-Modell „ziffer“, „mlp“ oder „mnist“.
 - Die Array-Namen müssen genau stimmen, sonst meldet die Website, was fehlt.
-- Die zweite Kopie auf der Time Capsule liegt in einem eigenen Ordner, etwa `/Volumes/Data/KI-Modelle`. Den trägst du in den Einstellungen der Website ein, wie in L45 Time Capsule.
+- Dieser Ordner ist die zweite Kopie auf dem Mac. Die Archiv-Kopie auf der Time Capsule (oder an deinem Plan-B-Ort) liegt in einem eigenen Ordner, etwa `/Volumes/Data/KI-Modelle`. Den trägst du in den Einstellungen der Website ein, wie in L45 Time Capsule.
 
 ## Laden in Python
 Immer mit `np.load(pfad, allow_pickle=False)`. So kann eine fremde `.npz`-Datei keinen Code auf deinem Mac ausführen.

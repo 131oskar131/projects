@@ -35,7 +35,8 @@ Rechenbeispiel mit z = [1, 0]: Bei τ = 1 ist p = [0.731, 0.269]. Bei τ = 0.5 i
 
 ## Bild
 ```bild
- τ = 0.5   ███████████████████  ███  ▏        sicher, fast immer Zeichen 1
+ z = [2, 1, 0], drei Balken = Wahrscheinlichkeiten der drei Zeichen
+ τ = 0.5   ███████████████████  ███  ▏        sicher, fast immer das erste Zeichen (Index 0)
  τ = 1     ██████████████  █████  ██
  τ = 2     ███████████  ███████  ████         unsicher, alles ist möglich
 ```
@@ -44,14 +45,17 @@ Rechenbeispiel mit z = [1, 0]: Bei τ = 1 ist p = [0.731, 0.269]. Bei τ = 0.5 i
 Schreib in `ki.py`:
 - `stichprobe(logits, temperatur, top_k, rng)`: zieht eine Nummer nach softmax(logits / temperatur). top_k kommt in L41, bis dahin gilt 0 = aus.
 - `gpt_logits_letzte(p, ids, n_layer, h, T)`: kürzt ids auf die letzten T Nummern und gibt die Logits der letzten Stelle zurück.
-- `generiere(p, start_ids, n, n_layer, h, T, temperatur=1.0, top_k=0, rng=None)`: hängt n gezogene Nummern an und gibt die ganze Liste zurück.
+- `generiere(p, start_ids, n, n_layer, h, T, temperatur=1.0, top_k=0, rng=None)`: hängt n gezogene Nummern an und gibt die ganze Liste zurück. Ist rng None, nimmt sie `np.random.default_rng()`.
 
-> [!todo] ▶ Tu das: Regler bauen (6 Min)
-> Schreib die drei Funktionen. In `l40_temperatur.py`: **K1** bis **K4** sind `softmax(z / temperatur)[0]` für z = [2, 1, 0] und Temperatur 0.5, 1, 2 und 0.01.
+> [!todo] ▶ Tu das: Regler testen (2 Min)
+> Erst die Zahlen, dafür reicht dein `softmax` aus L17. In `l40_temperatur.py`: **K1** bis **K4** sind `softmax(z / temperatur)[0]` für z = [2, 1, 0] und Temperatur 0.5, 1, 2 und 0.01. Prüf sie sofort im Prüfstand. Stimmt deine Vorhersage?
+
+> [!todo] ▶ Tu das: Regler bauen (4 Min)
+> Jetzt die drei Funktionen in `ki.py`.
 
 Syntax (nicht die Lösung):
 ```python
-daten = np.load("../modelle/mini_gpt.npz")          # dein Modell aus L39
+daten = np.load("../modelle/mini_gpt.npz", allow_pickle=False)   # dein Modell, ohne Pickle
 p = {k: daten[k] for k in daten.files}               # alle Arrays als dict, die Zeichen in daten["vocab"]
 rng.choice(3, p=np.array([0.2, 0.5, 0.3]))           # zieht 0, 1 oder 2 nach Wahrscheinlichkeit
 ```
@@ -79,7 +83,7 @@ rng.choice(3, p=np.array([0.2, 0.5, 0.3]))           # zieht 0, 1 oder 2 nach Wa
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L40 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L40 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

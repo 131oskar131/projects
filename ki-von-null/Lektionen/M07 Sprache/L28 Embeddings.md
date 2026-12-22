@@ -40,6 +40,9 @@ idx = [1, 1], dout = [[1, 1], [1, 1]]   ->   dE[1] = [2, 2],  dE[0] = dE[2] = [0
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > Was ist dE im Rechenbeispiel für idx = [0, 2, 2] und dout lauter Einsen?
 
+> [!success]- Sofort-Kontrolle
+> dE[0] = [1, 1], dE[1] = [0, 0], dE[2] = [2, 2]. Zeile 2 wurde zweimal gelesen, also bekommt sie dout zweimal.
+
 ## Bild
 ```bild
  idx = [1, 1, 2]          E (4 × 3)               out (3 × 3)
@@ -56,7 +59,7 @@ Schreib in deine `ki.py`:
 - `embedding_rueck(dout, cache)`: gibt dE zurück.
 
 > [!todo] ▶ Tu das: Vorwärts (3 Min)
-> Schreib `embedding_vor`. In `l28_embed.py` mit `idx = np.array([1, 1, 2])` und `E = np.arange(12).reshape(4, 3) * 0.1`: **K1** ist `out[2, 1]`.
+> Schreib `embedding_vor`. In `l28_embed.py` mit `idx = np.array([1, 1, 2])` und `E = np.arange(12).reshape(4, 3) * 0.1`: **K1** ist `out[2, 1]`. Prüf ihn sofort im Prüfstand.
 
 Dann rückwärts mit dout = lauter Einsen (3 × 3):
 - **K2:** `dE[1, 0]` aus deinem `embedding_rueck`.
@@ -75,7 +78,7 @@ b = np.zeros(3); np.add.at(b, [0, 0], 1)   # b = [2, 0, 0]: zählt richtig
 ## Hinweise
 
 > [!tip]- Stufe 1 · Tipp
-> Vorwärts ist eine einzige Indizierung. Rückwärts muss jede Zeile von dout zu ihrer Zeile in dE addiert werden, auch mehrfach.
+> Vorwärts ist eine einzige Indizierung. Rückwärts muss jede Zeile von dout zu ihrer Zeile in dE addiert werden, auch mehrfach. Das ist die Kettenregel mit mehreren Wegen aus L19: Wird eine Zeile von E mehrfach gelesen, addieren sich ihre Beiträge.
 
 > [!example]- Stufe 2 · Ansatz
 > `dE = np.zeros(form)` und dann `np.add.at(dE, idx, dout)`. Das klappt auch, wenn idx 2D ist und dout 3D. Für K4 wie in L19: f(E) = Summe von `out * R`.
@@ -89,7 +92,7 @@ b = np.zeros(3); np.add.at(b, [0, 0], 1)   # b = [2, 0, 0]: zählt richtig
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L28 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L28 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

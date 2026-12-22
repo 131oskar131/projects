@@ -18,13 +18,16 @@ weiter: L20
 > Du baust die wichtigste Schicht jedes Netzes, vorwärts und rückwärts. Dann beweist du mit einem Gradientencheck, dass deine Rückwärtsrechnung stimmt.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur `linear_vor` und dW: K1 und K2.
+> Nur K1 und K2. Schreib `linear_vor` und teste es mit X, W und b aus dem Kasten „Bauen, Teil 1“: K1. Dann rechne nur dW = Xᵀ · dout mit `dout = np.eye(2)` und drucke `dW[1, 1]`: K2.
 
 ## Wozu?
 Backpropagation heißt: Jede Schicht bekommt von hinten dout, also wie stark der Verlust auf ihre Ausgabe reagiert. Daraus rechnet sie, wie sie selbst lernt (dW, db) und was sie nach vorn weitergibt (dx).
 
 > [!todo] ▶ Tu das: Formen-Quiz (1 Min)
 > x hat die Form (4, 3), W die Form (3, 2). Welche Form hat `x @ W`?
+
+> [!success]- Sofort-Kontrolle
+> (4, 2). Die inneren Längen 3 und 3 passen und verschwinden, die äußeren 4 und 2 bleiben.
 
 ## Formel
 ```formel
@@ -43,7 +46,9 @@ dW = [[1], [2]]      db = [1]      dx = [[3, 4]]
 > Prüf im Rechenbeispiel: Hat dW die Form von W? Hat dx die Form von x?
 
 > [!warum]- Warum xᵀ · dout und dout · Wᵀ? Herleitung mit Indizes
-> Eintrag für Eintrag gilt out[i, j] = Σₖ x[i, k] · W[k, j] + b[j]. Ein Gewicht W[k, j] wirkt auf jede Zeile i, darum wird über i summiert:
+> Hängt L über mehrere Zwischengrößen u₁ … u_m von x ab, addieren sich die Wege: ∂L/∂x = Σⱼ ∂L/∂uⱼ · ∂uⱼ/∂x. Das ist die Kettenregel mit mehreren Wegen. Die Produktregel ist genau dieser Fall: L = u · v mit u = x² und v = 3x gibt v · 2x + u · 3 = 6x² + 3x² = 9x² = (3x³)′.
+>
+> Eintrag für Eintrag gilt out[i, j] = Σₖ x[i, k] · W[k, j] + b[j]. Ein Gewicht W[k, j] wirkt auf jede Zeile i, darum wird über i summiert. Und x[i, k] steckt in jedem out[i, j] seiner Zeile, darum wird dort über j summiert:
 > - ∂L/∂W[k, j] = Σᵢ x[i, k] · dout[i, j] = (xᵀ · dout)[k, j]
 > - ∂L/∂x[i, k] = Σⱼ dout[i, j] · W[k, j] = (dout · Wᵀ)[i, k]
 > - ∂L/∂b[j] = Σᵢ dout[i, j], die Summe der Zeilen
@@ -73,8 +78,11 @@ paar = (np.zeros(2), 5); a, z = paar      # Tupel packen und auspacken
 np.eye(2), M.T                            # Einheitsmatrix 2×2, M transponiert
 ```
 
-> [!todo] ▶ Tu das: Bauen (8 Min)
-> Schreib beide Funktionen. Teste in `l19_linear.py` mit `X = [[1, 2, 0], [0, 1, -1]]`, `W = [[0.5, -0.5], [1, 0], [0, 2]]`, `b = [0.1, -0.1]` als Kommazahl-Arrays und `dout = np.eye(2)`. Drucke K1 bis K4.
+> [!todo] ▶ Tu das: Bauen, Teil 1 (3 Min)
+> Schreib `linear_vor`. Teste in `l19_linear.py` mit `X = [[1, 2, 0], [0, 1, -1]]`, `W = [[0.5, -0.5], [1, 0], [0, 2]]`, `b = [0.1, -0.1]` als Kommazahl-Arrays. Drucke K1 und prüf ihn sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (5 Min)
+> Schreib `linear_rueck` und teste mit `dout = np.eye(2)`. Drucke K2 bis K4.
 
 **K5, der Beweis:** Nimm Zufallszahlen: `rng = np.random.default_rng(0)`, dann x (4 × 3), W (3 × 2), b (2) und R (4 × 2) mit `rng.normal(size=…)`. Die Testfunktion f(W) = Summe von `out * R` hat genau dout = R. Vergleiche dein dW mit `num_gradient` per `rel_fehler`.
 
@@ -98,7 +106,7 @@ np.eye(2), M.T                            # Einheitsmatrix 2×2, M transponiert
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L19 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L19 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

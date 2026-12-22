@@ -29,6 +29,12 @@ grenze = k-größter Logit        z_i = −∞, wo z_i < grenze        p = softm
 ```
 Rechenbeispiel mit z = [1, 3, 2] und k = 2: Die Grenze ist 2, also z = [−∞, 3, 2] und p = [0, 0.731, 0.269].
 
+> [!todo] ▶ Tu das: Kopfrechnen (1 Min)
+> Dasselbe z mit k = 3. Was ändert sich? Rechne p mit dem Taschenrechner.
+
+> [!success]- Sofort-Kontrolle
+> Bei k = 3 ist die Grenze 1, nichts wird gestrichen. p = softmax([1, 3, 2]) ≈ [0.090, 0.665, 0.245]. Ist k so groß wie die Anzahl der Zeichen, ist Top-k aus.
+
 > [!vorhersage] Vorhersage (1 Min)
 > z = [3, 1, 2.2, 0.5, 2] und k = 3. Welche Einträge überleben? Wie viele Wahrscheinlichkeiten sind danach größer als 0?
 
@@ -47,13 +53,16 @@ np.sort(np.array([5, 1, 3]))[-2]       # 3: der zweitgrößte Wert
 np.where(z < 2, -np.inf, z)            # alles unter 2 wird −∞
 ```
 
-> [!todo] ▶ Tu das: Filter bauen (6 Min)
-> Schreib `verteilung` und bau sie in `stichprobe` ein. In `l41_topk.py` mit z aus der Vorhersage, Temperatur 1 und k = 3: **K1** p[0], **K2** p[1], **K3** p[4], **K4** Anzahl der Einträge größer als 0.
+> [!todo] ▶ Tu das: Filter bauen (3 Min)
+> Schreib `verteilung`. In `l41_topk.py` mit z aus der Vorhersage, Temperatur 1 und k = 3: **K1** p[0], **K2** p[1], **K3** p[4], **K4** Anzahl der Einträge größer als 0. Prüf sie sofort im Prüfstand. Stimmt deine Vorhersage?
+
+> [!todo] ▶ Tu das: Einbauen (2 Min)
+> Lass `stichprobe` aus L40 mit `verteilung` arbeiten: erst die Verteilung, dann ziehen.
 
 - **K5:** Ziehe mit `stichprobe` 20-mal aus z mit top_k = 1. Wie viele verschiedene Ergebnisse kommen heraus?
 
 > [!todo] ▶ Tu das: Schreiben lassen (5 Min)
-> K5 messen. Dann 300 Zeichen nach „Der Hacker öffnete das Terminal und“ mit Temperatur 0.8, top_k = 10 und `rng = np.random.default_rng(1)`. Vergleich mit T = 0.8 ohne Top-k.
+> K5 messen. Dann 300 Zeichen nach „Der Hacker öffnete das Terminal und“ mit Temperatur 0.8, top_k = 10 und `rng = np.random.default_rng(1)`. Vergleich mit τ = 0.8 ohne Top-k.
 
 > [!interaktiv] textgen
 > Auf der Website stellst du hier Top-k ein und schaust, wie die Balken rechts schrumpfen: http://127.0.0.1:1337/#/l/L41
@@ -61,7 +70,7 @@ np.where(z < 2, -np.inf, z)            # alles unter 2 wird −∞
 ## Hinweise
 
 > [!tip]- Stufe 1 · Tipp
-> Erst durch die Temperatur teilen, dann die Grenze bestimmen, dann alles darunter auf −∞ setzen, dann softmax. Die Reihenfolge von Teilen und Grenze ist egal, weil T positiv ist.
+> Erst durch die Temperatur teilen, dann die Grenze bestimmen, dann alles darunter auf −∞ setzen, dann softmax. Die Reihenfolge von Teilen und Grenze ist egal, weil τ positiv ist.
 
 > [!example]- Stufe 2 · Ansatz
 > `grenze = np.sort(z)[-top_k]`. Streiche nur, was echt kleiner ist (`<`), sonst fliegt der k-te Kandidat mit raus. Wende das nur an, wenn `0 < top_k < len(z)`.
@@ -76,7 +85,7 @@ np.where(z < 2, -np.inf, z)            # alles unter 2 wird −∞
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L41 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L41 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

@@ -7,7 +7,7 @@ modulname: Transformer
 art: lektion
 aufgabe: kaputt machen
 minuten: 20
-kurzversion: K3
+kurzversion: K1, K3
 mathe: ja
 weiter: L35
 ---
@@ -18,7 +18,12 @@ weiter: L35
 > Attention ist blind für die Reihenfolge. Du beweist es, indem du zwei Zeichen vertauschst. Dann reparierst du es mit einem Vektor für jede Stelle.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Daten wie unter „Kaputt machen“. Nur die Vertauschung ohne Position messen: K3. Die Positionen kommen beim nächsten Mal dazu.
+> Nur K1 und K3, noch ohne Positionen im Netz.
+> 1. **K1:** PE(3, 1) mit der Formel oben, nur mit `math`.
+> 2. In `l34_position.py`, genau in dieser Reihenfolge: `rng = np.random.default_rng(1)`, `E = rng.normal(0, 1, (10, 4))`, dann p wie in L32 (Wq, Wk, Wv, Wo, je `rng.normal(0, 0.5, (4, 4))`, dazu `"bo": np.zeros(4)`).
+> 3. **K3:** `E[[3, 7, 1, 5]]` und `E[[7, 3, 1, 5]]` mit h = 2 durch `mha_vor` (Form (1, 4, 4), siehe Syntax). Drucke den größten Unterschied der Ausgaben am letzten Zeichen.
+>
+> Die Positionen kommen beim nächsten Mal dazu.
 
 ## Wozu?
 „Login fehlgeschlagen, dann Login erfolgreich“ ist ein Brute-Force-Muster. Umgekehrt ist es harmlos. Gleiche Einträge, andere Bedeutung. Attention mischt aber nur nach Ähnlichkeit: Für das letzte Zeichen ist egal, in welcher Reihenfolge die früheren stehen. Die Lösung: Zu jedem Zeichen-Vektor kommt ein Vektor für seine Stelle dazu. Dein GPT lernt diese Positions-Vektoren selbst, als Tabelle mit einer Zeile pro Stelle. Das Original von 2017 nahm feste Sinuswellen.
@@ -32,12 +37,19 @@ gelernt (dein GPT):   x[t] = E[Zeichen an Stelle t] + P[t]        P hat eine Zei
 fest (Vaswani 2017):  PE(pos, 2i)   = sin(pos / 10000^(2i/d))
                       PE(pos, 2i+1) = cos(pos / 10000^(2i/d))
 ```
+
+> [!todo] ▶ Tu das: Kopfrechnen (1 Min)
+> Wie sieht die Sinus-Position PE(0) bei d = 4 aus? Tipp: sin(0) und cos(0).
+
+> [!success]- Sofort-Kontrolle
+> PE(0) = [0, 1, 0, 1]: Sinus-Spalten sin(0) = 0, Kosinus-Spalten cos(0) = 1. Stelle 0 bekommt immer dasselbe Muster.
+
 Rechenbeispiel für pos = 1, d = 4, i = 0: Spalte 0 ist sin(1 / 10000⁰) = sin(1) = 0.841471, Spalte 1 ist cos(1) = 0.540302.
 
 Rechne genauso mit `math.sin` und `math.cos` bei d = 4: **K1** ist PE(3, 1), also pos = 3 und Spalte 1. **K2** ist PE(2, 2).
 
-> [!todo] ▶ Tu das: Wellen rechnen (4 Min)
-> K1 und K2 in `l34_position.py` ausrechnen. Achtung: Bei Spalte 2 ist i = 1.
+> [!todo] ▶ Tu das: Wellen rechnen (3 Min)
+> K1 und K2 in `l34_position.py` ausrechnen und sofort im Prüfstand prüfen. Achtung: Bei Spalte 2 ist i = 1.
 
 ## Bild
 ```bild
@@ -58,7 +70,7 @@ a[None].shape              # neue Achse vorn: (4, 4) wird (1, 4, 4)
 np.abs(a - b).max()        # größter Unterschied
 ```
 
-> [!todo] ▶ Tu das: Kaputt machen (6 Min)
+> [!todo] ▶ Tu das: Kaputt machen (7 Min)
 > Daten in `l34_position.py`, genau in dieser Reihenfolge:
 > 1. `rng = np.random.default_rng(1)`
 > 2. `E = rng.normal(0, 1, (10, 4))`
@@ -67,6 +79,9 @@ np.abs(a - b).max()        # größter Unterschied
 > 5. Folgen `s1 = [3, 7, 1, 5]` und `s2 = [7, 3, 1, 5]`, h = 2
 >
 > Schick beide Folgen ohne Position durch `mha_vor`. **K3:** größter Unterschied der Ausgaben am letzten Zeichen. Dann mit `E[s] + Pos`: **K4**, dieselbe Messung.
+
+> [!interaktiv] schalter
+> So wirken die Positionen im fertigen Demo-GPT: einmal mit, einmal ohne. Auf der Website siehst du den Vergleich hier: http://127.0.0.1:1337/#/l/L34
 
 ## Hinweise
 
@@ -85,7 +100,7 @@ np.abs(a - b).max()        # größter Unterschied
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L34 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L34 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

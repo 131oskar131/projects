@@ -51,8 +51,11 @@ math.tanh(0.5)              # 0.46211…
 [1] + [0] * 3               # [1, 0, 0, 0]
 ```
 
-> [!todo] ▶ Tu das: Gedächtnis messen (6 Min)
-> Rechne K1 bis K4 und vergleiche mit deiner Vorhersage.
+> [!todo] ▶ Tu das: Gedächtnis messen, Teil 1 (2 Min)
+> Rechne K1 und prüf ihn sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Gedächtnis messen, Teil 2 (4 Min)
+> Rechne K2 bis K4 und vergleiche mit deiner Vorhersage.
 
 ## Hinweise
 
@@ -70,7 +73,7 @@ math.tanh(0.5)              # 0.46211…
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L47 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L47 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -81,7 +84,7 @@ math.tanh(0.5)              # 0.46211…
 | K4 | erster Schritt mit h < 0.01 | 18 | exakt |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. Nach 18 Schritten ist die 1 fast vergessen. Dein GPT schaut mit Attention 64 Zeichen weit direkt zurück, ohne dass etwas verblasst.
+> Ausgabe in den Prüfstand. Nach K4 Schritten ist die 1 fast vergessen. Dein GPT schaut mit Attention 64 Zeichen weit direkt zurück, ohne dass etwas verblasst.
 
 > [!bug]- Pannenhilfe
 > - **K2 ist 0.353724:** Das ist h_2. Python zählt ab 0, h_3 steht bei Index 2.

@@ -45,11 +45,14 @@ P(u | q) = (9 + 1) / (9 + 3) = 0.8333        P(a | q) = (0 + 1) / 12 = 0.0833
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > Wie groß ist P(q | q) im Rechenbeispiel? Ergeben alle drei zusammen 1?
 
+> [!success]- Sofort-Kontrolle
+> P(q | q) = (0 + 1) / 12 ≈ 0.0833. Zusammen: 10/12 + 1/12 + 1/12 = 12/12 = 1.
+
 ## Bild
 ```bild
           b →   a     h     u    …
  a ↓          [  51   431  2347  … ]
- c            [   0 12549    14  … ]   ◀ nach „c“ kommt fast immer „h“
+ c            [   0     ?    14  … ]   ◀ diese Zahl zählst du gleich selbst
  q            [   0     0    79  … ]   ◀ nach „q“ immer „u“
  Zeile normieren ──▶ Wahrscheinlichkeiten fürs nächste Zeichen
 ```
@@ -69,8 +72,11 @@ N = np.zeros((3, 3)); np.add.at(N, (np.array([0, 0]), np.array([1, 1])), 1)   # 
 np.unravel_index(5, (3, 3))                   # (1, 2): Zeile und Spalte der flachen Stelle 5
 ```
 
-> [!todo] ▶ Tu das: Bauen (10 Min)
-> Zähle, normiere, miss. Drucke K1 bis K6.
+> [!todo] ▶ Tu das: Bauen, Teil 1 (3 Min)
+> Zähle die Paare. Drucke K1 und K2 und prüf sie sofort im Prüfstand. Lag dein Tipp richtig?
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (7 Min)
+> Normiere und miss: K3 bis K6.
 
 > [!todo] ▶ Tu das: Schreiben lassen (3 Min)
 > Starte mit `"\n"`, zieh mit `rng = np.random.default_rng(0)` und `rng.choice(V, p=P[letztes])` 200 Zeichen. Klingt das nach Goethe?
@@ -92,7 +98,7 @@ np.unravel_index(5, (3, 3))                   # (1, 2): Zeile und Spalte der fla
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L27 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L27 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

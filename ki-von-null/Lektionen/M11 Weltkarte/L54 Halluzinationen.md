@@ -33,18 +33,27 @@ Ein Sprachmodell sagt das wahrscheinlichste nächste Token voraus, nicht das wah
  τ = 0.5: ?      τ = 1.0: ?      τ = 1.5: ?
 ```
 
+> [!todo] ▶ Tu das: Kopfrechnen (1 Min)
+> Dein GPT schreibt „Habe nun, ach! Philosophie und Hackerei“. Angenommen, nur „Hackerei“ fehlt im Wortschatz. Wie groß ist der Anteil erfundener Wörter?
+
+> [!success]- Sofort-Kontrolle
+> Die Wörter sind Habe, nun, ach, Philosophie, und, Hackerei. Eins von sechs ist erfunden, der Anteil ist 1/6 ≈ 0.167.
+
 ## Aufgabe
 `woerter` steht seit L53 in deiner `ki.py`. In `l54_halluzinationen.py`: Modell laden wie in L52, Wortschatz wie in L53. Erzeuge für jede Temperatur 2000 Zeichen nach einem Zeilenumbruch, ohne Top-k, jedes Mal mit einem frischen `np.random.default_rng(0)`. Zähle jedes Vorkommen, auch Wiederholungen.
 - **K1:** Anteil erfundener Wörter bei Temperatur 0.5. **K2:** bei 1.0. **K3:** bei 1.5.
 
 Syntax (nicht die Lösung):
 ```python
-for T in (0.5, 1.0, 1.5):          # eine Schleife über drei Temperaturen
+for tau in (0.5, 1.0, 1.5):        # eine Schleife über drei Temperaturen τ
 "Ach" not in {"Ach", "Gott"}       # False
 ```
 
-> [!todo] ▶ Tu das: Messen (8 Min)
-> Miss K1 bis K3. Druck für Temperatur 1.0 die ersten 10 erfundenen Wörter und lies sie laut.
+> [!todo] ▶ Tu das: Messen, Teil 1 (4 Min)
+> Erst nur Temperatur 1.0: Miss K2 und prüf ihn sofort im Prüfstand. Druck die ersten 10 erfundenen Wörter und lies sie laut.
+
+> [!todo] ▶ Tu das: Messen, Teil 2 (4 Min)
+> Jetzt die Schleife über alle drei Temperaturen: K1 bis K3. Stimmen deine drei Zahlen aus der Vorhersage?
 
 ## Hinweise
 
@@ -62,7 +71,7 @@ for T in (0.5, 1.0, 1.5):          # eine Schleife über drei Temperaturen
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L54 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L54 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -72,12 +81,12 @@ for T in (0.5, 1.0, 1.5):          # eine Schleife über drei Temperaturen
 | K3 | erfunden bei τ = 1.5 | 0.62 … 0.80 | Bereich |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. Je heißer, desto mehr erfindet dein GPT. Aber selbst bei Temperatur 0.5 ist etwa jedes vierte Wort erfunden. In der Referenz kamen bei T = 1.0 zum Beispiel „Trepcht“ und „stückwäckt“. Große Modelle erfinden ganze Fakten. Darum: Quellen nachschlagen und prüfen.
+> Ausgabe in den Prüfstand. Je heißer, desto mehr erfindet dein GPT. Aber selbst bei Temperatur 0.5 ist etwa jedes vierte Wort erfunden. In der Referenz kamen bei τ = 1.0 zum Beispiel „Trepcht“ und „stückwäckt“. Große Modelle erfinden ganze Fakten. Darum: Quellen nachschlagen und prüfen.
 
 > [!bug]- Pannenhilfe
 > - **K2 ist etwa 0.99:** Dein Wortschatz ist `set(text)`, also eine Menge von Zeichen. Nimm die Menge der Wörter.
 > - **K2 ist etwa 0.59:** Du zählst jedes Wort nur einmal, etwa über `set(w)`. Zähle alle Vorkommen.
-> - **K1, K2 und K3 sind gleich:** Du gibst T nicht an `generiere` weiter. Dann rechnet es immer mit 1.0.
+> - **K1, K2 und K3 sind gleich:** Du gibst τ nicht an `generiere` weiter. Dann rechnet es immer mit 1.0.
 > - **Alle drei sind 0.0:** Dein Wortschatz kommt aus dem erzeugten Text statt aus dem Trainingstext.
 
 > [!nebenquest]- Nebenquest: Erfunden oder nur unbekannt?

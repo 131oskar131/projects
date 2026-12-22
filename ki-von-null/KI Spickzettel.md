@@ -50,6 +50,11 @@ Gleicher Seed und gleiche Reihenfolge der Züge geben dieselben Zahlen. Jeder zu
 ## Python
 | Was | Syntax |
 |---|---|
+| Variable, Liste | `n = 3`, `zahlen = [3, 1, 4]`, `zahlen[0]`, `len(zahlen)` |
+| Bedingung | `if x > 0:` … `elif x == 0:` … `else:` |
+| Schleife | `for x in zahlen:`, `for i in range(5):` (0 bis 4) |
+| Funktion | `def mittel(liste, n=1):` … `return wert` |
+| Dictionary | `d = {"a": 1}`, `d["b"] = 2`, `for k, v in d.items():` |
 | Kontrollzeile drucken | `print("K1", wert)` |
 | Runden | `round(x, 4)`, `"%.4e" % x` |
 | Schleife mit Index | `for i, x in enumerate(liste):` |
@@ -81,12 +86,19 @@ Gleicher Seed und gleiche Reihenfolge der Züge geben dieselben Zahlen. Jeder zu
 | ∂L/∂w, ∇L | partielle Ableitung nach einem Regler, Gradient = alle partiellen Ableitungen | [[L08 Gradient]] |
 | ln | natürlicher Logarithmus, in NumPy `np.log` | [[B2 Gradienten-Jagd]] |
 | ⊙ | Eintrag mal Eintrag, in NumPy `a * b` | [[L20 ReLU und Netz]] |
-| ᵀ | transponiert, in NumPy `a.T` oder `np.swapaxes(a, -1, -2)` | [[L04 Matrizen]] |
+| ᵀ | transponiert: Zeilen werden Spalten, Xᵀ[j, i] = X[i, j]. In NumPy `a.T` oder `np.swapaxes(a, -1, -2)`. Regeln: (A·B)ᵀ = Bᵀ·Aᵀ, (Aᵀ)ᵀ = A | [[L16 Das Neuron lernt]] |
 | δᵢⱼ | 1 für i = j, sonst 0 | [[L31 Attention rückwärts]] |
 | N(0, 1) | Normalverteilung mit Mittelwert 0 und Streuung 1, in NumPy `rng.normal(0, 1, form)` | [[L23 Initialisierung]] |
-| P(b \| a) | Wahrscheinlichkeit für b, wenn a schon feststeht | [[L27 Bigramm]] |
+| P(b \| a) | „P von b, wenn a davorsteht“, Schule: P_a(b) | [[L09 Wahrscheinlichkeit]] |
 | T | Kontextlänge, bei dir 64 Zeichen | [[L29 Mehr Kontext]] |
-| τ (tau) | Temperatur beim Erzeugen | [[L40 Temperatur]] |
+| τ (tau) | Temperatur beim Erzeugen | [[L17 Softmax]] |
+| E[x²], Var | Erwartungswert (praktisch der Mittelwert), Varianz Var(X) = E[X²] − E[X]². Schule: E(X), V(X) | [[L23 Initialisierung]] |
+| Streuung | Standardabweichung, √Var | [[L23 Initialisierung]] |
+| σ | zwei Bedeutungen: Sigmoid σ(z) (L07) und Streuung, σ² = Varianz (L35) | [[L07 Kettenregel]] |
+| ε | eine kleine Zahl, je nach Ort: 1e-8 in Adam (L24), 1e-5 in LayerNorm (L35), Rauschen (L48), Angriffsstärke (L56) | [[L24 Adam]] |
+| h | Schrittweite beim Ableiten (L06), Funktionsname h(x) (L07), Anzahl der Köpfe (L32) | [[L06 Ableitung]] |
+| [k = y], δᵢⱼ | 1, wenn beides gleich ist, sonst 0. [k = y] in L18 und δᵢⱼ in L31 meinen dasselbe | [[L18 Kreuzentropie]] |
+| Zählweise | Arrays und Code zählen ab 0: x₀ = x[0]. Schreibt eine Formel w₁, w₂, ist im Code w[0], w[1] gemeint | [[L02 Arrays]] |
 
 ## Formeln
 | Was | Formel | Lektion |
@@ -99,10 +111,10 @@ Gleicher Seed und gleiche Reihenfolge der Züge geben dieselben Zahlen. Jeder zu
 | Kreuzentropie | L = −Mittelwert von ln pᵧ | [[L18 Kreuzentropie]] |
 | Lineare Schicht | out = x · W + b | [[L19 Lineare Schicht]] |
 | ReLU | max(0, x) | [[L20 ReLU und Netz]] |
-| He-Start | W ~ Normal(0, 1) · √(2 / din) | [[B5 Gradienten-Prüfstand]] |
+| He-Start | W = Zufallszahl aus N(0, 1) · √(2 / din) | [[L23 Initialisierung]] |
 | Perplexität | e^Verlust | [[L27 Bigramm]] |
 | Attention | softmax(Q · Kᵀ / √d, mit Maske) · V | [[L30 Attention]] |
-| LayerNorm | γ · (x − μ) / √(σ² + ε) + β | [[L35 LayerNorm]] |
+| LayerNorm | γ ⊙ (x − μ) / √(σ² + ε) + β | [[L35 LayerNorm]] |
 | Temperatur | softmax(logits / τ), τ = Temperatur | [[L40 Temperatur]] |
 | Rechenaufwand | C ≈ 6 · N · D | [[L50 GPUs]] |
 | Chinchilla | D ≈ 20 · N | [[L51 Skalierung]] |

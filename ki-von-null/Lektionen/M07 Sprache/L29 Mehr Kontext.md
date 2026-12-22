@@ -21,20 +21,20 @@ weiter: B7
 > Nur rechnen, nichts zählen: K1 und K4.
 
 ## Wozu?
-Je mehr ein Modell vom Vortext sieht, desto besser rät es. Nach „Gretch“ ist das nächste Zeichen fast sicher ein „e“, nach „h“ allein nicht. Aber jedes Zeichen Kontext mehr vervielfacht die Tabelle.
+Je mehr Vortext ein Modell sieht, desto besser rät es: Nach „Gretch“ kommt fast sicher „e“, nach „h“ allein nicht. Aber jedes Zeichen Kontext mehr vervielfacht die Tabelle.
 
 ## Formel
 ```formel
 Trigramm:  P(c | a, b) = ( N[a, b, c] + 1 ) / ( Σ_x N[a, b, x] + V )
 k Zeichen Kontext:  V^(k+1) Einträge = 10^e,  e = (k + 1) · log₁₀(V)
-Stellen: ⌊e⌋ + 1        (10² = 100: e = 2, 3 Stellen)
+Stellen: ⌊e⌋ + 1        ⌊e⌋ = e abgerundet        (10² = 100: e = 2, 3 Stellen)
 ```
 Rechenbeispiel mit V = 10 Zeichen:
 ```formel
 k = 1:  10² = 100 Einträge       k = 2:  10³ = 1000       k = 5:  10⁶ = eine Million
 ```
 
-> [!vorhersage] Vorhersage (2 Min)
+> [!vorhersage] Vorhersage (1 Min)
 > Dein Mini-GPT schaut später auf 64 Zeichen. Wie viele Stellen hätte die Anzahl der Einträge einer Zähltabelle für 64 Zeichen Kontext bei V = 72? Erst schätzen.
 
 ## Bild
@@ -47,7 +47,7 @@ k = 1:  10² = 100 Einträge       k = 2:  10³ = 1000       k = 5:  10⁶ = ein
 ```
 
 > [!todo] ▶ Tu das: Nachrechnen (1 Min)
-> Prüf eine Zeile des Bildes in Python, zum Beispiel `72 ** 4`.
+> Prüf eine Zeile des Bildes in Python, zum Beispiel `72 ** 4`. Erwartet: `26873856`, wie im Bild.
 
 ## Aufgabe
 In `l29_kontext.py` mit Training und Validierung als Nummern-Arrays aus L26:
@@ -63,8 +63,11 @@ N3 = np.zeros((V, V, V))                      # 373 248 Einträge, etwa 3 MB
 np.add.at(N3, (d[:-2], d[1:-1], d[2:]), 1)    # alle Dreier auf einmal zählen
 ```
 
-> [!todo] ▶ Tu das: Zählen (8 Min)
-> Drucke K1 bis K5. Vergleiche K3 mit dem Bigramm aus L27 (2.4234).
+> [!todo] ▶ Tu das: Rechnen (2 Min)
+> Erst die zwei Rechnungen ohne Zählen: K1 und K4. Prüf sie sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Zählen (7 Min)
+> Drucke K2, K3 und K5. Vergleiche K3 mit dem Bigramm aus L27 (2.4234).
 
 > [!todo] ▶ Tu das: Kaputt machen (2 Min)
 > Rechne K3 noch einmal ohne das +1. Was kommt heraus, und warum? Tipp: K5.
@@ -86,7 +89,7 @@ np.add.at(N3, (d[:-2], d[1:-1], d[2:]), 1)    # alle Dreier auf einmal zählen
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L29 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L29 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -101,7 +104,7 @@ np.add.at(N3, (d[:-2], d[1:-1], d[2:]), 1)    # alle Dreier auf einmal zählen
 > Ausgabe in den Prüfstand. Das Trigramm schlägt das Bigramm deutlich. Aber 97 % seiner Tabelle sind leer, und für 64 Zeichen Kontext hätte schon die Anzahl der Einträge 121 Stellen.
 
 > [!bug]- Pannenhilfe
-> - **K3 ist `inf`:** Das +1 fehlt, siehe „Kaputt machen“. 1,2 % der Validierungs-Dreier hat das Training nie gesehen.
+> - **K3 ist `nan` oder `inf`, dazu Warnungen wie `divide by zero`:** Das +1 fehlt, siehe „Kaputt machen“. 1,2 % der Validierungs-Dreier hat das Training nie gesehen. Ihr P ist 0, und ln 0 ist −∞. Kam schon der Kontext aus zwei Zeichen nie vor, rechnet NumPy 0/0 und gibt `nan`, „keine Zahl“.
 > - **K2 ist 0:** Du hast vor dem Zählen schon +1 gerechnet. K2 misst die rohe Zähltabelle.
 > - **Der Mac wird langsam:** Du hast versucht, eine 4-Gramm-Tabelle oder größer anzulegen. Abbrechen mit Ctrl + C.
 

@@ -42,8 +42,11 @@ Syntax (nicht die Lösung):
 kopie = {k: v.copy() for k, v in p.items()}    # echte Kopie, das Original bleibt unverändert
 ```
 
-> [!todo] ▶ Tu das: Messen (6 Min)
-> Miss K1 und den Faust-Verlust auf deiner Validierung vorher.
+> [!todo] ▶ Tu das: Messen, Teil 1 (3 Min)
+> Lade dein Modell, miss K1 und prüf ihn sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Messen, Teil 2 (3 Min)
+> Miss den Faust-Verlust auf deiner Validierung vorher. Den brauchst du für K4.
 
 Feintuning: eine Kopie der Parameter, `rng = np.random.default_rng(0)`, Adam mit lr = 0.001, 300 Schritte mit je 32 Fenstern aus `ttr`, h = 4, wie in L39.
 - **K2:** Tell-Verlust nachher. **K3:** K1 − K2.
@@ -69,7 +72,7 @@ Feintuning: eine Kopie der Parameter, `rng = np.random.default_rng(0)`, Adam mit
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L52 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L52 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

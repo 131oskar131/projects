@@ -21,19 +21,37 @@ function sechseck(cx, cy, r) {
   return p.join(' ');
 }
 
-export function zeichneKarte(rahmen, module, status, aktuelleId) {
+// schmal = halbes Fenster: Module untereinander statt nebeneinander, größere Schrift
+export function zeichneKarte(rahmen, module, status, aktuelleId, schmal = false) {
   rahmen.innerHTML = '';
-  const breite = 1360, dy = 46, oben = 54, rand = 64;
   const maxN = Math.max(...module.map(m => m.lektionen.length));
-  const hoehe = oben + maxN * dy + 24;
-  const svg = el('svg', { viewBox: `0 0 ${breite} ${hoehe}`, class: 'karte', role: 'img', 'aria-label': 'Level-Karte aller Lektionen' }, rahmen);
-  const schritt = (breite - 2 * rand) / Math.max(1, module.length - 1);
   const pos = new Map();
-  module.forEach((m, i) => {
-    const x = rand + i * schritt;
-    const y0 = oben + (maxN - m.lektionen.length) * dy / 2 + dy / 2;
-    m.lektionen.forEach((l, j) => pos.set(l.id, { x, y: y0 + j * dy, spalte: i }));
-  });
+  const titel = [];
+  let breite, hoehe;
+  if (!schmal) {
+    breite = 1360;
+    const dy = 46, oben = 54, rand = 64;
+    hoehe = oben + maxN * dy + 24;
+    const schritt = (breite - 2 * rand) / Math.max(1, module.length - 1);
+    module.forEach((m, i) => {
+      const x = rand + i * schritt;
+      const y0 = oben + (maxN - m.lektionen.length) * dy / 2 + dy / 2;
+      m.lektionen.forEach((l, j) => pos.set(l.id, { x, y: y0 + j * dy, spalte: i }));
+      titel.push({ x, y: 22, anker: 'middle', zeilen: ['M' + m.nr, m.name] });
+    });
+  } else {
+    breite = 720;
+    const zeile = 92, oben = 8, rand = 44;
+    const dx = (breite - 2 * rand) / Math.max(1, maxN - 1);
+    hoehe = oben + module.length * zeile + 8;
+    module.forEach((m, i) => {
+      const y = oben + i * zeile + 62;
+      const x0 = rand + (maxN - m.lektionen.length) * dx / 2;
+      m.lektionen.forEach((l, j) => pos.set(l.id, { x: x0 + j * dx, y, spalte: i }));
+      titel.push({ x: 16, y: y - 32, anker: 'start', zeilen: ['M' + m.nr + ' ' + m.name] });
+    });
+  }
+  const svg = el('svg', { viewBox: `0 0 ${breite} ${hoehe}`, class: 'karte' + (schmal ? ' schmal' : ''), role: 'img', 'aria-label': 'Level-Karte aller Lektionen' }, rahmen);
 
   // 1) feines Netz zwischen benachbarten Schichten
   const netz = el('g', { 'aria-hidden': 'true' }, svg);
@@ -52,7 +70,10 @@ export function zeichneKarte(rahmen, module, status, aktuelleId) {
     const p = pos.get(reihe[k].id), q = pos.get(reihe[k + 1].id);
     let d;
     if (p.spalte === q.spalte) d = `M${p.x},${p.y} L${q.x},${q.y}`;
-    else {
+    else if (schmal) {
+      const my = (p.y + q.y) / 2;
+      d = `M${p.x},${p.y} C${p.x},${my} ${q.x},${my} ${q.x},${q.y}`;
+    } else {
       const mx = (p.x + q.x) / 2;
       d = `M${p.x},${p.y} C${mx},${p.y} ${mx},${q.y} ${q.x},${q.y}`;
     }
@@ -63,12 +84,12 @@ export function zeichneKarte(rahmen, module, status, aktuelleId) {
 
   // 3) Modul-Titel
   module.forEach((m, i) => {
-    const x = rand + i * schritt;
     const aktiv = m.lektionen.some(l => l.id === aktuelleId);
-    const t = el('text', { x, y: 22, 'text-anchor': 'middle', class: 'modul-titel' + (aktiv ? ' aktiv' : '') }, svg);
-    t.textContent = 'M' + m.nr;
-    const t2 = el('text', { x, y: 36, 'text-anchor': 'middle', class: 'modul-titel' + (aktiv ? ' aktiv' : '') }, svg);
-    t2.textContent = m.name;
+    const tp = titel[i];
+    tp.zeilen.forEach((z, k) => {
+      const t = el('text', { x: tp.x, y: tp.y + k * 14, 'text-anchor': tp.anker, class: 'modul-titel' + (aktiv ? ' aktiv' : '') }, svg);
+      t.textContent = z;
+    });
   });
 
   // 4) Knoten
@@ -113,6 +134,6 @@ export function modulListe(module, status, aktuelleId) {
     m.lektionen.map(l => {
       const st = status(l.id);
       const kl = ['chip', l.art === 'boss' ? 'boss' : '', st, l.id === aktuelleId ? 'id jetzt' : ''].filter(Boolean).join(' ');
-      return `<a class="${kl}" href="#/l/${l.id}" aria-label="${esc(l.id + ' ' + l.titel + (STATUS_TEXT[st] || '') + (l.id === aktuelleId ? ', du bist hier' : ''))}">${esc(l.id)}</a>`;
+      return `<a class="${kl}" href="#/l/${l.id}" aria-label="${esc(l.id + ' ' + l.titel + (STATUS_TEXT[st] || '') + (l.id === aktuelleId ? ', du bist hier' : ''))}">${esc(l.id)} <span class="chip-titel">${esc(l.titel || '')}</span></a>`;
     }).join('') + '</div></section>').join('') + '</div>';
 }

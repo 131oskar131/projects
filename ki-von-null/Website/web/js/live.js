@@ -24,7 +24,7 @@ export function starteLive({ beiKurs, beiModell, meldung }) {
       } else if (d.art === 'kurs') {
         beiKurs(d.datei);
       } else if (d.art === 'modell') {
-        beiModell(d.datei);
+        beiModell(d.datei, d);
         window.dispatchEvent(new CustomEvent('modell-geaendert', { detail: d }));
       }
     });

@@ -37,6 +37,9 @@ ReLU([−1, 0.5, 2]) = [0, 0.5, 2]        mit dout = [3, 3, 3]:  dx = [0, 3, 3]
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > ReLU von (−2, 3)? Und dx, wenn dout = (5, 5) ist?
 
+> [!success]- Sofort-Kontrolle
+> ReLU(−2, 3) = (0, 3). dx = (0, 5): Wo ReLU 0 gemacht hat, kommt kein Gradient durch, sonst geht dout unverändert weiter.
+
 ## Bild
 ```bild
  vorwärts:   x ─▶ Linear 1 ─▶ ReLU ─▶ Linear 2 ─▶ kreuzentropie ─▶ L
@@ -53,7 +56,7 @@ P = {"W1": np.array([[0.1, -0.2, 0.3], [0.4, 0.5, -0.6]]), "b1": np.array([0.0, 
 ```
 
 > [!vorhersage] Vorhersage (3 Min)
-> Rechne für Beispiel 0, also x = (1, −1), die drei Werte von x·W1 + b1 im Kopf. Wie viele davon setzt ReLU auf 0? Das ist K5.
+> Rechne für Beispiel 0, also x = (1, −1), die drei Werte von x·W1 + b1 im Kopf. Wie viele davon setzt ReLU auf 0? Das ist K5. Trag ihn gleich in den Prüfstand ein.
 
 Schreib in deine `ki.py`:
 - `relu_vor(x)`: gibt `(out, cache)` zurück, `relu_rueck(dout, cache)`: gibt dx zurück.
@@ -82,7 +85,7 @@ Kontrollen: **K1** Verlust, **K2** `dW1[0, 0]`, **K3** `dW2[2, 0]`, **K4** `db1[
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L20 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L20 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

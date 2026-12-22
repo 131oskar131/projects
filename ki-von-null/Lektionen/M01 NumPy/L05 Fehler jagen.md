@@ -31,7 +31,7 @@ Die gemeinsten KI-Fehler stürzen nicht ab. Sie rechnen still falsch weiter, und
 ```
 
 > [!todo] ▶ Tu das: Fall 1 (4 Min)
-> In `l05_fehler.py`: `x = np.arange(6).reshape(2, 3)` und `w = np.ones(2)`. Rechne `x @ w` und lies die Meldung. Repariere w so, dass es zu x passt (nur w ändern). **K1** ist die Summe von `x @ w`.
+> In `l05_fehler.py`: `x = np.arange(6).reshape(2, 3)` und `w = np.ones(2)`. Rechne `x @ w` und lies die Meldung. Repariere w so, dass es zu x passt (nur w ändern). **K1** ist die Summe von `x @ w`. Trag ihn sofort in den Prüfstand ein.
 
 ## Aufgabe
 Löse alle drei Fälle im selben Programm.
@@ -63,7 +63,7 @@ a.dtype                   # zeigt den Datentyp
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L05 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L05 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

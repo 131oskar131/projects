@@ -29,17 +29,20 @@ Im nächsten Modul trainierst du dieses Netz auf 50 000 Bildern. Ein Fehler in d
  Prüfstand: 4 echte Bilder aus mnist.npz, alles in float64
 ```
 
-> [!vorhersage] Vorhersage (2 Min)
+> [!vorhersage] Vorhersage (1 Min)
 > Mit winzigen Startgewichten sind alle 10 Logits fast 0. Welchen Verlust erwartest du? (L18 kennt die Antwort.)
+
+> [!todo] ▶ Tu das: Erstes Grün (3 Min)
+> In `b5_pruefstand.py`: Nimm die ersten 4 Trainingsbilder als `float64`, also `X4 = Xtr[:4].astype(np.float64); y4 = ytr[:4]`. Bau die winzigen Startwerte von Hand: `rng = np.random.default_rng(0)`, erst W1 (784 × 16), dann W2 (16 × 10) als `rng.normal(0, 1, Form) * 0.01`, b1 und b2 als Nullen. Miss den Verlust mit deinem `mlp_verlust`. Das ist K1. Prüf ihn sofort im Prüfstand. Stimmt deine Vorhersage?
 
 ## Aufgabe
 Schreib in deine `ki.py` die Funktion `mlp_init(rng, groessen)`. Für `groessen = [784, 16, 10]` legt sie W1, b1, W2, b2 an: jedes W als `rng.normal(0, 1, (din, daus)) * math.sqrt(2 / din)`, jedes b als Nullen. Warum genau dieser Faktor, klärt L23.
 
-> [!todo] ▶ Tu das: Startwerte (5 Min)
-> Schreib `mlp_init`. Test: `mlp_init(np.random.default_rng(0), [784, 16, 10])["W2"].shape` muss `(16, 10)` sein. K1 (Liste darunter) braucht `mlp_init` noch nicht: Du kannst ihn schon vorher messen und prüfen.
+> [!todo] ▶ Tu das: Startwerte (3 Min)
+> Schreib `mlp_init`. Test: `mlp_init(np.random.default_rng(0), [784, 16, 10])["W2"].shape` muss `(16, 10)` sein.
 
 In `b5_pruefstand.py`, mit den ersten 4 Trainingsbildern als `float64` und ihren Labels:
-- **K1:** Verlust mit winzigen Startwerten: `rng = np.random.default_rng(0)`, erst W1, dann W2 als `rng.normal(0, 1, Form) * 0.01`, b als Nullen.
+- **K1:** Verlust mit winzigen Startwerten, wie im Kasten „Erstes Grün“.
 - **K2:** `grad_check` für das Netz aus `mlp_init(np.random.default_rng(0), [784, 16, 10])`.
 - **K3:** Anzahl aller Parameter (alle Einträge aller vier Arrays).
 
@@ -72,7 +75,7 @@ sum(v.size for v in P.values())          # zählt alle Einträge
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B5 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für B5 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -85,7 +88,7 @@ sum(v.size for v in P.values())          # zählt alle Einträge
 > Ausgabe in den Prüfstand. Alles grün? Dann ist dein Netz bereit für 50 000 Bilder. Boss besiegt.
 
 > [!bug]- Pannenhilfe
-> - **K2 ist 1.0:** Deine Daten oder Gewichte sind `float32`. Für den Check alles in `float64`.
+> - **K2 ist 1.0:** Deine Daten und Gewichte sind `float32`. Sind es nur die Gewichte, landet K2 bei etwa 1e-3. Mach die Gewichte `float64`, dann reicht es.
 > - **K2 liegt knapp über 1e-5, etwa 1e-5 bis 3e-5:** Du hast für K2 die winzigen 0.01-Startwerte genommen. Winzige Gradienten machen Rundungsrauschen relativ groß. K2 braucht `mlp_init`.
 > - **Der Check dauert Minuten:** Nimm nur 4 Bilder, nicht alle 50 000.
 

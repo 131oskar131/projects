@@ -40,7 +40,7 @@ Rechenbeispiel: ᾱ = 0.64 heißt √0.64 = 0.8 vom Bild und √0.36 = 0.6 vom R
 > Die Streuung bleibt bei jeder Rauschstärke gleich. Nur das Mischverhältnis ändert sich.
 
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
-> Wie viel vom Bild bleibt bei ᾱ = 0.5? Rechne √0.5. Das ist **K1**.
+> Wie viel vom Bild bleibt bei ᾱ = 0.5? Rechne √0.5. Das ist **K1**. Trag ihn sofort in den Prüfstand ein.
 
 ## Bild
 ```bild
@@ -78,7 +78,7 @@ np.corrcoef(a.ravel(), b.ravel())[0, 1]         # Korrelation zweier Bilder, −
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L48 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L48 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

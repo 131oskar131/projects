@@ -42,8 +42,11 @@ Rechenbeispiel mit ε = 0.1: Pixel 0.3 mit Gradient −2.5 wird 0.3 − 0.1 = 0.
 ## Aufgabe
 Erweitere in deiner `ki.py` die Funktion zu `mlp_verlust(p, X, y, mit_dx=False)`. Bisher wirfst du beim `linear_rueck` der ersten Schicht das erste Ergebnis mit `_` weg. Genau das ist dx, der Gradient nach dem Bild. Mit `mit_dx=True` gibt die Funktion `(verlust, g, dx)` zurück, sonst wie bisher `(verlust, g)`. So laufen deine alten Skripte weiter.
 
-> [!todo] ▶ Tu das: Erweitern (5 Min)
-> K1 (Liste darunter) braucht die Erweiterung noch nicht: Miss ihn zuerst und prüf ihn. Dann bau die Erweiterung. Prüf: dx hat dieselbe Form wie X.
+> [!todo] ▶ Tu das: Erstes Grün (2 Min)
+> K1 (Liste darunter) braucht die Erweiterung noch nicht: Miss ihn und prüf ihn sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Erweitern (3 Min)
+> Bau die Erweiterung. Prüf: dx hat dieselbe Form wie X.
 
 In `l56_sicherheit.py`: Lade dein Ziffern-Modell aus B6, nimm X = Xva[:1000] und y = yva[:1000]. Rechne dx einmal für diese Bilder.
 - **K1:** Genauigkeit auf X. **K2:** auf den Angriffsbildern mit ε = 0.05. **K3:** mit ε = 0.1.
@@ -73,7 +76,7 @@ np.clip(np.array([1.05, -0.1]), 0, 1)     # array([1., 0.])
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L56 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L56 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

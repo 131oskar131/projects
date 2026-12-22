@@ -7,7 +7,7 @@ modulname: Mini-GPT
 art: lektion
 aufgabe: vorhersagen
 minuten: 25
-kurzversion: K5
+kurzversion: K6, K5
 mathe: nein
 weiter: L40
 ---
@@ -18,13 +18,10 @@ weiter: L40
 > Dein GPT liest Faust, 1500 Schritte lang, in zwei bis drei Minuten. Danach schlägt es dein Bigramm deutlich. Am Ende speicherst du es als Datei.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur den Vorflug-Check unter „Aufgabe“ machen und K5 prüfen. Das Training startest du beim nächsten Mal.
+> Nur den Vorflug-Check unter „Aufgabe“ machen und K6 und K5 prüfen. Das Training startest du beim nächsten Mal.
 
 ## Wozu?
 Das Bigramm sieht ein Zeichen zurück, dein GPT bis zu 64. Damit kann es Wörter zu Ende schreiben, Zeilen umbrechen und Sprechernamen setzen. Lernen tut es wie dein Ziffernnetz: zufällige Stücke des Texts, Verlust, Gradient, Adam. Jeder Schritt nimmt 32 Fenster zu je 64 Zeichen, also über 2000 Vorhersagen auf einmal.
-
-> [!vorhersage] Vorhersage (1 Min)
-> Dein Bigramm hatte den Validierungsverlust 2.42. Wo landet dein GPT nach 1500 Schritten? Schreib eine Zahl auf.
 
 ## Bild
 ```bild
@@ -45,12 +42,16 @@ Das Bigramm sieht ein Zeichen zurück, dein GPT bis zu 64. Damit kann es Wörter
 > 2. `p = gpt_init(rng, 5, 4, 8, 1, std=0.3)`
 > 3. idx und ziel, jedes mit `rng.integers(0, 5, (2, 4))`, dazu h = 2
 >
+> **K6:** der Verlust des Zwergs, `gpt_verlust(p, idx, ziel, 1, 2)[0]`. Prüf ihn sofort.
 > **K5:** `grad_check` mit `f = lambda: gpt_verlust(p, idx, ziel, 1, 2)[0]`. Unter 1e-5? Dann darf dein GPT trainieren.
 
 Schreib in `l39_training.py` jetzt `val_verlust(p)`: alle Fenster der Validierung mit Start 0, 64, 128, …, solange Start + 65 ≤ `len(va)`. Das sind 772 Fenster. Rechne sie in Paketen zu 64 mit `gpt_vor` und `kreuzentropie` und bilde den Mittelwert über alle Fenster. Rückwärts brauchst du hier nicht.
 
 > [!todo] ▶ Tu das: Messlatte (5 Min)
 > Schreib `val_verlust` und teste es mit dem untrainierten GPT aus L38. Es kommt etwa 4.3 heraus.
+
+> [!vorhersage] Vorhersage (1 Min)
+> Dein Bigramm hatte den Validierungsverlust 2.42. Wo landet dein GPT nach 1500 Schritten? Schreib eine Zahl auf.
 
 Training:
 1. Start: `rng = np.random.default_rng(0)`, `p = gpt_init(rng, 72, 64, 64, 2)`, `st = adam_init(p)`
@@ -68,7 +69,7 @@ np.savez("../modelle/mini_gpt.npz", **p, vocab=np.array(zeichen),
 > [!todo] ▶ Tu das: Training starten (4 Min)
 > Starte im Terminal mit `time python3 l39_training.py`. Während es läuft: Bei Schritt 500 erscheint **K4**. Wie geht es weiter? Sag den Wert bei Schritt 1000 vorher.
 
-zsh zeigt am Ende `… total`, zum Beispiel `2:13.450 total`. Das sind 2 Minuten und 13 Sekunden, also 133 Sekunden.
+zsh zeigt am Ende `… total`, zum Beispiel `2:13.450 total`, also 133 Sekunden.
 - **K1:** Validierungsverlust nach 1500 Schritten. **K2:** 2.4234 minus K1. **K3:** Laufzeit in Sekunden.
 
 > [!interaktiv] textgen
@@ -92,7 +93,7 @@ zsh zeigt am Ende `… total`, zum Beispiel `2:13.450 total`. Das sind 2 Minuten
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L39 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L39 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -102,6 +103,7 @@ zsh zeigt am Ende `… total`, zum Beispiel `2:13.450 total`. Das sind 2 Minuten
 | K3 | Laufzeit in Sekunden | ≤ 300 | Grenze |
 | K4 | Validierungsverlust nach 500 Schritten | 1.90 … 2.10 | Bereich |
 | K5 | Gradientencheck Zwerg-GPT | ≤ 1e-5 | Grenze |
+| K6 | Verlust des Zwerg-GPT | 1.401035 | ± 0.000001 |
 
 > [!todo] ▶ Prüfen (1 Min)
 > Ausgabe in den Prüfstand. Trag deine drei Messwerte ins Bild ein. Prüf im Finder, ob `modelle/mini_gpt.npz` da ist, etwa 914 KB groß.

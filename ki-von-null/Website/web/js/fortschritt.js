@@ -21,6 +21,26 @@ function gueltig(d) {
   return !!d && typeof d === 'object' && d.version === 1 && !!d.lektionen && typeof d.lektionen === 'object';
 }
 
+// Einzelne Felder (Eingaben, Vorhersagen) tragen eigene Zeitstempel in eingabenT/vorhersagenT.
+// Hat der unterlegene Stand ein Feld neuer geändert, übernimmt der Gewinner genau dieses Feld.
+// So gehen Eingaben aus zwei Tabs, die fast gleichzeitig tippen, nicht verloren.
+export function mischeFelder(w, v) {
+  if (!w || !v || w === v) return;
+  for (const feld of ['eingaben', 'vorhersagen']) {
+    const tv = v[feld + 'T'] || {};
+    for (const [k, zeit] of Object.entries(tv)) {
+      const tw = w[feld + 'T'] || {};
+      if ((+zeit || 0) > (+tw[k] || 0)) {
+        w[feld] = w[feld] || {};
+        const wert = (v[feld] || {})[k];
+        if (wert === undefined) delete w[feld][k]; else w[feld][k] = wert;
+        w[feld + 'T'] = w[feld + 'T'] || {};
+        w[feld + 'T'][k] = zeit;
+      }
+    }
+  }
+}
+
 // Zwei Stände zusammenführen. Gewinner-Objekte werden nicht kopiert, damit Verweise gültig bleiben.
 export function zusammenfuehren(a, b) {
   if (!gueltig(a)) return gueltig(b) ? b : leer();
@@ -39,7 +59,11 @@ export function zusammenfuehren(a, b) {
     const x = a.lektionen[id], y = b.lektionen[id];
     const tx = x ? (x.t || 0) : -1, ty = y ? (y.t || 0) : -1;
     const w = tx >= ty ? x : y;
-    if (w && (w.t || 0) >= basis) erg.lektionen[id] = w;
+    if (w && (w.t || 0) >= basis) {
+      const v = w === x ? y : x;
+      if (v && (v.t || 0) >= basis) mischeFelder(w, v);
+      erg.lektionen[id] = w;
+    }
   }
   const la = a.letzte, lb = b.letzte;
   const l = !la ? lb : !lb ? la : ((lb.zeit || 0) > (la.zeit || 0) ? lb : la);

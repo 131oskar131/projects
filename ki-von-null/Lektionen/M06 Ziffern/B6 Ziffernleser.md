@@ -29,8 +29,11 @@ Die Testdaten sind der ehrliche Schlussstrich: Du schaust sie erst an, wenn du n
         ──▶ np.savez("../modelle/ziffern.npz", W1, b1, W2, b2 als float32) ──▶ Website lädt dein Modell
 ```
 
-> [!vorhersage] Vorhersage (2 Min)
-> W1 hat 784 × 128 Zahlen, jede `float32` braucht 4 Bytes. Dazu kommen die drei kleinen Arrays. Wie viele KB wird die Datei ungefähr?
+> [!todo] ▶ Tu das: Nachrechnen (1 Min)
+> Dein Netz hat die Schichten [784, 128, 10]. Wie viele Zahlen sind das, Gewichte und Biases zusammen?
+
+> [!success]- Sofort-Kontrolle
+> 784 · 128 + 128 + 128 · 10 + 10 = 101 770 Zahlen. Merk sie dir fürs Speichern.
 
 ## Aufgabe
 In `b6_ziffernleser.py`: `rng = np.random.default_rng(0)`, `mlp_init(rng, [784, 128, 10])`, dann `trainiere` mit Adam, lr = 0.001, 3 Epochen auf allen Trainingsbildern.
@@ -42,19 +45,25 @@ np.savez("../modelle/test.npz", **{"a": np.zeros(3, dtype=np.float32)})   # Name
 len(np.fromfile("../modelle/test.npz", dtype=np.uint8)) / 1000            # Größe in KB
 ```
 
-> [!todo] ▶ Tu das: Trainieren (8 Min)
-> Training starten (unter einer Minute), K1 und K3 drucken.
+> [!todo] ▶ Tu das: Trainieren (3 Min)
+> Skript schreiben, Training starten (unter einer Minute). Drucke K3, die Genauigkeit auf der Validierung, und prüf sie sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Test-Tresor öffnen (2 Min)
+> Erst jetzt: K1 auf den Testdaten drucken und prüfen. Liegt er nah an K3, hat dein Netz nicht nur auswendig gelernt.
+
+> [!vorhersage] Vorhersage (1 Min)
+> W1 hat 784 × 128 Zahlen, jede `float32` braucht 4 Bytes. Dazu kommen die drei kleinen Arrays. Wie viele KB wird die Datei ungefähr?
 
 Dann speichern: alle vier Arrays als `float32` unter genau den Namen `W1`, `b1`, `W2`, `b2` nach `../modelle/ziffern.npz`.
 - **K2:** Größe der Datei in KB (1 KB = 1000 Bytes).
 
-> [!todo] ▶ Tu das: Speichern (3 Min)
+> [!todo] ▶ Tu das: Speichern (4 Min)
 > Speichern, K2 drucken, Datei im Finder unter `KI von Null/modelle` anschauen.
 
 > [!interaktiv] ziffern
 > Auf der Website wählst du hier dein Modell „Mein Modell auf dem Mac: ziffern.npz“ und malst: http://127.0.0.1:1337/#/l/B6
 
-> [!todo] ▶ Tu das: Malen (3 Min)
+> [!todo] ▶ Tu das: Malen (4 Min)
 > Wähl im Widget dein eigenes Modell und male die Ziffern 0 bis 9. Wie viele erkennt es? Welche verwechselt es?
 
 ## Hinweise
@@ -75,7 +84,7 @@ Dann speichern: alle vier Arrays als `float32` unter genau den Namen `W1`, `b1`,
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B6 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für B6 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
@@ -90,7 +99,7 @@ Dann speichern: alle vier Arrays als `float32` unter genau den Namen `W1`, `b1`,
 > [!bug]- Pannenhilfe
 > - **K2 ist etwa 815:** Du hast `float64` gespeichert. `astype(np.float32)` vor dem Speichern.
 > - **Das Widget zeigt dein Modell nicht:** Die Datei muss in `KI von Null/modelle` liegen und „ziffer“ im Namen tragen. Läuft der Server (L00)?
-> - **Das Widget meldet „Keine Gewichte W1, b1, … gefunden“:** Die Namen in der Datei stimmen nicht. `list(np.load(pfad).keys())` zeigt sie.
+> - **Das Widget meldet „Keine Gewichte W1, b1, … gefunden“:** Die Namen in der Datei stimmen nicht. `list(np.load(pfad, allow_pickle=False).keys())` zeigt sie.
 > - **Gemalte Ziffern werden schlecht erkannt:** Male groß und mittig, mit dicker Linie. MNIST-Ziffern sind dick und zentriert.
 
 > [!nebenquest]- Nebenquest: Gegen die Demo

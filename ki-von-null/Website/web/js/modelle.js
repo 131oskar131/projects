@@ -28,14 +28,19 @@ export async function quellen(art) {
   const passt = n => (art === 'gpt' ? /gpt/i.test(n) : /ziffer|mlp|mnist/i.test(n));
   const q = [{ wert: art === 'gpt' ? 'demo:mini_gpt.npz' : 'demo:ziffern.npz', text: 'Demo-Modell (vom Kurs trainiert)' }];
   for (const m of liste.mac || []) if (passt(m.name)) q.push({ wert: 'mac:' + m.name, text: 'Mein Modell auf dem Mac: ' + m.name, info: m });
-  for (const m of liste.timecapsule || []) if (passt(m.name)) q.push({ wert: 'tc:' + m.name, text: 'Zweite Kopie (Time Capsule/Plan B): ' + m.name, info: m });
+  for (const m of liste.timecapsule || []) if (passt(m.name)) q.push({ wert: 'tc:' + m.name, text: 'Archiv-Kopie (Time Capsule/Plan B): ' + m.name, info: m });
   return q;
 }
 
 export async function lade(quelle, art, neu = false) {
   const schluessel = art + '|' + quelle;
   if (!neu && cache.has(schluessel)) return cache.get(schluessel);
-  const r = await fetch(url(quelle), { cache: 'no-store' });
+  let r;
+  try {
+    r = await fetch(url(quelle), { cache: 'no-store', signal: AbortSignal.timeout(20000) });
+  } catch (e) {
+    throw new Error(e.name === 'TimeoutError' ? 'Die Datei kam in 20 Sekunden nicht an. Antwortet die Time Capsule? Siehe KI Pannenhilfe.' : 'Server nicht erreichbar.');
+  }
   if (!r.ok) throw new Error((await r.text()) || ('HTTP ' + r.status));
   const puffer = await r.arrayBuffer();
   const { arrays, bytes } = await ladeNpz(puffer);

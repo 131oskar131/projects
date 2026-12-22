@@ -49,6 +49,7 @@ Hier kommt alles aus M1 zusammen: Arrays, Achsen, Matrixprodukt. Genau so sieht 
 > ports = np.array([21, 22, 23, 80, 443, 445, 3389, 8080])
 > risiko = np.array([3, 1, 5, 1, 0.5, 4, 4, 2])
 > ```
+> Druck `S.shape`. Erwartet: `(6, 8)`. Dann sind die Daten vollständig.
 
 ## Aufgabe
 - **K1:** Wie viele offene Ports insgesamt?
@@ -66,10 +67,10 @@ np.argsort(np.array([5, 1, 9]))      # array([1, 0, 2]): Reihenfolge aufsteigend
 np.argsort(-np.array([5, 1, 9]))     # absteigend
 ```
 
-> [!todo] ▶ Tu das: Kampf, Runde 1 (4 Min)
+> [!todo] ▶ Tu das: Kampf, Runde 1 (3 Min)
 > Rechne K1 und K2 und prüf sie sofort im Prüfstand.
 
-> [!todo] ▶ Tu das: Kampf, Runde 2 (11 Min)
+> [!todo] ▶ Tu das: Kampf, Runde 2 (12 Min)
 > Rechne K3 bis K6, dann das Ranking.
 
 ## Hinweise
@@ -90,7 +91,7 @@ np.argsort(-np.array([5, 1, 9]))     # absteigend
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für B1 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für B1 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

@@ -46,7 +46,10 @@ p = (0.25, 0.75)       L = −ln(0.75) = 0.287682
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > Wie groß ist L, wenn die richtige Klasse p = 1 bekommt? Und wenn sie p = 0.5 bekommt?
 
-> [!vorhersage] Vorhersage (2 Min)
+> [!success]- Sofort-Kontrolle
+> p = 1: L = −ln 1 = 0, kein Fehler. p = 0.5: L = −ln 0.5 ≈ 0.693. Je unsicherer die richtige Klasse, desto größer der Verlust.
+
+> [!vorhersage] Vorhersage (1 Min)
 > Ein Netz, das nichts weiß, gibt allen 10 Ziffern dieselbe Wahrscheinlichkeit. Wie groß ist sein Verlust? Und: Welches Vorzeichen hat ∂L/∂z bei der richtigen Klasse?
 
 ## Bild
@@ -60,7 +63,7 @@ p = (0.25, 0.75)       L = −ln(0.75) = 0.287682
 Schreib in deine `ki.py` die Funktion `kreuzentropie(logits, y)`. Sie gibt den mittleren Verlust und die Ableitung nach den Logits zurück.
 
 > [!todo] ▶ Tu das: Gerüst (2 Min)
-> Leg `l18_kreuz.py` an mit `logits = np.array([[2.0, 1.0, 0.1], [0.5, 2.5, 0.0]])` und `y = np.array([0, 2])`. Drucke `softmax(logits)`.
+> Leg `l18_kreuz.py` an mit `logits = np.array([[2.0, 1.0, 0.1], [0.5, 2.5, 0.0]])` und `y = np.array([0, 2])`. Drucke `softmax(logits)`. Erwartet in der ersten Zeile: `0.659001 0.242433 0.098566`, wie in L17.
 
 Dann:
 - **K1:** der Verlust. **K2:** Ableitung an der Stelle `[1, 2]`. **K3:** Ableitung an `[0, 1]`.
@@ -73,8 +76,11 @@ p[np.arange(2), np.array([1, 0])]       # array([0.9, 0.8]): pro Zeile die gewä
 d = p.copy(); d[0, 1] -= 1.0            # Kopie ändern, Original bleibt
 ```
 
-> [!todo] ▶ Tu das: Bauen (8 Min)
-> Schreib die Funktion, drucke K1 bis K4. Stimmen deine Vorhersagen?
+> [!todo] ▶ Tu das: Bauen, Teil 1 (3 Min)
+> Erst nur der Verlust: Drucke K1 und K4 und prüf sie sofort im Prüfstand. Stimmt deine Vorhersage?
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (6 Min)
+> Jetzt die Ableitung: K2 und K3. Stimmt dein Vorzeichen?
 
 ## Hinweise
 
@@ -94,7 +100,7 @@ d = p.copy(); d[0, 1] -= 1.0            # Kopie ändern, Original bleibt
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L18 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L18 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

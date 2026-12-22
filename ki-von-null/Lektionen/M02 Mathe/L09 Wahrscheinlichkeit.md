@@ -31,6 +31,7 @@ Ein Sprachmodell sagt nie „das nächste Zeichen ist n“. Es sagt: „n mit 80
 P(c)      = Anzahl(c) / Anzahl aller Zeichen               alle P zusammen = 1
 P(b | a)  = Anzahl(a direkt gefolgt von b) / Anzahl(a mit Nachfolger)
 ```
+Lies P(b | a) als „P von b, wenn a davorsteht“. In der Schule heißt das P_a(b).
 Rechenbeispiel mit dem Wort `"hallo"` (5 Zeichen):
 ```formel
 P(l) = 2/5 = 0.4        P(h) = P(a) = P(o) = 1/5 = 0.2        Summe = 1.0
@@ -39,6 +40,9 @@ Nach l folgt einmal l und einmal o:   P(l | l) = 1/2 = 0.5
 
 > [!todo] ▶ Tu das: Kopfrechnen (2 Min)
 > Im Wort `"otto"`: Wie groß ist P(t)? Und P(o | t)?
+
+> [!success]- Sofort-Kontrolle
+> P(t) = 2/4 = 0.5. Beide t haben einen Nachfolger, das erste ein t, das zweite ein o. Also P(o | t) = 1/2 = 0.5.
 
 ## Bild
 ```bild
@@ -62,8 +66,11 @@ sorted(set("banane"))                    # ['a', 'b', 'e', 'n']
 np.random.default_rng(0).choice(3, size=5, p=[0.5, 0.3, 0.2])
 ```
 
-> [!todo] ▶ Tu das: Bauen (10 Min)
-> Rechne K1 bis K4. Für K4 erzeugst du einmal `rng = np.random.default_rng(0)` und ziehst dann Nummern.
+> [!todo] ▶ Tu das: Bauen, Teil 1 (3 Min)
+> Zähl im Text und rechne K1. Drucke ihn und prüf ihn sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (7 Min)
+> Rechne K2 bis K4. Für K4 erzeugst du einmal `rng = np.random.default_rng(0)` und ziehst dann Nummern.
 
 ## Hinweise
 
@@ -84,7 +91,7 @@ np.random.default_rng(0).choice(3, size=5, p=[0.5, 0.3, 0.2])
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L09 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L09 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

@@ -16,7 +16,9 @@ case $code in
   0) read -r -p "Server gestoppt. Enter drücken zum Schließen." ;;
   3) echo "Der Kurs-Server läuft schon in einem anderen Fenster. Der Browser ist offen."
      read -r -p "Dieses Fenster kannst du schließen. Enter drücken." ;;
-  1) echo "Der Server konnte nicht starten. Lies die Meldung oben und in der Notiz 'KI Pannenhilfe' den Abschnitt 'Port 1337 belegt'."
+  4) echo "Der Server konnte nicht starten. Lies in der Notiz 'KI Pannenhilfe' den Abschnitt 'Port 1337 belegt'."
+     read -r -p "Enter drücken zum Schließen." ;;
+  5) echo "Ein Kurs-Server aus einem anderen Ordner läuft noch. Schließ sein Terminal-Fenster und starte dann neu."
      read -r -p "Enter drücken zum Schließen." ;;
   *) echo "Der Server wurde mit Fehler $code beendet. Lies die Meldung oben und die Notiz 'KI Pannenhilfe'."
      read -r -p "Enter drücken zum Schließen." ;;

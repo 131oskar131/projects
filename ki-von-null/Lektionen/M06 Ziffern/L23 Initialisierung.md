@@ -28,6 +28,10 @@ Sind alle Startwerte gleich, lernen alle Neuronen dasselbe. Sind sie zu groß, e
 He:  W = Zufallszahl aus N(0, 1) · √(2 / din)        N(0, 1): Mittelwert 0, Streuung 1,  din = Eingänge,  b = 0
 Grund: Var(z) ≈ din · Var(w) · E[x²], und ReLU halbiert. Mit Var(w) = 2/din bleibt Var(z) konstant.
 ```
+
+> [!warum]- E, Var und Streuung
+> E[x²] ist der Erwartungswert von x², praktisch der Mittelwert (Schule: E(X)). Var(X) = E[X²] − E[X]² ist die Varianz (Schule: V(X)). Streuung heißt Standardabweichung: √Var.
+
 Rechenbeispiel:
 ```formel
 Schicht 1:  din = 784  ->  √(2/784) = 0.0505        Schicht 2:  din = 128  ->  √(2/128) = 0.125
@@ -44,7 +48,10 @@ Schicht 1:  din = 784  ->  √(2/784) = 0.0505        Schicht 2:  din = 128  -> 
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)
 > Welchen Faktor bekommt eine Schicht mit nur 2 Eingängen? Und eine mit 200?
 
-> [!vorhersage] Vorhersage (2 Min)
+> [!success]- Sofort-Kontrolle
+> √(2/2) = 1 und √(2/200) = √0.01 = 0.1. Viele Eingänge, kleine Startgewichte: So bleibt die Summe gleich groß.
+
+> [!vorhersage] Vorhersage (1 Min)
 > Alle Gewichte 0. Was gibt die versteckte Schicht aus? Welchen Gradienten bekommt dann W1? Lernt das Netz überhaupt?
 
 ## Bild
@@ -67,8 +74,11 @@ def f(a, art="he"): return a * (2 if art == "he" else 1)
 f(3), f(3, art="null")          # (6, 3)
 ```
 
-> [!todo] ▶ Tu das: Kaputt machen (10 Min)
-> Erweitere `mlp_init`. Lass zuerst den Lauf „null“ laufen, drucke K1 und prüf ihn sofort. Dann „gross“ und „he“ für K2 und K3.
+> [!todo] ▶ Tu das: Kaputt machen, Teil 1 (4 Min)
+> Erweitere `mlp_init`. Lass den Lauf „null“ laufen, drucke K1 und prüf ihn sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Kaputt machen, Teil 2 (7 Min)
+> Jetzt „gross“ und „he“ für K2 und K3.
 
 ## Hinweise
 
@@ -88,7 +98,7 @@ f(3), f(3, art="null")          # (6, 3)
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L23 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L23 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

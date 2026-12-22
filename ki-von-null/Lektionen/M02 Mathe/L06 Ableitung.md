@@ -64,8 +64,11 @@ g = lambda x: x * x      # dasselbe, kurz geschrieben
 print(g(3))              # 9
 ```
 
-> [!todo] ▶ Tu das: Bauen (8 Min)
-> `ki.py` beginnt mit `import numpy as np` und `import math`. Dein Testprogramm beginnt mit `from ki import *`. Dann `num_ableitung` und die vier Tests. Prüf K1 gleich nach dem ersten Test.
+> [!todo] ▶ Tu das: Bauen, Teil 1 (3 Min)
+> `ki.py` beginnt mit `import numpy as np` und `import math`. Dein Testprogramm beginnt mit `from ki import *`. Schreib `num_ableitung` und den ersten Test. Drucke K1 und prüf ihn sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (5 Min)
+> Die drei anderen Tests: K2 bis K4.
 
 ## Hinweise
 
@@ -84,7 +87,7 @@ print(g(3))              # 9
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L06 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L06 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |

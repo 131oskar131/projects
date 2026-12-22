@@ -15,7 +15,7 @@ weiter: B10
 # L45 Time Capsule
 
 > [!info] Mission
-> Dein Modell bekommt ein Archiv: Hauptkopie auf der Time Capsule, zweite Kopie auf dem Mac. Die Website findet beide.
+> Dein Modell bekommt ein Archiv: die Archiv-Kopie auf der Time Capsule, die zweite Kopie auf dem Mac. Die Website findet beide.
 
 > [!kurz]- ⚡ 5-Minuten-Version
 > Nur K3 bestimmen und K1 messen: `shasum -a 256 ../modelle/mini_gpt.npz`.
@@ -29,11 +29,11 @@ Die KI rechnet immer auf dem Mac. Die Time Capsule ist nur eine Netzwerk-Festpla
     │ WLAN
  AirPort Express ─ nur Verbindung, kein Speicher
     │
- Time Capsule ─ nur Speicher ─ Hauptkopie: /Volumes/Data/KI-Modelle/mini_gpt.npz
+ Time Capsule ─ nur Speicher ─ Archiv-Kopie: /Volumes/Data/KI-Modelle/mini_gpt.npz
 ```
 
 > [!todo] ▶ Tu das: Welcher Fall? (2 Min)
-> Im Terminal: `sw_vers -productVersion`. Beginnt die Zahl mit 27 oder höher, gilt Fall B, sonst Fall A. **K3:** "A" oder "B".
+> Im Terminal: `sw_vers -productVersion`. Beginnt die Zahl mit 27 oder höher, gilt Fall B, sonst Fall A. **K3:** "A" oder "B". Trag ihn sofort in den Prüfstand ein.
 
 ## Aufgabe
 Apple hat AFP, das Protokoll der Time Capsule, in macOS 15.5 für veraltet erklärt und in macOS 27 entfernt. Ab Werk spricht die Time Capsule nur AFP und das alte SMB1.
@@ -43,27 +43,27 @@ Apple hat AFP, das Protokoll der Time Capsule, in macOS 15.5 für veraltet erkl�
 > [!example]- Fall A: verbinden (bis macOS 26)
 > 1. Finder, Menü „Gehe zu“, „Netzwerk“ (⇧⌘K). Doppelklick auf deine Time Capsule.
 > 2. „Verbinden als …“ klicken, dann „Registrierter Benutzer“. Kennwort: das Kennwort der Time Capsule oder ihr eigenes Festplatten-Kennwort, je nachdem, was im AirPort-Dienstprogramm eingestellt ist. Lass das Kennwort im Schlüsselbund sichern, dann verbindet sich der Mac später ohne Nachfrage.
-> 3. Volume „Data“ wählen. Im Terminal prüfen: `mount | grep -i data`. Der Pfad steht hinter „on“, meist `/Volumes/Data`.
-> 4. Steht dort `/Volumes/Data-1`, hing noch eine alte Verbindung. Nimm genau den angezeigten Pfad.
+> 3. Volume „Data“ wählen. Im Terminal prüfen: `ls /Volumes`. Steht dort „Data“, ist der Pfad `/Volumes/Data`. „Macintosh HD“ gehört zum Mac selbst.
+> 4. Steht dort „Data-1“, hing noch eine alte Verbindung. Nimm genau diesen Namen, also `/Volumes/Data-1`.
 >
-> Kurzweg: ⌘K und `afp://Name.local`. Den Namen zeigt der Finder unter „Netzwerk“.
+> Kurzweg: ⌘K und `afp://Name.local`. Den Namen zeigt der Finder unter „Netzwerk“. Faustregel: Leerzeichen werden zu Bindestrichen, Apostrophe fallen weg. Aus „Oskars Time Capsule“ wird `afp://Oskars-Time-Capsule.local`. Klappt das nicht, nimm den Weg über den Finder.
 
 > [!example]- Vor dem Update auf macOS 27
 > Öffne das AirPort-Dienstprogramm und schreib dir Name, Kennwörter und WLAN-Namen der Time Capsule auf, auf Papier oder in einen Passwort-Manager, nicht in Obsidian. Apple garantiert nicht, dass das Programm ab macOS 27 noch läuft, auf neu eingerichteten Macs fehlt es. Du kannst auch vorerst auf macOS 26 bleiben: Dann geht Fall A weiter, bis die Sicherheitsupdates für macOS 26 enden.
 
 > [!warning]- Plan B: ohne Time Capsule
-> Die Mac-Kopie bleibt in `modelle/`. Die zweite Kopie kommt an einen anderen Ort:
-> - **USB-Stick oder SSD (USB-C):** erscheint als `/Volumes/` plus Name, etwa `/Volumes/STICK/KI-Modelle`. Fragt macOS, ob Terminal auf Wechselvolumes zugreifen darf: „Erlauben“.
-> - **iCloud Drive:** Ordner `~/Library/Mobile Documents/com~apple~CloudDocs/KI-Modelle`. Ist in den iCloud-Einstellungen „Mac-Speicher optimieren“ an, kann macOS die Datei auslagern, weil deine SSD fast voll ist. Dann zeigt der Finder eine Wolke neben dem Namen. Die Datei kommt erst aus dem Netz zurück, ohne Internet nimmt die Website die Mac-Kopie.
+> Die zweite Kopie bleibt auf dem Mac in `modelle/`. Die Archiv-Kopie kommt an einen anderen Ort:
+> - **USB-Stick oder SSD (USB-C):** erscheint als `/Volumes/` plus Name, etwa `/Volumes/STICK/KI-Modelle`. Fragt macOS, ob Terminal auf Wechselvolumes zugreifen darf: „Erlauben“. Ein Stick mit NTFS ist am Mac schreibgeschützt (`Read-only file system`). Nimm einen mit APFS oder exFAT. Umformatieren im Festplattendienstprogramm löscht alles auf dem Stick.
+> - **iCloud Drive:** Ordner anlegen mit `mkdir -p "$HOME/Library/Mobile Documents/com~apple~CloudDocs/KI-Modelle"`, genau so: Ohne Anführungszeichen zerbricht der Pfad am Leerzeichen, und in Anführungszeichen wirkt `~` nicht, darum `$HOME`. Fragt macOS, ob Terminal auf iCloud Drive zugreifen darf: „Erlauben“. Ist „Mac-Speicher optimieren“ an, kann macOS die Datei auslagern, weil deine SSD fast voll ist. Dann zeigt der Finder eine Wolke neben dem Namen, und ohne Internet nimmt die Website die Mac-Kopie. Liegt dein Schreibtisch selbst in iCloud, nimm lieber einen USB-Stick, sonst liegen beide Kopien in derselben Cloud.
 >
-> Danach weiter wie unten, nur mit deinem Ordner statt `/Volumes/Data/KI-Modelle`.
+> Danach weiter wie unten, nur mit deinem Ordner statt `/Volumes/Data/KI-Modelle`. In Python schreibst du den vollen Pfad, nie `~`, denn `np.load` versteht `~` nicht. Den vollen Pfad holst du im Finder: Ordner auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“. Oder im Terminal: `cd` und ein Leerzeichen tippen, den Ordner ins Terminal-Fenster ziehen, Enter, dann `pwd`.
 
 > [!warning]- Plan C und D
-> - **Plan C, riskant und ungetestet:** Das Community-Projekt TimeCapsuleSMB installiert Samba 4 auf der Time Capsule. Dann klappt `smb://` auch ab macOS 27. Laut seiner Anleitung bleiben die Daten auf der Platte erhalten, aber die Apple-Einrichtung mit WLAN-Name und Kennwort kann zurückgesetzt werden. Installiert wird per Ethernet-Kabel. Ältere Modelle (Generation 1 bis 4) brauchen nach jedem Neustart der Time Capsule den Befehl `tcapsule activate`. Nur mit Datensicherung und auf eigene Gefahr.
+> - **Plan C, riskant und ungetestet:** Das Community-Projekt TimeCapsuleSMB installiert Samba 4 auf der Time Capsule. Dann klappt `smb://` auch ab macOS 27. Laut seiner Anleitung bleiben die Daten auf der Platte erhalten, aber die Apple-Einrichtung mit WLAN-Name und Kennwort kann zurückgesetzt werden. Neu einrichten geht nur mit dem AirPort-Dienstprogramm, und das fehlt auf neu eingerichteten Macs mit macOS 27. Die App der Anleitung braucht macOS 14 oder neuer und die Freigabe „Lokales Netzwerk“. Ein Ethernet-Kabel brauchst du laut Anleitung nur, wenn dein Mac direkt im WLAN der Time Capsule hängt. Deine hängt hinter der AirPort Express. Ältere Modelle (Generation 1 bis 4) brauchen nach jedem Neustart der Time Capsule den Befehl `tcapsule activate`. Nur mit Datensicherung und auf eigene Gefahr.
 > - **Plan D:** ein anderes Netzlaufwerk mit SMB2 oder SMB3, etwa ein NAS.
 
 > [!todo] ▶ Tu das: Verbinden (5 Min)
-> Fall A: Kasten „Fall A“. Fall B: einmal `smb://` versuchen, sonst Plan B. Plan B ist ab macOS 27 der Normalfall. Prüf im Terminal mit `mount | grep -i data` (Plan B: `ls /Volumes` oder der iCloud-Pfad), ob dein Ordner erreichbar ist.
+> Fall A: Kasten „Fall A“. Fall B: einmal `smb://` versuchen, sonst Plan B. Plan B ist ab macOS 27 der Normalfall. Prüf im Terminal mit `ls /Volumes`, ob „Data“ oder dein Stick dasteht. Bei iCloud: `ls "$HOME/Library/Mobile Documents/com~apple~CloudDocs"`.
 
 Kopier sicher: erst unter einem Hilfsnamen, dann umbenennen. So sieht die Website nie eine halbe Datei, auch wenn das WLAN abbricht.
 
@@ -75,7 +75,7 @@ mv /Volumes/Data/KI-Modelle/a.npz.part /Volumes/Data/KI-Modelle/a.npz  # dann in
 ```
 
 > [!todo] ▶ Tu das: Archiv anlegen (8 Min)
-> Kopier `mini_gpt.npz` aus `modelle/` in den Ordner `KI-Modelle` auf der Time Capsule oder an deinen Plan-B-Ort. Miss mit `shasum -a 256 datei` den Fingerabdruck. **K1:** die ersten 8 Zeichen des Hashes der Mac-Kopie. **K2:** dasselbe für die zweite Kopie.
+> Kopier `mini_gpt.npz` aus `modelle/` in den Ordner `KI-Modelle` auf der Time Capsule oder an deinen Plan-B-Ort. Miss mit `shasum -a 256 datei` den Fingerabdruck. **K1:** die ersten 8 Zeichen des Hashes der Mac-Kopie. **K2:** dasselbe für die Archiv-Kopie.
 
 > [!todo] ▶ Tu das: Website verbinden (3 Min)
 > Öffne auf der Website die Einstellungen und trag den Ordner ein, etwa `/Volumes/Data/KI-Modelle`. **K4:** 1, wenn unter „Gefundene Modelle“ beide Kopien mit gleichem SHA-256 stehen.
@@ -86,7 +86,7 @@ mv /Volumes/Data/KI-Modelle/a.npz.part /Volumes/Data/KI-Modelle/a.npz  # dann in
 > Der Hash hängt nur von den Bytes ab, nicht von Ort, Name oder Datum. Gleiche Bytes, gleicher Hash.
 
 > [!example]- Stufe 2 · Ansatz
-> Fall A: Nach dem Verbinden liegt die Platte unter `/Volumes/Data` (siehe `mount`). Plan B: Ein USB-Stick erscheint als `/Volumes/` plus sein Name. Dann `mkdir -p`, `cp` auf den Hilfsnamen, `mv` und einmal `shasum` mit beiden Pfaden.
+> Fall A: Nach dem Verbinden liegt die Platte unter `/Volumes/Data` (siehe `ls /Volumes`). Plan B: Ein USB-Stick erscheint als `/Volumes/` plus sein Name. Dann `mkdir -p`, `cp` auf den Hilfsnamen, `mv` und einmal `shasum` mit beiden Pfaden.
 
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
@@ -98,32 +98,35 @@ mv /Volumes/Data/KI-Modelle/a.npz.part /Volumes/Data/KI-Modelle/a.npz  # dann in
 > ```
 
 > [!notausgang]- Notausgang
-> 15 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Frag Claude: „Gib mir die Referenz für L45 aus KI von Null.“ Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
+> 10 Minuten fest, auch mit Stufe 3? Das ist kein Versagen. Erst ohne Claude: 5 Minuten Pause, dann Stufe 3 Zeile für Zeile durchgehen und zu jeder Zeile eine Python-Zeile schreiben. Hilft das nicht, frag Claude: „Gib mir die Referenz für L45 aus KI von Null.“ Im Kurs liegt sie absichtlich nicht, Claude gibt sie dir auf Nachfrage. Tipp sie in deine Datei ab, statt sie zu kopieren, und klick auf der Website bei dieser Lektion „Geliehen“. Dann geht es weiter, und später baust du sie noch einmal selbst.
 
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|
-| K1 | Hash der Mac-Kopie, erste 8 Zeichen | /^[0-9a-f]{8}$/ | exakt |
-| K2 | Hash der zweiten Kopie, erste 8 Zeichen | = K1 | exakt |
+| K1 | Hash der Mac-Kopie, erste 8 Zeichen | = Hash(mac:mini_gpt.npz) | exakt |
+| K2 | Hash der Archiv-Kopie, erste 8 Zeichen | = K1 | exakt |
 | K3 | dein Fall | "A" oder "B" | exakt |
 | K4 | Website zeigt beide Kopien gleich | 1 | exakt |
+
+„= Hash(mac:mini_gpt.npz)“ heißt: Die Website misst den Hash von `modelle/mini_gpt.npz` selbst und vergleicht ihn mit deinem K1.
 
 > [!todo] ▶ Prüfen (1 Min)
 > Trag die Werte in den Prüfstand ein. Gleiche Hashes heißen: Bit für Bit dieselbe Datei. Das Finale prüft das bei jedem Start neu.
 
 > [!bug]- Pannenhilfe
 > - **⌘K mit `afp://` meldet einen Fehler:** Ab macOS 27 fehlt AFP. Probier `smb://` oder nimm Plan B.
-> - **macOS fragt, ob Terminal auf ein Netzwerkvolume oder Wechselvolume zugreifen darf:** Klick „Erlauben“, sonst sieht der Server den Ordner nicht. Ändern kannst du das später unter Systemeinstellungen, Datenschutz & Sicherheit, Dateien und Ordner, Terminal.
-> - **`Permission denied` beim Kopieren:** Du bist als Gast verbunden, Gäste dürfen oft nur lesen. Trennen und neu verbinden mit „Verbinden als …“ und „Registrierter Benutzer“.
+> - **macOS fragt, ob Terminal auf ein Netzwerkvolume oder Wechselvolume zugreifen darf:** Klick „Erlauben“, sonst sieht der Server den Ordner nicht. Ändern kannst du das später unter Systemeinstellungen, Datenschutz & Sicherheit, Dateien und Ordner, Terminal. Danach Terminal mit ⌘Q beenden und `Start.command` neu starten. Kein Schalter zu sehen: [[KI Pannenhilfe]], Abschnitt „Die Time Capsule ist nicht erreichbar“.
+> - **`Permission denied` bei `mkdir` oder beim Kopieren:** Erst `ls /Volumes` eingeben. Fehlt „Data“, ist die Time Capsule nicht verbunden: Kasten „Fall A“, Schritt 1. Steht „Data“ da, bist du als Gast verbunden, und Gäste dürfen oft nur lesen. Trennen und neu verbinden mit „Verbinden als …“ und „Registrierter Benutzer“.
 > - **Nach dem Ruhezustand ist die Time Capsule weg:** Einmal im Finder auf ihren Namen klicken oder ⌘K wiederholen. Mit gesichertem Kennwort geht das ohne Nachfrage. Die Website nimmt so lange die Mac-Kopie.
 > - **Finder hängt beim Verbinden:** Auswerfen-Symbol neben dem Namen der Time Capsule klicken oder im Terminal `diskutil unmount force /Volumes/Data`. Dann neu verbinden.
 > - **K2 ist ungleich K1:** Die Kopie ist unvollständig, etwa weil das WLAN abbrach. Kopier nochmal über den Hilfsnamen und miss erneut.
-> - **„Gespeichert, aber der Ordner ist gerade nicht erreichbar“:** Tippfehler im Pfad oder die Time Capsule ist getrennt. Pfad im Finder kopieren: Ordner auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“.
-> - **Die Platte heißt nicht „Data“ oder `/Volumes/Data-1`:** Nimm genau den Pfad aus `mount | grep -i data`. Pfade mit Leerzeichen setzt du im Terminal in Anführungszeichen.
+> - **Die Einstellungen melden „nicht erreichbar“:** Tippfehler im Pfad, die Time Capsule ist getrennt, oder ein Fenster „Terminal möchte auf … zugreifen“ wartet hinter dem Browser. Dann „Erlauben“ und nochmal „Speichern und prüfen“. Melden sie „Kein Zugriff“, steht dort, welcher Schalter fehlt. Pfad im Finder kopieren: Ordner auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“.
+> - **Kurz „Plan B greift“, obwohl die Time Capsule verbunden ist:** Ihre Platte schläft und läuft erst an. Die Website fragt alle paar Sekunden neu und schaltet von selbst zurück. Melden die Einstellungen „antwortet gerade nicht“, warte 15 Sekunden.
+> - **Die Platte heißt nicht „Data“ oder `/Volumes/Data-1`:** Schau mit `ls /Volumes`, wie sie heißt, und nimm genau diesen Namen. Pfade mit Leerzeichen setzt du im Terminal in Anführungszeichen, etwa `"/Volumes/Meine Platte/KI-Modelle"`. In Anführungszeichen wirkt `~` nicht, schreib dort `$HOME`.
 > - **Auf dem USB-Stick liegt zusätzlich `._mini_gpt.npz`:** macOS legt solche Begleitdateien auf Sticks an. Die Website überspringt sie, du kannst sie ignorieren.
 
 > [!nebenquest]- Nebenquest: Hash als Wachhund
 > Viele Projekte veröffentlichen zu ihren Downloads einen SHA-256-Wert. Miss den Hash einer heruntergeladenen Datei und vergleiche. So erkennst du kaputte oder manipulierte Downloads.
 
 ## Hier geht es weiter
-Dein Modell ist doppelt gesichert. Im Bosskampf [[B10 Finale]] läuft es live auf der Website, geladen von der Time Capsule.
+Dein Modell ist doppelt gesichert. Im Bosskampf [[B10 Finale]] läuft es live auf der Website, geladen von der Archiv-Kopie.
