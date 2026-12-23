@@ -22,6 +22,7 @@ import time
 import urllib.parse
 import urllib.request
 import webbrowser
+import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HOST = "127.0.0.1"
@@ -54,6 +55,7 @@ _schreib_sperre = threading.Lock()
 _fortschritt_sperre = threading.Lock()
 _tc_cache = {}          # Ergebnisse vom Netzlaufwerk, kurz gemerkt
 _tc_sperre = threading.Lock()
+_einstellungen_stand = [0]  # zählt Änderungen des Archiv-Ordners: Der Beobachter nimmt dann still neu auf
 _tc_haengt = {}         # Schlüssel -> Thread, der über sein Zeitlimit hinaus auf das Laufwerk wartet
 _tc_gemeldet = {"text": "", "zeit": 0.0}
 
@@ -165,7 +167,7 @@ def melde_zugriff(text):
         _tc_gemeldet["text"], _tc_gemeldet["zeit"] = text, jetzt
     melde("Kein Zugriff auf den Archiv-Ordner: %s" % text)
     melde("  macOS verweigert Terminal den Zugriff. Systemeinstellungen > Datenschutz & Sicherheit >")
-    melde("  Dateien und Ordner > Terminal: Netzwerkvolumes (USB-Stick: Wechselvolumes) einschalten.")
+    melde("  Dateien und Ordner > Terminal: Netzwerkvolumes (USB-Stick: Wechselvolumes, iCloud: iCloud Drive) einschalten.")
     melde("  Danach Terminal mit Cmd+Q beenden und Start.command neu starten.")
 
 
@@ -293,6 +295,25 @@ def datei_hash(pfad):
     return _hash_cache[schluessel]
 
 
+def datei_heil(pfad):
+    """True, wenn die .npz-Datei ein vollständiges ZIP ist: np.savez schreibt ein ZIP.
+    Eine abgebrochene Kopie hat kein ZIP-Ende oder falsche Prüfsummen und fällt hier durch.
+    Lesefehler (kein Zugriff, Laufwerk weg) gehen als OSError an den Aufrufer."""
+    st = os.stat(pfad)
+    schluessel = ("heil", pfad, st.st_size, st.st_mtime)
+    if schluessel in _hash_cache:
+        return _hash_cache[schluessel]
+    try:
+        with zipfile.ZipFile(pfad) as z:
+            heil = bool(z.namelist()) and z.testzip() is None
+    except OSError:
+        raise
+    except Exception:
+        heil = False
+    _hash_cache[schluessel] = heil
+    return heil
+
+
 def modell_infos(ordner, quelle):
     infos = []
     if not ordner or not os.path.isdir(ordner):
@@ -304,12 +325,14 @@ def modell_infos(ordner, quelle):
             continue
         if name.endswith(".npz") and os.path.isfile(pfad):
             st = os.stat(pfad)
+            # lesbar: Der Server kann die Datei lesen (nicht ausgelagert, Zugriff erlaubt).
+            # heil: Sie ist vollständig. Eine kaputte Kopie darf nie eine heile überschreiben.
             try:
-                sha = datei_hash(pfad)
+                sha, heil, lesbar = datei_hash(pfad), datei_heil(pfad), True
             except OSError:
-                sha = ""
+                sha, heil, lesbar = "", False, False
             infos.append({"name": name, "quelle": quelle, "bytes": st.st_size,
-                          "geaendert": st.st_mtime, "sha256": sha})
+                          "geaendert": st.st_mtime, "sha256": sha, "heil": heil, "lesbar": lesbar})
     return infos
 
 
@@ -367,11 +390,19 @@ def beobachte():
     tc = tc_stand()
     # Schlüssel sind Tupel wie ("modell", pfad): dict(a, **b) ginge hier nicht
     alt = {**schnappschuss(), **tc}
+    gesehen = _einstellungen_stand[0]
     runde = 0
     while True:
         time.sleep(0.7)
         runde += 1
         try:
+            if _einstellungen_stand[0] != gesehen:
+                # Anderer oder leerer Archiv-Ordner: still neu aufnehmen. Sonst gäbe es Meldungen
+                # wie „wieder da“ oder „weg“, nur weil du den Ordner gewechselt hast.
+                gesehen = _einstellungen_stand[0]
+                tc = tc_stand()
+                alt = {**schnappschuss(), **tc}
+                continue
             if runde % 7 == 0:
                 tc = tc_stand()
             neu = {**schnappschuss(), **tc}
@@ -391,7 +422,11 @@ def beobachte():
                 # wie: weg, neu oder geaendert; ort: mac (modelle/) oder tc (Archiv-Kopie)
                 wie = "weg" if geaendert[0] not in neu else "neu" if geaendert[0] not in alt else "geaendert"
                 ort = "mac" if os.path.dirname(pfad) == os.path.normpath(MODELLE) else "tc"
-                sende_ereignis(art, os.path.basename(pfad), wie=wie, ort=ort)
+                # heil mitsenden: Eine abgebrochene Kopie soll rot gemeldet werden, nicht grün
+                heil = None
+                if wie != "weg":
+                    heil = mit_zeitlimit(lambda: datei_heil(pfad), None, 2.0, merken=0)
+                sende_ereignis(art, os.path.basename(pfad), wie=wie, ort=ort, heil=heil)
             else:
                 sende_ereignis(art, os.path.basename(pfad))
             alt = neu
@@ -452,12 +487,22 @@ class Handler(BaseHTTPRequestHandler):
                 return "verboten"
             if not os.path.isfile(pfad):
                 return None
-            with open(pfad, "rb") as f:
-                return f.read()
+            try:
+                with open(pfad, "rb") as f:
+                    return f.read()
+            except PermissionError as e:
+                return ("fehler", 403, "Kein Zugriff auf %s: macOS verweigert Terminal den Zugriff (KI Pannenhilfe)." % os.path.basename(pfad), str(e))
+            except OSError as e:
+                return ("fehler", 500, "Datei nicht lesbar: %s" % e, "")
         try:
             daten = mit_zeitlimit(lesen, "zeit", 15.0, ("datei", pfad), merken=0) if netz else lesen()
         except OSError as e:
             self.antwort_text(500, "Datei nicht lesbar: %s" % e)
+            return
+        if isinstance(daten, tuple):
+            if daten[1] == 403 and daten[3]:
+                melde_zugriff(daten[3])
+            self.antwort_text(daten[1], daten[2])
             return
         if daten == "zeit":
             self.antwort_text(504, "Die Time Capsule antwortet nicht. Verbindung im Finder prüfen (KI Pannenhilfe).")
@@ -584,12 +629,17 @@ class Handler(BaseHTTPRequestHandler):
             # Aus dem Terminal kopiert? "…" oder '…' weg, und „\ “ wird wieder ein Leerzeichen
             if len(tc) >= 2 and tc[0] == tc[-1] and tc[0] in "\"'":
                 tc = tc[1:-1].strip()
-            tc = tc.replace("\\ ", " ")
+            # Aus dem Terminal gezogen: „\ “, „\~“, „\(“ … sind maskierte Zeichen
+            tc = re.sub(r"\\(.)", r"\1", tc)
+            # Die Datei statt des Ordners kopiert? Dann gilt ihr Ordner.
+            if tc.lower().endswith(".npz"):
+                tc = os.path.dirname(tc)
             if tc:
                 tc = os.path.abspath(os.path.expanduser(tc))
             schreibe_json(EINSTELLUNGEN, {"timecapsule": tc})
             with _tc_sperre:
                 _tc_cache.clear()
+                _einstellungen_stand[0] += 1
             zustand = tc_zustand(tc) if tc else ""
             return self.antwort_json(200, {"ok": True, "timecapsule": tc, "erreichbar": zustand == "ok", "zustand": zustand})
         return self.antwort_text(404, "Unbekannt.")

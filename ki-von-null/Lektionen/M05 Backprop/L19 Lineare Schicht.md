@@ -46,7 +46,7 @@ dW = [[1], [2]]      db = [1]      dx = [[3, 4]]
 > Prüf im Rechenbeispiel: Hat dW die Form von W? Hat dx die Form von x?
 
 > [!warum]- Warum xᵀ · dout und dout · Wᵀ? Herleitung mit Indizes
-> Hängt L über mehrere Zwischengrößen u₁ … u_m von x ab, addieren sich die Wege: ∂L/∂x = Σⱼ ∂L/∂uⱼ · ∂uⱼ/∂x. Das ist die Kettenregel mit mehreren Wegen. Die Produktregel ist genau dieser Fall: L = u · v mit u = x² und v = 3x gibt v · 2x + u · 3 = 6x² + 3x² = 9x² = (3x³)′.
+> Hängt L über mehrere Zwischengrößen u₁ … u_m von x ab, addieren sich die Wege: ∂L/∂x = Σⱼ ∂L/∂uⱼ · ∂uⱼ/∂x. Denn ändert sich x ein wenig, ändert sich jedes uⱼ, und jede dieser Änderungen kommt bei L an. Das ist die Kettenregel mit mehreren Wegen. Die Produktregel ist genau dieser Fall: L = u · v mit u = x² und v = 3x gibt v · 2x + u · 3 = 6x² + 3x² = 9x² = (3x³)′.
 >
 > Eintrag für Eintrag gilt out[i, j] = Σₖ x[i, k] · W[k, j] + b[j]. Ein Gewicht W[k, j] wirkt auf jede Zeile i, darum wird über i summiert. Und x[i, k] steckt in jedem out[i, j] seiner Zeile, darum wird dort über j summiert:
 > - ∂L/∂W[k, j] = Σᵢ x[i, k] · dout[i, j] = (xᵀ · dout)[k, j]

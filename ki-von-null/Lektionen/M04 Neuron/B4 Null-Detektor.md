@@ -52,8 +52,11 @@ Syntax (nicht die Lösung):
 - **K4:** Genauigkeit von „immer keine Null“ auf der Validierung.
 - **K5:** erkannte Nullen in der Validierung (p > 0.5 und wirklich Null). **K6:** Nullen in der Validierung insgesamt.
 
-> [!todo] ▶ Tu das: Trainieren (12 Min)
-> Schreib das Training, drucke K1 bis K5. Das Training dauert nur Sekunden.
+> [!todo] ▶ Tu das: Vor dem Training (4 Min)
+> Drucke K4, die Genauigkeit von „immer keine Null“, und K1, den Verlust mit w = 0 und b = 0. Prüf beide sofort.
+
+> [!todo] ▶ Tu das: Trainieren (8 Min)
+> Schreib die 100 Schritte und drucke K2, K3 und K5. Das Training dauert nur Sekunden.
 
 > [!todo] ▶ Tu das: Ins Gehirn schauen (3 Min)
 > Forme w zu 28 × 28 um. Drucke Zeile für Zeile `#` für w > 0.02, `-` für w < −0.02, sonst `.`. Erkennst du einen Ring?

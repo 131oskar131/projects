@@ -7,7 +7,7 @@ modulname: Ziffern
 art: lektion
 aufgabe: kaputt machen
 minuten: 20
-kurzversion: K1
+kurzversion: K4, K1
 mathe: nein
 weiter: B6
 ---
@@ -18,7 +18,11 @@ weiter: B6
 > Du gibst deinem Netz nur 500 Bilder und lässt es 100 Runden lang darauf lernen. Es wird perfekt, auf genau diesen 500. Dann siehst du, wie es bei neuen Bildern versagt.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Training laufen lassen, nur K1 prüfen. Danach K2 anschauen und staunen.
+> 1. In `l25_overfitting.py`: Daten mit `lade_mnist`, dann `rng = np.random.default_rng(0)` und `p = mlp_init(rng, [784, 128, 10])`.
+> 2. **K4:** noch vor dem Training der Verlust auf den ersten 500 Trainingsbildern. Gleich prüfen.
+> 3. Training wie unter „Aufgabe“ (nur Sekunden). **K1:** Genauigkeit auf diesen 500 Bildern.
+>
+> K2 und K3 schaust du dir beim nächsten Mal an.
 
 ## Wozu?
 Ein Spamfilter, der nur deine alten Mails auswendig kennt, fällt bei jedem neuen Trick durch. Das ist Overfitting: Das Modell merkt sich Einzelfälle statt Regeln. Die Validierung aus L12 ist dein Alarm dafür.
@@ -38,7 +42,8 @@ Ein Spamfilter, der nur deine alten Mails auswendig kennt, fällt bei jedem neue
 
 ## Aufgabe
 In `l25_overfitting.py`: `rng = np.random.default_rng(0)`, `mlp_init(rng, [784, 128, 10])`, dann `trainiere` mit Adam, lr = 0.001, auf den ersten 500 Trainingsbildern, 100 Epochen, Stapel 50.
-- **K1:** Genauigkeit auf diesen 500 Trainingsbildern.
+- **K4:** Verlust auf diesen 500 Bildern direkt nach `mlp_init`, noch vor dem Training.
+- **K1:** Genauigkeit auf diesen 500 Trainingsbildern, nach dem Training.
 - **K2:** Genauigkeit auf der ganzen Validierung.
 - **K3:** die Lücke K1 − K2.
 
@@ -48,11 +53,11 @@ Xklein, yklein = Xtr[:500], ytr[:500]
 trainiere(p, Xklein, yklein, rng, 100, 0.001, batch=50, adam=True)
 ```
 
-> [!todo] ▶ Tu das: Kaputt machen, Teil 1 (3 Min)
-> Starte das Training (nur Sekunden). Drucke K1 und prüf ihn sofort im Prüfstand.
+> [!todo] ▶ Tu das: Kaputt machen, Teil 1 (2 Min)
+> Drucke K4 noch vor dem Training und prüf ihn sofort.
 
-> [!todo] ▶ Tu das: Kaputt machen, Teil 2 (3 Min)
-> Drucke K2 und K3. Lag deine Vorhersage nah dran?
+> [!todo] ▶ Tu das: Kaputt machen, Teil 2 (4 Min)
+> Starte das Training (nur Sekunden). Drucke K1, K2 und K3. Lag deine Vorhersage nah dran?
 
 ## Hinweise
 
@@ -78,6 +83,7 @@ trainiere(p, Xklein, yklein, rng, 100, 0.001, batch=50, adam=True)
 | K1 | Genauigkeit Training (500) | ≥ 0.99 | Grenze |
 | K2 | Genauigkeit Validierung | 0.83 … 0.89 | Bereich |
 | K3 | Lücke | 0.10 … 0.17 | Bereich |
+| K4 | Verlust vor dem Training, 500 Bilder | 2.3760 | ± 0.0001 |
 
 > [!todo] ▶ Prüfen (1 Min)
 > Ausgabe in den Prüfstand. 100 % im Training, rund 86 % bei neuen Bildern. Mit allen 50 000 Bildern schafft dasselbe Netz schon nach einer Epoche rund 95 %.
@@ -86,6 +92,7 @@ trainiere(p, Xklein, yklein, rng, 100, 0.001, batch=50, adam=True)
 > Nimm 5000 statt 500 Bilder und nur 10 Epochen. Wie groß ist die Lücke jetzt? In der Referenz schrumpft sie auf etwa 0.05.
 
 > [!bug]- Pannenhilfe
+> - **K4 stimmt nicht:** Seed 0 und `mlp_init(rng, [784, 128, 10])` direkt davor? Ziehst du vorher schon Zufallszahlen aus `rng`, startet die Initialisierung an einer anderen Stelle.
 > - **K1 ist deutlich unter 0.99:** Prüf, dass du wirklich 100 Epochen trainierst und Adam benutzt.
 > - **K2 ist über 0.9:** Du trainierst versehentlich mit allen Bildern. `Xtr[:500]` statt `Xtr`.
 > - **`TypeError: trainiere() got an unexpected keyword argument 'adam'`:** Den Schalter aus L24 noch einbauen.

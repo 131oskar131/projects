@@ -90,13 +90,15 @@ Gleicher Seed und gleiche Reihenfolge der Züge geben dieselben Zahlen. Jeder zu
 | δᵢⱼ | 1 für i = j, sonst 0 | [[L31 Attention rückwärts]] |
 | N(0, 1) | Normalverteilung mit Mittelwert 0 und Streuung 1, in NumPy `rng.normal(0, 1, form)` | [[L23 Initialisierung]] |
 | P(b \| a) | „P von b, wenn a davorsteht“, Schule: P_a(b) | [[L09 Wahrscheinlichkeit]] |
-| T | Kontextlänge, bei dir 64 Zeichen | [[L29 Mehr Kontext]] |
+| T | Kontextlänge: Zeichen im Fenster, bei dir 64 | [[L30 Attention]] |
+| B | Anzahl der Fenster in einem Stapel | [[L30 Attention]] |
 | τ (tau) | Temperatur beim Erzeugen | [[L17 Softmax]] |
 | E[x²], Var | Erwartungswert (praktisch der Mittelwert), Varianz Var(X) = E[X²] − E[X]². Schule: E(X), V(X) | [[L23 Initialisierung]] |
+| E (Tabelle) | Embedding-Tabelle: E[idx] sind die Zeilen für die Zeichen in idx. Nicht verwechseln mit dem Erwartungswert | [[L28 Embeddings]] |
 | Streuung | Standardabweichung, √Var | [[L23 Initialisierung]] |
 | σ | zwei Bedeutungen: Sigmoid σ(z) (L07) und Streuung, σ² = Varianz (L35) | [[L07 Kettenregel]] |
 | ε | eine kleine Zahl, je nach Ort: 1e-8 in Adam (L24), 1e-5 in LayerNorm (L35), Rauschen (L48), Angriffsstärke (L56) | [[L24 Adam]] |
-| h | Schrittweite beim Ableiten (L06), Funktionsname h(x) (L07), Anzahl der Köpfe (L32) | [[L06 Ableitung]] |
+| h | Schrittweite beim Ableiten (L06), Funktionsname h(x) (L07), verdeckte Schicht (L20, L36), Anzahl der Köpfe (L32), Zustand im RNN (L47) | [[L06 Ableitung]] |
 | [k = y], δᵢⱼ | 1, wenn beides gleich ist, sonst 0. [k = y] in L18 und δᵢⱼ in L31 meinen dasselbe | [[L18 Kreuzentropie]] |
 | Zählweise | Arrays und Code zählen ab 0: x₀ = x[0]. Schreibt eine Formel w₁, w₂, ist im Code w[0], w[1] gemeint | [[L02 Arrays]] |
 

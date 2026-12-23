@@ -25,7 +25,8 @@ Im nächsten Modul trainierst du dieses Netz auf 50 000 Bildern. Ein Fehler in d
 
 ## Bild
 ```bild
- Bild (784) ──▶ Linear 1: W1 (784 × 16), b1 (16) ──▶ ReLU ──▶ Linear 2: W2 (16 × 10), b2 (10) ──▶ 10 Logits
+ Bild (784) ──▶ Linear 1: W1 (784 × 16), b1 (16) ──▶ ReLU
+            ──▶ Linear 2: W2 (16 × 10), b2 (10) ──▶ 10 Logits
  Prüfstand: 4 echte Bilder aus mnist.npz, alles in float64
 ```
 
@@ -52,8 +53,11 @@ X4 = Xtr[:4].astype(np.float64); y4 = ytr[:4]
 sum(v.size for v in P.values())          # zählt alle Einträge
 ```
 
-> [!todo] ▶ Tu das: Prüfstand (9 Min)
-> Drucke K1 bis K3. Der Gradientencheck läuft etwa 3 Sekunden.
+> [!todo] ▶ Tu das: Prüfstand, Teil 1 (3 Min)
+> Drucke K1 und K3, die Anzahl der Parameter. Prüf beide sofort.
+
+> [!todo] ▶ Tu das: Prüfstand, Teil 2 (6 Min)
+> Drucke K2, den Gradientencheck. Er läuft etwa 3 Sekunden.
 
 ## Hinweise
 

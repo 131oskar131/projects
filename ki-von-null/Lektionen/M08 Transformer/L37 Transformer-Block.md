@@ -39,9 +39,12 @@ Rechenbeispiel für d = 8: 12 · 64 + 10 · 8 = 768 + 80 = 848 Parameter.
 
 ## Bild
 ```bild
- x ──┬──▶ LN₁ ──▶ MHA (Wq Wk Wv: d×d, Wo: d×d, bo) ──▶(+)──┬──▶ LN₂ ──▶ W₁ (d×4d), b₁ ──▶ relu ──▶ W₂ (4d×d), b₂ ──▶(+)──▶ y
-     └─────────────────────────────────────────────────┘    └──────────────────────────────────────────────────┘
- LN₁ und LN₂ haben je γ und β mit d Zahlen
+          x ──┬──▶ LN₁ ──▶ MHA ──▶(+)──▶ x₂
+              └────────────────────┘
+          x₂ ─┬──▶ LN₂ ──▶ W₁, b₁ ──▶ relu ──▶ W₂, b₂ ──▶(+)──▶ y
+              └───────────────────────────────────────────┘
+ MHA: Wq, Wk, Wv, Wo je d×d, dazu bo.   W₁: d×4d.   W₂: 4d×d.
+ LN₁, LN₂: je γ und β mit d Zahlen
 ```
 
 ## Aufgabe
@@ -67,6 +70,9 @@ sum(v.size for v in q.values())                     # Anzahl aller Zahlen im dic
 > 3. x und R, jedes mit `rng.normal(size=(2, 4, 8))`, dazu h = 2
 >
 > Drucke **K2** `y.sum()` und **K3** `y.shape`. R brauchst du erst im Bosskampf.
+
+> [!interaktiv] schalter
+> Dein Block hat vier Bauteile. Schalte im fertigen Demo-GPT eines ab und sieh, wie Verlust und Text leiden. Auf der Website: http://127.0.0.1:1337/#/l/L37
 
 ## Hinweise
 

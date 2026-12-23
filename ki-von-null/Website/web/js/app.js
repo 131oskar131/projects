@@ -23,6 +23,9 @@ function beobachteKopf() {
 }
 let ansicht = { art: '', id: '', text: '', pfad: '' };
 let pruefstand = null;                    // Prüfstand der offenen Lektion
+let aktLektion = null;                    // { id, kontrollen } der offenen Lektion
+let rueckSprung = null;                   // { y, nr, hash } Stelle vor dem Sprung zum Prüfstand
+let leisteJetzt = null;                   // Leiste der offenen Lektion (schmale Fenster)
 let abschnittJetzt = { id: '', titel: '' }; // Abschnitt, den du gerade liest
 
 const BANNER = " _  __ ___    __     __  ___   _   _     _   _  _   _  _      _\n| |/ /|_ _|   \\ \\   / / / _ \\ | \\ | |   | \\ | || | | || |    | |\n| ' /  | |     \\ \\ / / | | | ||  \\| |   |  \\| || | | || |    | |\n| . \\  | |      \\ V /  | |_| || |\\  |   | |\\  || |_| || |___ | |___\n|_|\\_\\|___|      \\_/    \\___/ |_| \\_|   |_| \\_| \\___/ |_____||_____|";
@@ -85,6 +88,9 @@ function aufraeumenJetzt() {
   for (const f of aufraeumen) { try { f(); } catch (e) { console.warn(e); } }
   aufraeumen = [];
   pruefstand = null;
+  aktLektion = null;
+  rueckSprung = null;
+  leisteJetzt = null;
 }
 
 function setzeNav(name) {
@@ -104,15 +110,51 @@ function merkeArbeit(d, id) {
   }
 }
 
-// Erster ▶-Schritt der offenen Lektion, der noch nicht als erledigt markiert ist
+// K-Nummern, die ein Text nennt, auch als Bereich („K1 bis K5“, „K1–K5“)
+function kIdsIn(text) {
+  const ids = new Set();
+  const re = /\bK(\d+)(?:\s*(?:bis|–|-|…)\s*K(\d+))?\b/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const a = +m[1], b = m[2] ? +m[2] : a;
+    for (let i = Math.min(a, b); i <= Math.max(a, b) && i <= Math.min(a, b) + 20; i++) ids.add('K' + i);
+  }
+  return [...ids];
+}
+
+// Welche Kontrollwerte der offenen Lektion sind gerade grün? (null, wenn die Lektion nicht offen ist)
+function gruenKs(id) {
+  if (!aktLektion || aktLektion.id !== id) return null;
+  const e = (fortschritt.status(id) || {}).eingaben || {};
+  return new Set(aktLektion.kontrollen.filter(k => pruefe(k, e[k.id], e, pruefKontext).ok === true).map(k => k.id));
+}
+
+function schrittInfo(box) {
+  const t = ((box.querySelector('.callout-titel') || {}).textContent || '').trim().replace(/^▶\s*/, '').replace(/^Tu das:\s*/, '');
+  const m = t.match(/^(.+?)\s*\((\d+)\s*Min\)/);
+  return { titel: m ? m[1] : t, min: m ? +m[2] : 0 };
+}
+
+// Nächster ▶-Schritt: der erste nach dem letzten erledigten. Erledigt ist ein Schritt, den du
+// abgehakt hast oder dessen Kontrollwerte alle grün sind. Ohne erledigten Schritt: null,
+// dann führt „Weiter, wo du warst“ zum zuletzt gelesenen Abschnitt.
 function naechsterSchritt(id) {
   const boxen = [...document.querySelectorAll('#lektion-inhalt .callout-todo')];
+  if (!boxen.length) return null;
   const fertig = (fortschritt.status(id) || {}).schritte || [];
-  const i = boxen.findIndex((b, k) => !fertig.includes(k));
-  if (i < 0) return null;
-  const t = ((boxen[i].querySelector('.callout-titel') || {}).textContent || '').trim();
-  const m = t.match(/Tu das:\s*(.+?)\s*\((\d+)\s*Min\)/);
-  return { id: 'schritt-' + (i + 1), nr: i + 1, von: boxen.length, titel: m ? m[1] : t.replace(/^▶\s*/, ''), min: m ? +m[2] : null };
+  const gruen = gruenKs(id);
+  let letzter = -1;
+  boxen.forEach((b, i) => {
+    const ks = (b.dataset.ks || '').split(',').filter(Boolean);
+    if (fertig.includes(i) || (gruen && ks.length && ks.every(k => gruen.has(k)))) letzter = i;
+  });
+  if (letzter < 0) return null;
+  let i = letzter + 1;
+  while (i < boxen.length && fertig.includes(i)) i++;
+  if (i >= boxen.length) return { id: 'pruefstand', nr: boxen.length, von: boxen.length, titel: '', min: null, rest: 0, allesErledigt: true };
+  const rest = boxen.slice(i).reduce((s, b, k) => s + (fertig.includes(i + k) ? 0 : schrittInfo(b).min), 0);
+  const x = schrittInfo(boxen[i]);
+  return { id: 'schritt-' + (i + 1), nr: i + 1, von: boxen.length, titel: x.titel, min: x.min || null, rest };
 }
 
 function arbeit(id) { fortschritt.aendere(d => merkeArbeit(d, id), true); }
@@ -165,9 +207,8 @@ function weiterZiel() {
   if (letzte && kurs.nachId.has(letzte.id)) {
     if (offen(letzte.id)) {
       const sch = letzte.schritt;
-      const st = fortschritt.status(letzte.id) || {};
-      // Nach der Kurzversion oder wenn du Schritte abhakst: zum ersten offenen ▶-Schritt
-      if (sch && (status(letzte.id) === 'kurz' || (st.schritte || []).length > 0)) {
+      // Schon ein Schritt erledigt (abgehakt oder grün): zum nächsten ▶-Schritt
+      if (sch) {
         return { lektion: kurs.nachId.get(letzte.id), text: 'Weiter, wo du warst', abschnitt: sch.id, schritt: sch };
       }
       return { lektion: kurs.nachId.get(letzte.id), text: 'Weiter, wo du warst', abschnitt: letzte.abschnitt || '', abschnittTitel: letzte.abschnittTitel || '' };
@@ -203,7 +244,15 @@ async function route(erzwingen = false, grund = 'navigation') {
   const roh = location.hash.slice(1) || '/';
   const teile = roh.split('/').filter(Boolean).map(t => { try { return decodeURIComponent(t); } catch (e) { return t; } });
   const [art, id, abschnitt] = teile;
-  if (!erzwingen && art === 'l' && ansicht.art === 'l' && ansicht.id === id) { scrolleZu(abschnitt); return; }
+  if (!erzwingen && art === 'l' && ansicht.art === 'l' && ansicht.id === id) {
+    if (rueckSprung && location.hash === rueckSprung.hash) {
+      springZurueck();
+      if (leisteJetzt) leisteJetzt.aktualisiere();
+      return;
+    }
+    scrolleZu(abschnitt);
+    return;
+  }
   if (!erzwingen && art === 'n' && ansicht.art === 'n' && ansicht.id === id) { scrolleZu(abschnitt); return; }
   aufraeumenJetzt();
   ansicht = { art: art || 'karte', id: id || '', text: '', pfad: '' };
@@ -223,6 +272,15 @@ async function route(erzwingen = false, grund = 'navigation') {
   }
   aktualisiereRang();
   if (grund === 'navigation') haupt.focus({ preventScroll: true });
+}
+
+// Zurück an die Stelle vor dem Sprung zum Prüfstand: der gemerkte Kasten steht wieder genau dort
+function springZurueck() {
+  const r = rueckSprung;
+  rueckSprung = null;
+  if (!r) return;
+  const top = r.anker && r.anker.isConnected ? window.scrollY + r.anker.getBoundingClientRect().top - r.versatz : r.y;
+  window.scrollTo({ top: Math.max(0, top), behavior: sanft() });
 }
 
 function scrolleZu(abschnitt) {
@@ -258,7 +316,8 @@ async function zeigeKarte() {
     }
   }
   const abschnittText = ziel && ziel.schritt
-    ? esc(`Schritt ${ziel.schritt.nr} von ${ziel.schritt.von}: ${ziel.schritt.titel}` + (ziel.schritt.min ? ` · ≈ ${ziel.schritt.min} Min` : ''))
+    ? esc(ziel.schritt.allesErledigt ? 'Alle Schritte erledigt: weiter im Prüfstand'
+      : `Schritt ${ziel.schritt.nr} von ${ziel.schritt.von}: ${ziel.schritt.titel}` + (ziel.schritt.min ? ` · ≈ ${ziel.schritt.min} Min` : '') + (ziel.schritt.rest > (ziel.schritt.min || 0) ? ` · Lektion noch ≈ ${ziel.schritt.rest} Min` : ''))
     : ziel && ziel.abschnitt
     ? 'Abschnitt: ' + esc(ziel.abschnittTitel || ziel.abschnitt.replace(/-/g, ' '))
     : `${esc(ziel ? ziel.lektion.minuten : '')} Minuten`;
@@ -296,11 +355,40 @@ async function zeigeKarte() {
   </div>`;
   if (kurs.module.length) {
     const rahmen = document.getElementById('karte');
-    const schmal = matchMedia('(max-width: 1100px)');
+    // Bis 1300 px die schmale Karte: Die breite wäre dort nur noch 7 bis 8 px groß beschriftet
+    const schmal = matchMedia('(max-width: 1300px)');
     const male = () => zeichneKarte(rahmen, kurs.module, status, akt, schmal.matches);
     male();
     schmal.addEventListener('change', male);
     aufraeumen.push(() => schmal.removeEventListener('change', male));
+  }
+}
+
+// Kopierknopf an Code-Blöcken (Python, Terminal, Text), damit lange Datenzeilen nicht abgetippt werden müssen
+function kopierKnoepfe(wurzel) {
+  for (const fig of wurzel.querySelectorAll('figure.block-code')) {
+    const cap = fig.querySelector('figcaption');
+    const pre = fig.querySelector('pre');
+    if (!cap || !pre || cap.querySelector('.kopier-knopf')) continue;
+    const k = document.createElement('button');
+    k.type = 'button';
+    k.className = 'kopier-knopf';
+    k.textContent = 'Kopieren';
+    k.setAttribute('aria-label', 'Code kopieren');
+    k.addEventListener('click', async () => {
+      const text = pre.textContent;
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+        ta.remove();
+      }
+      k.textContent = ok ? 'Kopiert ✓' : 'Markier den Code selbst';
+      setTimeout(() => { k.textContent = 'Kopieren'; }, 1800);
+    });
+    cap.appendChild(k);
   }
 }
 
@@ -341,6 +429,7 @@ async function zeigeLektion(id, abschnitt) {
   const { daten, rumpf } = parseFrontmatter(text);
   const kontrollen = kontrollenAus(rumpf);
   const kurzIds = String(daten.kurzversion || '').split(/[,\s]+/).filter(x => /^K\d+$/i.test(x)).map(x => x.toUpperCase());
+  aktLektion = { id, kontrollen };
   const naechsteL = naechste(id);
   const modul = kurs.module.find(m => m.lektionen.includes(l));
   const boss = l.art === 'boss';
@@ -383,18 +472,24 @@ async function zeigeLektion(id, abschnitt) {
     </article>
     <aside class="pruefstand" id="pruefstand" aria-label="Prüfstand"></aside>
   </div>
-  <a class="knopf pruef-sprung" id="pruef-sprung" href="#/l/${esc(id)}/pruefstand" hidden>Prüfstand</a>`;
+  <div class="leiste" id="leiste" hidden>
+    <button class="leiste-timer" id="leiste-timer" type="button" hidden></button>
+    <span class="leiste-schritt" id="leiste-schritt" aria-live="off"></span>
+    <a class="knopf klein pruef-sprung" id="pruef-sprung" href="#/l/${esc(id)}/pruefstand">Prüfstand</a>
+    <button class="knopf klein rueck-sprung" id="rueck-sprung" type="button" hidden></button>
+  </div>`;
 
   const inhalt = document.getElementById('lektion-inhalt');
   inhalt.innerHTML = renderMarkdown(rumpf, linkCtx());
   markiereUeberlauf(inhalt);
+  kopierKnoepfe(inhalt);
   const abschnitte = gliedere(inhalt);
   baueSchiene(abschnitte, id);
-  const schritte = baueSchritte(inhalt, id);
+  const schritte = baueSchritte(inhalt, id, new Set(kontrollen.map(k => k.id)));
   merkeHinweise(inhalt, id);
   baueVorhersagen(inhalt, id);
   const aufgabe = abschnitte.find(a => a.id === 'aufgabe') || abschnitte[0] || null;
-  baueWeiter(inhalt, l, naechsteL, aufgabe);
+  baueWeiter(inhalt, l, naechsteL, aufgabe, kurzIds);
   const verdeck = verdeckeSollwerte(inhalt);
   await montiereWidgets(inhalt, id);
   let kurzAn = false;
@@ -402,7 +497,8 @@ async function zeigeLektion(id, abschnitt) {
   const timerKnopf = document.getElementById('timer');
   aufraeumen.push(timer.knopf(timerKnopf, () => (kurzAn ? 5 : (+l.minuten || 25)), id));
   timerKnopf.addEventListener('timer', () => arbeit(id));
-  platzierePruefstand(inhalt);
+  leisteJetzt = platzierePruefstand(inhalt, id);
+  timer.zeigeNeu();
 
   const ueberKnopf = document.getElementById('ueberspringen');
   if (ueberKnopf) {
@@ -413,7 +509,8 @@ async function zeigeLektion(id, abschnitt) {
     document.getElementById('ueberspringen-geliehen').addEventListener('click', () => {
       const s = fortschritt.lektion(id);
       if (!s.geliehen && !s.fertig) {
-        fortschritt.aendere(d => { s.geliehen = true; s.geliehenAm = Date.now(); merkeArbeit(d, id); });
+        // Überspringen bringt keine XP. XP für „geliehen“ gibt es nur über den Notausgang im Prüfstand.
+        fortschritt.aendere(d => { s.geliehen = true; s.uebersprungen = true; s.geliehenAm = Date.now(); merkeArbeit(d, id); });
         toast(id + ' steht jetzt unter „Rest offen“. Später baust du sie selbst.', 'gut', 5000);
       }
       location.hash = '#/l/' + naechsteL.id;
@@ -434,6 +531,8 @@ async function zeigeLektion(id, abschnitt) {
       else if (sessionStorage.getItem('kivn.kurz') === id) sessionStorage.removeItem('kivn.kurz');
       if (an && vomKlick) {
         if (box) box.scrollIntoView({ behavior: sanft(), block: 'start' });
+        // Die 5 Minuten laufen sofort, außer ein Fokus-Timer läuft schon
+        if (!timer.laeuft()) { timer.starte(5, id); toast('Fokus-Timer: 5 Minuten laufen.', 'gut', 2200); }
         arbeit(id);
       }
     };
@@ -495,11 +594,13 @@ function baueSchiene(abschnitte, id) {
 }
 
 // „Tu das“-Schritte abhaken
-function baueSchritte(inhalt, id) {
+function baueSchritte(inhalt, id, kontrollIds = new Set()) {
   const boxen = [...inhalt.querySelectorAll('.callout-todo')];
   const setzer = [];
   boxen.forEach((box, i) => {
     box.id = 'schritt-' + (i + 1);
+    // Diese Kontrollwerte nennt der Schritt. Sind alle grün, gilt er als erledigt.
+    box.dataset.ks = kIdsIn(box.textContent).filter(k => kontrollIds.has(k)).join(',');
     const knopf = document.createElement('button');
     knopf.type = 'button';
     knopf.className = 'knopf klein erledigt-knopf';
@@ -583,7 +684,7 @@ function baueVorhersagen(inhalt, id) {
   });
 }
 
-function baueWeiter(inhalt, l, naechsteL, aufgabe) {
+function baueWeiter(inhalt, l, naechsteL, aufgabe, kurzIds = []) {
   const sek = inhalt.querySelector('section[data-abschnitt="hier-geht-es-weiter"]');
   if (!sek) return;
   sek.classList.add('weiter-ende');
@@ -599,10 +700,12 @@ function baueWeiter(inhalt, l, naechsteL, aufgabe) {
   kurz.className = 'kurz-weiter';
   const ab = aufgabe ? `<a href="#/l/${l.id}/${encodeURIComponent(aufgabe.id)}">${esc(aufgabe.titel)}</a>` : 'Aufgabe';
   const boxen = [...inhalt.querySelectorAll('.callout-todo')];
-  const fertig = (fortschritt.status(l.id) || {}).schritte || [];
-  const erster = boxen.findIndex((b, k) => !fertig.includes(k));
-  const start = erster >= 0 ? `<a href="#/l/${l.id}/schritt-${erster + 1}">Schritt ${erster + 1}</a>` : ab;
-  kurz.innerHTML = `<p><b>Kurzversion: Das reicht für heute.</b> Nächstes Mal machst du den Rest von ${esc(l.id)}, ab ${start}. „Weiter, wo du warst“ auf der Karte bringt dich zum ersten ▶-Schritt, den du noch nicht abgehakt hast. Ist die Kurzversion grün, steht der Rest auf der Karte unter „Rest offen“.</p>
+  // Erster Schritt nach dem letzten Kasten, der einen Kontrollwert der Kurzversion nennt
+  let nachKurz = -1;
+  boxen.forEach((b, i) => { if (kIdsIn(b.textContent).some(k => kurzIds.includes(k))) nachKurz = i; });
+  const erster = nachKurz + 1 < boxen.length ? nachKurz + 1 : -1;
+  const start = erster >= 0 ? `<a href="#/l/${l.id}/schritt-${erster + 1}">Schritt ${erster + 1}: ${esc(schrittInfo(boxen[erster]).titel)}</a>` : ab;
+  kurz.innerHTML = `<p><b>Kurzversion: Das reicht für heute.</b> Nächstes Mal machst du den Rest von ${esc(l.id)}, ab ${start}. „Weiter, wo du warst“ auf der Karte bringt dich dorthin, und der Rest steht unter „Rest offen“.</p>
     <p><a class="knopf primaer" href="#/">Zur Karte</a>${naechsteL ? ` <a class="knopf" href="#/l/${naechsteL.id}">Trotzdem weiter: ${esc(naechsteL.id)}</a>` : ''}</p>`;
   sek.appendChild(kurz);
 }
@@ -641,14 +744,15 @@ function verdeckeSollwerte(inhalt) {
       if (neu) {
         const hinweis = document.createElement('p');
         hinweis.className = 'hinweis-zeile';
-        hinweis.textContent = 'Sollwerte sind verdeckt, damit deine Vorhersage zählt. Ein Klick zeigt einen Wert. Trägst du im Prüfstand etwas ein, erscheint er von selbst.';
+        hinweis.textContent = 'Sollwerte sind verdeckt, damit deine Vorhersage zählt. Ein Klick zeigt einen Wert. Von selbst erscheint er, sobald dein Wert grün ist oder nach dem zweiten Fehlversuch.';
         (tab.closest('.tabelle-wrap') || tab).before(hinweis);
       }
     }
   }
   return {
-    pruefe(eingaben, fertig) {
-      for (const [k, zeigen] of zellen) if (fertig || String(eingaben[k] || '').trim()) zeigen();
+    // zeigen(k): true, wenn K grün ist oder der Sollwert nach dem 2. Fehlversuch ohnehin im Prüfstand steht
+    pruefe(zeigen, fertig) {
+      for (const [k, aufdecken] of zellen) if (fertig || zeigen(k)) aufdecken();
     }
   };
 }
@@ -671,25 +775,87 @@ async function montiereWidgets(wurzel, lektionId) {
 }
 
 // Schmale Fenster (Terminal links, Browser rechts): Prüfstand direkt hinter die Kontrollwerte
-function platzierePruefstand(inhalt) {
+// Dazu unten eine Leiste: Timer, Schritt im Blick, Restzeit, Sprung zum Prüfstand und zurück.
+function platzierePruefstand(inhalt, id) {
   const ps = document.getElementById('pruefstand');
   const huelle = document.querySelector('.ansicht.lektion');
+  const leiste = document.getElementById('leiste');
   const sprung = document.getElementById('pruef-sprung');
+  const rueck = document.getElementById('rueck-sprung');
+  const schrittEl = document.getElementById('leiste-schritt');
   const schmal = matchMedia('(max-width: 1100px)');
+  let psSichtbar = false;
+  const aktualisiere = () => {
+    if (leiste.hidden) return;
+    const boxen = [...inhalt.querySelectorAll('.callout-todo')];
+    let nr = 0;
+    // Schritt im Blick: letzter Kasten, der über der Leselinie (oberes Viertel) beginnt
+    boxen.forEach((b, i) => { if (b.getBoundingClientRect().top < innerHeight * 0.25) nr = i + 1; });
+    const fertig = (fortschritt.status(id) || {}).schritte || [];
+    const gruen = gruenKs(id);
+    const erledigt = i => {
+      const ks = (boxen[i].dataset.ks || '').split(',').filter(Boolean);
+      return fertig.includes(i) || (!!gruen && ks.length > 0 && ks.every(k => gruen.has(k)));
+    };
+    const rest = boxen.reduce((s, b, i) => s + (i >= Math.max(0, nr - 1) && !erledigt(i) ? schrittInfo(b).min : 0), 0);
+    schrittEl.textContent = boxen.length
+      ? (nr ? `Schritt ${nr}/${boxen.length}` : `${boxen.length} Schritte`) + (rest ? ` · noch ≈ ${rest} Min` : ' · alle erledigt')
+      : '';
+    sprung.classList.toggle('weg', psSichtbar);
+    rueck.hidden = !(rueckSprung && psSichtbar);
+    rueck.textContent = '↩ zurück' + (rueckSprung && rueckSprung.nr ? ' zu Schritt ' + rueckSprung.nr : '');
+  };
   const platziere = () => {
     const kw = inhalt.querySelector('section[data-abschnitt="kontrollwerte"]');
     if (schmal.matches && kw) { if (kw.nextElementSibling !== ps) kw.after(ps); }
     else if (ps.parentElement !== huelle) huelle.appendChild(ps);
-    sprung.hidden = !schmal.matches;
+    leiste.hidden = !schmal.matches;
+    document.documentElement.classList.toggle('mit-leiste', schmal.matches);
+    aktualisiere();
   };
+  // Sprung zum Prüfstand: Stelle merken, damit „↩ zurück“ und die Zurück-Taste dorthin führen
+  sprung.addEventListener('click', e => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const nr = (schrittEl.textContent.match(/^Schritt (\d+)/) || [])[1];
+    const boxen = [...inhalt.querySelectorAll('.callout-todo')];
+    const anker = (nr && boxen[+nr - 1]) || [...inhalt.querySelectorAll(':scope > section')].find(sk => sk.getBoundingClientRect().bottom > 0) || null;
+    rueckSprung = { y: window.scrollY, nr: nr ? +nr : 0, hash: location.hash, anker, versatz: anker ? anker.getBoundingClientRect().top : 0 };
+    if (!location.hash.endsWith('/pruefstand')) history.pushState(null, '', '#/l/' + id + '/pruefstand');
+    scrolleZu('pruefstand');
+    aktualisiere();
+  });
+  rueck.addEventListener('click', () => {
+    if (!rueckSprung) return;
+    if (location.hash !== rueckSprung.hash && location.hash.endsWith('/pruefstand')) { history.back(); return; }
+    springZurueck();
+    aktualisiere();
+  });
+  const timerKnopf = document.getElementById('leiste-timer');
+  timerKnopf.addEventListener('click', () => { timer.klick(); arbeit(id); });
+  let rahmen = 0;
+  const beimScrollen = () => { if (!rahmen) rahmen = requestAnimationFrame(() => { rahmen = 0; aktualisiere(); }); };
+  addEventListener('scroll', beimScrollen, { passive: true });
+  const beimAendern = () => aktualisiere();
+  fortschritt.addEventListener('aenderung', beimAendern);
+  fortschritt.addEventListener('extern', beimAendern);
   platziere();
   schmal.addEventListener('change', platziere);
   let beob = null;
   if ('IntersectionObserver' in window) {
-    beob = new IntersectionObserver(e => sprung.classList.toggle('weg', e[0].isIntersecting));
+    beob = new IntersectionObserver(e => { psSichtbar = e[0].isIntersecting; aktualisiere(); });
     beob.observe(ps);
   }
-  aufraeumen.push(() => { schmal.removeEventListener('change', platziere); if (beob) beob.disconnect(); });
+  aufraeumen.push(() => {
+    schmal.removeEventListener('change', platziere);
+    removeEventListener('scroll', beimScrollen);
+    fortschritt.removeEventListener('aenderung', beimAendern);
+    fortschritt.removeEventListener('extern', beimAendern);
+    cancelAnimationFrame(rahmen);
+    document.documentElement.classList.remove('mit-leiste');
+    if (beob) beob.disconnect();
+  });
+  return { aktualisiere };
 }
 
 // ------------------------------------------------------------------ Prüfstand
@@ -701,7 +867,7 @@ function bauePruefstand(box, l, kontrollen, kurzIds, { schritte, verdeck }) {
   box.innerHTML = `
   <section class="panel" aria-labelledby="pt">
     <h2 id="pt">Prüfstand</h2>
-    <p class="klein">Trag deine Ergebnisse ein oder füg die Ausgabe deines Programms ein. Geprüft wird, sobald du kurz innehältst oder Enter drückst. Tipp: Druck K1, sobald du ihn hast, und prüf gleich.</p>
+    <p class="klein">Trag deine Ergebnisse ein oder füg die Ausgabe deines Programms ein. Stimmt ein Wert, wird er sofort grün. Ob er falsch ist, sagt der Prüfstand erst nach Enter oder wenn du das Feld verlässt. Tipp: Druck K1, sobald du ihn hast, und prüf gleich.</p>
     <p class="kurz-banner" id="kurz-banner" hidden></p>
     <div id="kontrollen"></div>
     ${kontrollen.length ? `<label class="sr-only" for="einfuegen">Programmausgabe einfügen</label>
@@ -728,20 +894,18 @@ function bauePruefstand(box, l, kontrollen, kurzIds, { schritte, verdeck }) {
 
   const urteil = box.querySelector('#urteil');
   const banner = box.querySelector('#kurz-banner');
-  // Beim Tippen nicht sofort rot: geprüft wird nach 1 s Pause, bei Enter oder beim Verlassen des Feldes.
-  const tipptGerade = new Set();
-  const tippUhr = new Map();
+  // Grün kommt sofort. Rot und die Zählung der Fehlversuche erst, wenn der Wert „abgeschickt“ ist:
+  // Enter, Tab, Feld verlassen, Ausgabe eingefügt oder schon gespeichert. Wer stückweise abtippt, sieht kein Rot.
+  const bestaetigt = new Set();
   const fehl = new Map();
-  function tippen(k) {
-    tipptGerade.add(k);
-    clearTimeout(tippUhr.get(k));
-    tippUhr.set(k, setTimeout(() => fertigGetippt(k), 1000));
-  }
+  for (const k of kontrollen) if (String(st.eingaben[k.id] ?? '').trim()) bestaetigt.add(k.id);
+  function tippen(k) { bestaetigt.delete(k); }
   function fertigGetippt(k) {
-    clearTimeout(tippUhr.get(k));
-    if (tipptGerade.delete(k) && box.isConnected) pruefeAlle();
+    const feld = box.querySelector('#in-' + k);
+    if (!feld || !String(feld.value).trim() || bestaetigt.has(k)) return;
+    bestaetigt.add(k);
+    if (box.isConnected) pruefeAlle();
   }
-  aufraeumen.push(() => { for (const u of tippUhr.values()) clearTimeout(u); });
   if (kontrollen.some(k => /^=\s*Hash\(/i.test(String(k.soll || '')))) {
     import('./modelle.js').then(m => m.modellListe()).then(liste => {
       for (const m of liste.mac || []) if (m.sha256) pruefKontext.hashes['mac:' + m.name] = m.sha256;
@@ -768,7 +932,7 @@ function bauePruefstand(box, l, kontrollen, kurzIds, { schritte, verdeck }) {
       zeile.hidden = kurz && kurzIds.length > 0 && !kurzIds.includes(k.id);
       const r = pruefe(k, eingaben[k.id], eingaben, pruefKontext);
       ergebnis[k.id] = r.ok;
-      const zeigFalsch = r.ok === false && !tipptGerade.has(k.id);
+      const zeigFalsch = r.ok === false && bestaetigt.has(k.id);
       if (zeigFalsch) {
         const wert = String(eingaben[k.id] ?? '');
         const f = fehl.get(k.id) || { n: 0, letzter: null };
@@ -797,20 +961,21 @@ function bauePruefstand(box, l, kontrollen, kurzIds, { schritte, verdeck }) {
         klasse = ' ok';
         text = kurz && kurzIds.length ? 'Kurzversion geschafft!' : s.geliehen ? 'Alles grün, mit geliehener Lösung.' : 'Alles grün. Lektion geschafft!';
       } else if (!eingetragen) {
-        text = 'Noch nichts eingetragen. Fang mit ' + aktiv[0] + ' an.';
+        text = 'Noch nichts eingetragen. Fang mit ' + aktiv[0] + ' an oder kopier die Ausgabe aus dem Terminal ins Feld darüber.';
       } else {
         klasse = ok ? ' teil' : '';
-        text = `${ok} von ${n} passen` + (!kurz && kurzOk ? ' · Kurzversion geschafft ✓' : '');
+        text = `${ok} von ${n} passen`;
       }
     }
     urteil.className = 'urteil' + klasse;
     urteil.textContent = text;
     const sprung = document.getElementById('pruef-sprung');
     if (sprung) sprung.textContent = n ? `Prüfstand · ${ok} von ${n} ✓` : 'Prüfstand';
-    verdeck.pruefe(eingaben, !!s.fertig);
+    verdeck.pruefe(k => ergebnis[k] === true || (fehl.get(k) || { n: 0 }).n >= 2, !!s.fertig);
+    if (leisteJetzt) leisteJetzt.aktualisiere();
     if (feiern) {
       if (alleOk) geschafft();
-      else if (kurzOk) kurzGeschafft();
+      else if (kurzOk && kurz) kurzGeschafft();   // „Kurzversion“ nur im 5-Minuten-Modus
     }
     info();
   }
@@ -837,7 +1002,9 @@ function bauePruefstand(box, l, kontrollen, kurzIds, { schritte, verdeck }) {
     fortschritt.aendere(d => { s.fertig = true; s.fertigAm = Date.now(); merkeArbeit(d, id); });
     const nachher = bilanz(fortschritt.daten, kurs.lektionen);
     strahl(l.art === 'boss');
-    toast('+' + (l.art === 'boss' ? XP.boss : XP.lektion) + ' XP · ' + id + ' geschafft!', 'gut', 5000);
+    const voll = l.art === 'boss' ? XP.boss : XP.lektion;
+    const plus = nachher.xp - vorher.xp;
+    toast('+' + plus + ' XP · ' + id + ' geschafft!' + (plus < voll ? ' Zusammen mit der Kurzversion ' + voll + ' XP.' : ''), 'gut', 5000);
     if (nachher.rang !== vorher.rang) setTimeout(() => toast('Neuer Rang: ' + nachher.rang, 'gut', 6000), 700);
     // Lange Module: Halbzeit feiern, damit es zwischen zwei Bossen ein Zwischenziel gibt
     const mod = kurs.module.find(mm => mm.lektionen.includes(l));
@@ -894,7 +1061,7 @@ function bauePruefstand(box, l, kontrollen, kurzIds, { schritte, verdeck }) {
     if (!passend.length) return;
     fortschritt.aendere(d => {
       const s = fortschritt.lektion(id);
-      for (const [k, v] of passend) { s.eingaben[k] = v; (s.eingabenT = s.eingabenT || {})[k] = Date.now(); box.querySelector('#in-' + k).value = v; }
+      for (const [k, v] of passend) { s.eingaben[k] = v; (s.eingabenT = s.eingabenT || {})[k] = Date.now(); box.querySelector('#in-' + k).value = v; bestaetigt.add(k); }
       merkeArbeit(d, id);
     }, true);
     pruefeAlle();
@@ -915,11 +1082,11 @@ function bauePruefstand(box, l, kontrollen, kurzIds, { schritte, verdeck }) {
     const s = fortschritt.lektion(id);
     if (!s.geliehen) {
       geliehenGemeldet = true;
-      fortschritt.aendere(d => { s.geliehen = true; s.geliehenAm = Date.now(); merkeArbeit(d, id); });
+      fortschritt.aendere(d => { s.geliehen = true; s.uebersprungen = false; s.geliehenAm = Date.now(); merkeArbeit(d, id); });
       toast(id + ' ist als geliehen markiert und steht auf der Karte unter „Rest offen“. Weiter geht’s, später baust du sie selbst.', 'gut', 6000);
       pruefeAlle(false);
     } else {
-      fortschritt.aendere(() => { s.geliehen = false; });
+      fortschritt.aendere(() => { s.geliehen = false; delete s.uebersprungen; });
       toast('Markierung entfernt. Sind alle Werte grün, zählt die Lektion als geschafft.', 'gut');
       pruefeAlle(true);
     }
@@ -930,7 +1097,10 @@ function bauePruefstand(box, l, kontrollen, kurzIds, { schritte, verdeck }) {
     const s = fortschritt.lektion(id);
     for (const k of kontrollen) {
       const eingabe = box.querySelector('#in-' + k.id);
-      if (eingabe && document.activeElement !== eingabe) eingabe.value = s.eingaben[k.id] || '';
+      if (eingabe && document.activeElement !== eingabe) {
+        eingabe.value = s.eingaben[k.id] || '';
+        if (String(eingabe.value).trim()) bestaetigt.add(k.id); else bestaetigt.delete(k.id);
+      }
     }
     schritte.auffrischen();
     pruefeAlle(false);
@@ -962,6 +1132,7 @@ async function zeigeNotiz(name, abschnitt) {
   const { rumpf } = parseFrontmatter(text);
   haupt.innerHTML = `<div class="ansicht notiz inhalt" id="notiz">${renderMarkdown(rumpf, linkCtx())}</div>`;
   markiereUeberlauf(document.getElementById('notiz'));
+  kopierKnoepfe(document.getElementById('notiz'));
   await montiereWidgets(document.getElementById('notiz'), null);
   if (abschnitt) setTimeout(() => scrolleZu(abschnitt), 60); else window.scrollTo(0, 0);
   scrollWiederherstellen();
@@ -1052,7 +1223,7 @@ function zeigeFortschritt() {
       const k = document.getElementById('import');
       if (k) k.focus();
     } catch (err) {
-      toast(err instanceof SyntaxError ? 'Das ist keine Fortschritts-Datei. Nimm die Datei, die „Exportieren“ gespeichert hat.' : err.message, 'fehler');
+      toast(err instanceof SyntaxError ? 'Das ist keine Fortschritts-Datei. Nimm die Datei, die „Fortschritt als Datei sichern“ gespeichert hat.' : err.message, 'fehler');
     }
   });
   document.getElementById('reset').addEventListener('click', () => {
@@ -1073,6 +1244,20 @@ function zeigeAbschluss() {
   const nochOffen = kurs.lektionen.filter(l => status(l.id) !== 'fertig');
   const lernzeit = kurs.lektionen.filter(l => status(l.id) === 'fertig').reduce((s, l) => s + minuten(l), 0);
   const zusatz = l => (status(l.id) === 'kurz' ? ' · Kurzversion' : status(l.id) === 'geliehen' ? ' · geliehen' : '');
+  // Kleines Protokoll deines Wegs aus dem gespeicherten Fortschritt
+  const staende = kurs.lektionen.map(l => fortschritt.status(l.id)).filter(Boolean);
+  const zeiten = staende.map(s => s.fertigAm).filter(Boolean).sort((a, c) => a - c);
+  const tag = ms => new Date(ms).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const stufe3 = staende.filter(s => (s.hinweis || 0) >= 3).length;
+  const ohneHinweis = kurs.lektionen.filter(l => { const s = fortschritt.status(l.id); return s && s.fertig && !s.hinweis; }).length;
+  const log = [
+    '$ ki-von-null --abschluss',
+    zeiten.length ? 'erste Lektion geschafft:  ' + tag(zeiten[0]) : '',
+    zeiten.length ? 'letzte Lektion geschafft: ' + tag(zeiten[zeiten.length - 1]) : '',
+    'ohne jeden Hinweis:       ' + ohneHinweis + ' Lektionen',
+    'Pseudocode (Stufe 3):     ' + stufe3 + '-mal geöffnet',
+    'Rang:                     ' + b.rang
+  ].filter(Boolean).join('\n');
   haupt.innerHTML = `<div class="ansicht notiz inhalt abschluss">
     <pre class="banner" aria-hidden="true">${esc(BANNER)}</pre>
     <h1>${geschafft ? 'Geschafft. Deine KI ist von null gebaut.' : 'Fast geschafft.'}</h1>
@@ -1084,6 +1269,7 @@ function zeigeAbschluss() {
       <span><b>${esc(b.rang)}</b>Rang</span>
       <span><b>${dauerText(lernzeit)}</b>Lernzeit laut Plan</span>
     </div>
+    <figure class="block-code"><figcaption>Dein Weg</figcaption><pre class="code"><code>${esc(log)}</code></pre></figure>
     ${nochOffen.length ? `<h2>Noch offen</h2><p class="chips">${nochOffen.map(l => `<a class="chip ${status(l.id)}" href="#/l/${l.id}">${esc(l.id)}${zusatz(l)}</a>`).join(' ')}</p>` : ''}
     <h2>Was du gebaut hast</h2>
     <ul class="bau-liste">${kurs.module.map(m => `<li><span class="haken">${m.lektionen.every(l => status(l.id) === 'fertig') ? '✓' : '·'}</span> M${m.nr} ${esc(m.name)}</li>`).join('')}</ul>
@@ -1100,8 +1286,8 @@ function zeigeAbschluss() {
 // Warum der Archiv-Ordner nicht erreichbar ist (Antwort des Servers)
 const ZUSTAND = {
   fehlt: 'Der Ordner ist gerade nicht erreichbar. Ist die Time Capsule oder dein Plan-B-Ordner verbunden? Tippfehler im Pfad? Siehe L45.',
-  zugriff: 'Kein Zugriff: macOS lässt Terminal nicht in diesen Ordner. Systemeinstellungen → Datenschutz & Sicherheit → Dateien und Ordner → Terminal: „Netzwerkvolumes“ einschalten (USB-Stick: „Wechselvolumes“). Danach Terminal mit ⌘Q beenden und Start.command neu starten. Kein Schalter da? KI Pannenhilfe, „Die Time Capsule ist nicht erreichbar“.',
-  zeit: 'Der Ordner antwortet gerade nicht. Vielleicht läuft die Platte der Time Capsule erst an. 15 Sekunden warten, dann nochmal „Speichern und prüfen“.',
+  zugriff: 'Kein Zugriff: macOS lässt Terminal nicht in diesen Ordner. Systemeinstellungen → Datenschutz & Sicherheit → Dateien und Ordner → Terminal: „Netzwerkvolumes“ einschalten (USB-Stick: „Wechselvolumes“, iCloud: „iCloud Drive“). Danach Terminal mit ⌘Q beenden und Start.command neu starten. Kein Schalter da? KI Pannenhilfe, „Die Time Capsule ist nicht erreichbar“.',
+  zeit: 'Der Ordner antwortet gerade nicht. Vielleicht läuft die Platte der Time Capsule erst an, oder ein Fenster „Terminal möchte auf … zugreifen“ wartet hinter dem Browser. 15 Sekunden warten, dann nochmal „Speichern und prüfen“.',
 };
 
 async function zeigeEinstellungen() {
@@ -1112,7 +1298,7 @@ async function zeigeEinstellungen() {
   haupt.innerHTML = `<div class="ansicht notiz inhalt">
     <h1>Einstellungen</h1>
     <h2>Ordner für die Archiv-Kopie</h2>
-    <p>Hier liegt die Archiv-Kopie deiner Modelldatei: auf der Time Capsule (Fall A in L45) oder bei Plan B auf einem USB-Stick oder in iCloud Drive. Die zweite Kopie liegt immer auf dem Mac in <code>modelle/</code>. Den Pfad bekommst du so: Ordner im Finder auswählen, <kbd>⌥</kbd> gedrückt halten, Rechtsklick, „… als Pfadname kopieren“. Oder im Terminal: <code>cd</code> und ein Leerzeichen tippen, den Ordner ins Fenster ziehen, Enter, dann <code>pwd</code>.</p>
+    <p>Hier liegt die Archiv-Kopie deiner Modelldatei: auf der Time Capsule (Fall A in L45) oder bei Plan B auf einem USB-Stick oder in iCloud Drive. Die zweite Kopie liegt immer auf dem Mac in <code>modelle/</code>. Den Pfad bekommst du so: Ordner im Finder auswählen, <kbd>⌥</kbd> gedrückt halten, Rechtsklick, „… als Pfadname kopieren“. Oder im Terminal: <code>cd</code> und ein Leerzeichen tippen, den Ordner ins Fenster ziehen, Enter, dann <code>pwd</code>. Danach <code>cd -</code>, damit das Terminal wieder in deinem Ordner steht und nichts das Auswerfen blockiert.</p>
     <label class="feld-label" for="tc">Pfad des Ordners</label>
     <div class="eingabe-zeile"><input type="text" id="tc" class="feld" placeholder="/Volumes/Data/KI-Modelle" value="${esc(e.timecapsule || '')}"><button class="knopf primaer" id="tc-speichern" type="button">Speichern und prüfen</button></div>
     <p class="status-zeile" id="tc-status" aria-live="polite"></p>
@@ -1193,7 +1379,7 @@ async function start() {
   beobachteKopf();
   timer.einrichten({
     ende: () => toast('Zeit um. Steh kurz auf, trink etwas. Danach: weiter oder Schluss für heute. Beides ist okay.', 'gut', 12000),
-    tonHinweis: () => toast('Dein Fokus-Timer läuft weiter. Klick einmal irgendwo in die Seite, dann klingelt er am Ende auch.', 'gut', 7000)
+    tonHinweis: () => toast('Dein Fokus-Timer läuft weiter. Klick einmal irgendwo in die Seite, dann klingelt er am Ende auch.', 'gut', 14000)
   });
   try {
     await Promise.all([ladeKurs(), fortschritt.laden()]);
@@ -1222,7 +1408,9 @@ async function start() {
       await liveAuffrischen(datei);
     },
     beiModell: (datei, d = {}) => {
-      if (d.ort === 'tc' && d.wie === 'weg') toast('Archiv-Kopie ' + datei + ' nicht mehr erreichbar. Ist die Time Capsule weg? Das Finale nimmt die Kopie auf dem Mac, siehe Plan B in L45.', 'fehler', 8000);
+      const wo = d.ort === 'tc' ? 'Archiv-Kopie' : 'Kopie auf dem Mac';
+      if (d.heil === false) toast(wo + ' ' + datei + ' ist kaputt, etwa eine abgebrochene Kopie. Kopiere die heile Kopie darüber, nie andersherum (L45, Pannenhilfe).', 'fehler', 9000);
+      else if (d.ort === 'tc' && d.wie === 'weg') toast('Archiv-Kopie ' + datei + ' nicht mehr erreichbar. Ist die Time Capsule weg? Das Finale nimmt die Kopie auf dem Mac, siehe Plan B in L45.', 'fehler', 8000);
       else if (d.ort === 'tc' && d.wie === 'neu') toast('Archiv-Kopie wieder da: ' + datei, 'gut');
       else if (d.wie === 'weg') toast('Modell nicht mehr da: ' + datei, 'fehler', 6000);
       else if (d.wie === 'neu') toast('Neues Modell: ' + datei, 'gut');

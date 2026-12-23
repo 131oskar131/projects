@@ -7,7 +7,7 @@ modulname: Weltkarte
 art: lektion
 aufgabe: kaputt machen
 minuten: 20
-kurzversion: K1
+kurzversion: K1, K4
 mathe: ja
 weiter: B11
 ---
@@ -18,14 +18,19 @@ weiter: B11
 > Du änderst jedes Pixel um höchstens 0.1, kaum zu sehen. Danach erkennt dein Ziffern-Netz fast nichts mehr.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur K1: Genauigkeit deines Ziffern-Netzes auf den ersten 1000 Validierungsbildern.
+> 1. In `l56_sicherheit.py`: Ziffern-Modell aus B6 laden. **K1:** Genauigkeit auf den ersten 1000 Validierungsbildern.
+> 2. Erweitere `mlp_verlust` um `mit_dx`, beschrieben unter „Aufgabe“.
+> 3. Test am kleinen Netz: X, y und P aus deinem `l20_netz.py`, dann `mlp_verlust(P, X, y, mit_dx=True)`. **K4:** `dx[0, 0]`.
+>
+> Den Angriff machst du beim nächsten Mal.
 
 ## Wozu?
 Goodfellow und andere (2014) legten ein unsichtbares Rauschen auf ein Pandafoto. Das Netz sah danach mit 99.3 % Sicherheit einen Gibbon. Solche Angriffsbilder heißen Adversarial Examples. Bei Sprachmodellen gibt es Ähnliches: versteckte Anweisungen im Text, Prompt Injection genannt.
 
 ## Formel
 ```formel
-x_neu = clip(x + ε · sign(∂L/∂x), 0, 1)      ε: Stärke,  sign: −1, 0 oder 1,  clip: zurück in 0 bis 1
+x_neu = clip(x + ε · sign(∂L/∂x), 0, 1)
+ε: Stärke,  sign: −1, 0 oder 1,  clip: zurück in 0 bis 1
 ```
 Rechenbeispiel mit ε = 0.1: Pixel 0.3 mit Gradient −2.5 wird 0.3 − 0.1 = 0.2. Pixel 0.95 mit Gradient 4 wird 1.05, clip macht daraus 1.0.
 
@@ -46,7 +51,7 @@ Erweitere in deiner `ki.py` die Funktion zu `mlp_verlust(p, X, y, mit_dx=False)`
 > K1 (Liste darunter) braucht die Erweiterung noch nicht: Miss ihn und prüf ihn sofort im Prüfstand.
 
 > [!todo] ▶ Tu das: Erweitern (3 Min)
-> Bau die Erweiterung. Prüf: dx hat dieselbe Form wie X.
+> Bau die Erweiterung. Test am kleinen Netz aus L20: X, y und P aus deinem `l20_netz.py`, dann `mlp_verlust(P, X, y, mit_dx=True)`. dx hat dieselbe Form wie X. **K4:** `dx[0, 0]`, gleich prüfen.
 
 In `l56_sicherheit.py`: Lade dein Ziffern-Modell aus B6, nimm X = Xva[:1000] und y = yva[:1000]. Rechne dx einmal für diese Bilder.
 - **K1:** Genauigkeit auf X. **K2:** auf den Angriffsbildern mit ε = 0.05. **K3:** mit ε = 0.1.
@@ -84,11 +89,13 @@ np.clip(np.array([1.05, -0.1]), 0, 1)     # array([1., 0.])
 | K1 | Genauigkeit sauber | 0.94 … 0.975 | Bereich |
 | K2 | Genauigkeit bei ε = 0.05 | 0.40 … 0.70 | Bereich |
 | K3 | Genauigkeit bei ε = 0.1 | 0.03 … 0.25 | Bereich |
+| K4 | `dx[0, 0]` im kleinen Netz aus L20 | 0.045798 | ± 0.000001 |
 
 > [!todo] ▶ Prüfen (1 Min)
 > Ausgabe in den Prüfstand. Bei ε = 0.1 erkennt dein Netz nur noch etwa 11 von 100 Ziffern. Blindes Raten trifft 10 von 100. Dabei hat sich kein Pixel um mehr als 0.1 geändert. Der Angriff nutzt genau die Gradienten, mit denen das Netz gelernt hat.
 
 > [!bug]- Pannenhilfe
+> - **K4 stimmt nicht:** dx ist das erste Ergebnis von `linear_rueck` in der *ersten* Schicht, also nach dem letzten Schritt rückwärts. Nimmst du es eine Schicht früher, hat dx die falsche Form.
 > - **`ValueError: too many values to unpack`:** Deine alten Skripte bekommen jetzt drei Werte. Gib dx nur mit `mit_dx=True` zurück.
 > - **K2 und K3 sind größer als K1:** Du rechnest minus statt plus. Dann hilfst du dem Netz, statt es anzugreifen.
 > - **K2 und K3 sind gleich K1:** `np.sign` fehlt. Der Gradient selbst ist winzig, höchstens etwa 0.002.

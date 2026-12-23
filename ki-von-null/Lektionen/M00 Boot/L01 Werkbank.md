@@ -92,6 +92,7 @@ print("K9", a.max())       # so sieht eine Kontrollzeile aus
 > [!bug]- Pannenhilfe
 > - **`ModuleNotFoundError: No module named 'numpy'`:** Das Terminal nutzt nicht deine Kurs-Umgebung. Öffne es über `Terminal hier.command` oder tippe `source ~/.ki-venv/bin/activate`.
 > - **`SyntaxError: invalid character '“'`:** TextEdit setzt noch schöne Anführungszeichen. Menü Bearbeiten → Ersetzungen → „Intelligente Anführungszeichen“ ausschalten, dann die Anführungszeichen in deiner Datei neu tippen. Im Code gilt nur `"` oder `'`.
+> - **`TabError: inconsistent use of tabs and spaces in indentation` oder `IndentationError: …`:** Die Einrückung stimmt nicht. Lösch in der genannten Zeile alles vor dem ersten Zeichen und rück mit 4 Leerzeichen neu ein. Mehr: [[KI Pannenhilfe#TabError oder IndentationError]].
 > - **Die Fehlermeldung nennt `line 3`, aber TextEdit zeigt keine Zeilennummern:** Unter `line 3` druckt Python die Zeile selbst. Such ihren Anfang in TextEdit mit ⌘F.
 > - **Die Datei heißt `l01_werkbank.py.txt`:** TextEdit hat `.txt` angehängt. Leg sie neu an wie in „Bauen, Teil 1“, mit `touch`. Hat TextEdit noch schöne Anführungszeichen, prüf die Einstellungen aus [[L00 Systemstart]], Schritt 5.
 > - **`Terminal hier.command` geht gar nicht auf:** Normales Terminal öffnen, `cd ` tippen (mit Leerzeichen), den Ordner `mein-code` ins Fenster ziehen, Enter. Dann `source ~/.ki-venv/bin/activate`.

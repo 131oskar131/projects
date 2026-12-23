@@ -7,7 +7,7 @@ modulname: Archiv
 art: boss
 aufgabe: vorhersagen
 minuten: 25
-kurzversion: K3, K4
+kurzversion: K1, K2, K3, K4
 mathe: nein
 weiter: L46
 ---
@@ -18,10 +18,14 @@ weiter: L46
 > Das Finale: Deine selbst trainierte KI läuft live auf der Website, geladen von der Archiv-Kopie auf der Time Capsule oder an deinem Plan-B-Ort. Du beweist, dass beide Kopien und dein Python exakt gleich antworten. Dann testest du den Ernstfall.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Finale öffnen, „Beide laden und vergleichen“ klicken, K3 und K4 eintragen.
+> Das Finale steht unten in dieser Lektion.
+> 1. In der Tabelle „Wo liegt deine KI?“: **K1** und **K2** sind die ersten 8 Zeichen unter SHA-256, Archiv und Mac.
+> 2. Klick „Beide laden und vergleichen“. **K3:** größte Abweichung der Logits. **K4:** 1, wenn dort „Texte gleich: ja“ steht.
+>
+> Python und Ausfall machst du beim nächsten Mal.
 
 ## Wozu?
-Hier läuft alles zusammen: deine Gewichte aus L39, die Datei aus L43, das Archiv aus L45. Die Website rechnet in JavaScript, dein Skript in Python, beide mit derselben Datei. Stimmen sie Zeichen für Zeichen überein, ist es wirklich deine KI. Und ein gutes System übersteht einen Ausfall.
+Hier läuft alles zusammen: deine Gewichte aus L39, die Datei aus L43, das Archiv aus L45. Die Website rechnet in JavaScript, dein Skript in Python, beide mit derselben Datei. Stimmen sie Zeichen für Zeichen überein, liest und rechnet die Website deine Datei genau wie dein Python. Und ein gutes System übersteht einen Ausfall.
 
 > [!vorhersage] Vorhersage (1 Min)
 > Die Website lädt beide Kopien und vergleicht ihre Logits. Wie groß wird die größte Abweichung? Und welche Kopie nimmt das Finale, wenn die Time Capsule plötzlich weg ist?
@@ -36,7 +40,7 @@ Hier läuft alles zusammen: deine Gewichte aus L39, die Datei aus L43, das Archi
 
 ## Aufgabe
 Öffne das Finale unten. Oben steht die Tabelle „Wo liegt deine KI?“.
-- **K1:** erste 8 Zeichen des SHA-256 der Time-Capsule-Kopie. **K2:** dasselbe für die Mac-Kopie.
+- **K1:** erste 8 Zeichen des SHA-256 der Archiv-Kopie. **K2:** dasselbe für die Mac-Kopie.
 - **K3:** Klick „Beide laden und vergleichen“: größte Abweichung der Logits. **K4:** 1, wenn dort „Texte gleich: ja“ steht.
 
 > [!todo] ▶ Tu das: Vergleich, Teil 1 (2 Min)
@@ -55,7 +59,7 @@ Jetzt dein Python. In `b10_finale.py` lädst du das Modell direkt von der Archiv
 > Bau das Skript und vergleiche Zeichen für Zeichen mit dem Text im Finale.
 
 Der Ernstfall: Wirf die Time Capsule im Finder aus, mit dem Auswerfen-Symbol neben ihrem Namen, oder im Terminal mit `diskutil unmount /Volumes/Data`. Bei Plan B wirfst du den Stick aus. Bei iCloud gibt es nichts auszuwerfen: Benenn den Ordner kurz um, etwa in `KI-Modelle-weg`. Warte etwa 5 Sekunden.
-- **K6:** Welche Kopie nimmt das Finale jetzt? Antworte mit „Mac“ oder „Time Capsule“.
+- **K6:** Welche Kopie nimmt das Finale jetzt? Antworte mit „Mac“ oder „Archiv“.
 
 > [!todo] ▶ Tu das: Ausfall (3 Min)
 > K6 ablesen. Danach wieder verbinden wie in L45, bei iCloud den alten Namen zurückgeben.
@@ -81,7 +85,7 @@ Der Ernstfall: Wirf die Time Capsule im Finder aus, mit dem Auswerfen-Symbol neb
 ## Kontrollwerte
 | Kontrolle | Bedeutung | Sollwert | Toleranz |
 |---|---|---|---|
-| K1 | Hash der Time-Capsule-Kopie | /^[0-9a-f]{8}$/ | exakt |
+| K1 | Hash der Archiv-Kopie | /^[0-9a-f]{8}$/ | exakt |
 | K2 | Hash der Mac-Kopie | = K1 | exakt |
 | K3 | größte Abweichung der Logits | ≤ 1e-12 | Grenze |
 | K4 | Texte gleich | 1 | exakt |
@@ -93,9 +97,10 @@ Der Ernstfall: Wirf die Time Capsule im Finder aus, mit dem Auswerfen-Symbol neb
 
 > [!bug]- Pannenhilfe
 > - **„Noch kein eigenes Mini-GPT gefunden“:** Die Datei muss in `KI von Null/modelle/` liegen und „gpt“ im Namen tragen. Am besten heißt sie `mini_gpt.npz`.
-> - **„Die Kopien unterscheiden sich“:** Kopiere die neueste Datei nochmal auf die Time Capsule wie in L45.
+> - **„Die Kopien unterscheiden sich“ oder „✗ kaputt“:** Die Website prüft jede Kopie. Kopiere immer die heile über die kaputte, wie in L45, nie einfach die neueste. Sind beide heil, aber verschieden, hast du neu trainiert: Dann kommt die Mac-Kopie ins Archiv.
+> - **Auswerfen klappt nicht, „wird verwendet“:** Ein Terminal steht noch im Archiv-Ordner. Dort `cd ~` tippen oder das Fenster schließen, dann nochmal auswerfen.
 > - **Der Knopf „Beide laden und vergleichen“ ist grau:** Eine Kopie fehlt. Er geht nur, wenn beide gefunden sind.
-> - **K6 zeigt weiter die Time Capsule:** Die Website fragt das Netzlaufwerk nur etwa alle 5 Sekunden. Warte kurz oder lade die Seite neu.
+> - **K6 zeigt weiter die Archiv-Kopie:** Die Website fragt das Netzlaufwerk nur etwa alle 5 Sekunden. Warte kurz oder lade die Seite neu.
 > - **K5 ist 0:** Prüf den Anfang „Habe nun, ach! “ mit Leerzeichen am Ende und top_k = 1.
 
 > [!nebenquest]- Nebenquest: Zweites Modell

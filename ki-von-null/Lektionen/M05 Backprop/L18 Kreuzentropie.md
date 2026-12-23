@@ -26,7 +26,7 @@ L14 war für Ja/Nein. Kreuzentropie ist dasselbe für viele Klassen: Sie schaut 
 ## Formel
 ```formel
 p = softmax(z) pro Zeile        y = richtige Klasse (ganze Zahl) pro Zeile, n Zeilen
-L = −(1/n) · Σ ln( p[i, yᵢ] )
+L = −(1/n) · Σᵢ ln( p[i, yᵢ] )
 ∂L/∂z = ( p − one_hot(y) ) / n
 ```
 Rechenbeispiel mit einer Zeile z = (0, ln 3) und y = 1:
@@ -62,7 +62,7 @@ p = (0.25, 0.75)       L = −ln(0.75) = 0.287682
 ## Aufgabe
 Schreib in deine `ki.py` die Funktion `kreuzentropie(logits, y)`. Sie gibt den mittleren Verlust und die Ableitung nach den Logits zurück.
 
-> [!todo] ▶ Tu das: Gerüst (2 Min)
+> [!todo] ▶ Tu das: Gerüst (1 Min)
 > Leg `l18_kreuz.py` an mit `logits = np.array([[2.0, 1.0, 0.1], [0.5, 2.5, 0.0]])` und `y = np.array([0, 2])`. Drucke `softmax(logits)`. Erwartet in der ersten Zeile: `0.659001 0.242433 0.098566`, wie in L17.
 
 Dann:
@@ -79,7 +79,7 @@ d = p.copy(); d[0, 1] -= 1.0            # Kopie ändern, Original bleibt
 > [!todo] ▶ Tu das: Bauen, Teil 1 (3 Min)
 > Erst nur der Verlust: Drucke K1 und K4 und prüf sie sofort im Prüfstand. Stimmt deine Vorhersage?
 
-> [!todo] ▶ Tu das: Bauen, Teil 2 (6 Min)
+> [!todo] ▶ Tu das: Bauen, Teil 2 (7 Min)
 > Jetzt die Ableitung: K2 und K3. Stimmt dein Vorzeichen?
 
 ## Hinweise

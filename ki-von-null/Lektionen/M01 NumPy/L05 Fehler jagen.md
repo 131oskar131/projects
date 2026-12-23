@@ -44,8 +44,11 @@ b = a.astype(np.int64)    # gleiche Zahlen, größerer Datentyp
 a.dtype                   # zeigt den Datentyp
 ```
 
-> [!todo] ▶ Tu das: Fall 2 und 3 (10 Min)
-> Erst jeden Fehler bewusst auslösen, dann reparieren. Drucke K1 bis K4.
+> [!todo] ▶ Tu das: Fall 2 (5 Min)
+> Erst den Absturz bewusst auslösen, dann reparieren. Drucke K2 und prüf ihn sofort.
+
+> [!todo] ▶ Tu das: Fall 3 (5 Min)
+> Rechne `img + img` und drucke K3. Dann mit größerem Datentyp reparieren: K4. Am Ende druckt dein Programm K1 bis K4.
 
 ## Hinweise
 

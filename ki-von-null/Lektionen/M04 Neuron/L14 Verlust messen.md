@@ -7,7 +7,7 @@ modulname: Neuron
 art: lektion
 aufgabe: bauen
 minuten: 20
-kurzversion: K1
+kurzversion: K3, K2
 mathe: ja
 weiter: L15
 ---
@@ -18,7 +18,11 @@ weiter: L15
 > Du baust ein Fehlermaß, das hart bestraft, wenn dein Neuron sicher ist und trotzdem falsch liegt.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> `log_verlust` schreiben, nur K1 prüfen.
+> 1. Schreib `log_verlust(p, y)` in deine `ki.py`, mit der Begrenzung aus dem Abschnitt „Formel“.
+> 2. **K3:** das faule Modell, p = 0.5 für drei Mails mit den Labels y = (1, 0, 1).
+> 3. **K2:** `log_verlust(np.array([1.0, 0.0]), np.array([0, 1]))`, zweimal sicher und falsch.
+>
+> K1 mit deinem Neuron aus L13 machst du beim nächsten Mal.
 
 ## Wozu?
 Lernen braucht eine Zahl, die sagt: so schlecht bist du gerade. Diese Zahl heißt Verlust. Die KI dreht ihre Gewichte so, dass der Verlust sinkt. Ohne Verlust kein Lernen.
@@ -60,7 +64,7 @@ Dann in `l14_verlust.py`:
 
 Syntax (nicht die Lösung):
 ```python
-np.log(np.array([1.0, 0.5]))                 # array([ 0.        , -0.69314718])
+np.log(np.array([1.0, 0.25]))                # array([ 0.        , -1.38629436])
 np.clip(np.array([0.0, 2.0]), 0.1, 1.0)      # array([0.1, 1. ])
 ```
 
@@ -68,7 +72,7 @@ np.clip(np.array([0.0, 2.0]), 0.1, 1.0)      # array([0.1, 1. ])
 > Schreib `log_verlust`. Rechne zuerst K3, das faule Modell, und prüf ihn sofort im Prüfstand. Stimmt er mit deiner Vorhersage?
 
 > [!todo] ▶ Tu das: Bauen, Teil 2 (6 Min)
-> Drucke K1 und K2.
+> Drucke K2, dann K1 mit deinem Neuron und den Mails aus L13.
 
 ## Hinweise
 
@@ -97,7 +101,7 @@ np.clip(np.array([0.0, 2.0]), 0.1, 1.0)      # array([0.1, 1. ])
 | K3 | faules Modell mit p = 0.5 | 0.693147 | ± 0.000001 |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. Merk dir K3, er ist ln(2): So groß ist der Verlust, wenn ein Modell gar nichts weiß. Du siehst diese Zahl noch oft.
+> Ausgabe in den Prüfstand. Merk dir K3: So groß ist der Verlust, wenn ein Modell gar nichts weiß. Du siehst diese Zahl noch oft.
 
 > [!bug]- Pannenhilfe
 > - **K2 ist `inf` oder `RuntimeWarning: divide by zero encountered in log`:** Die Begrenzung fehlt.

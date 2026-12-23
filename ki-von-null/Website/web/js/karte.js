@@ -48,7 +48,9 @@ export function zeichneKarte(rahmen, module, status, aktuelleId, schmal = false)
       const y = oben + i * zeile + 62;
       const x0 = rand + (maxN - m.lektionen.length) * dx / 2;
       m.lektionen.forEach((l, j) => pos.set(l.id, { x: x0 + j * dx, y, spalte: i }));
-      titel.push({ x: 16, y: y - 32, anker: 'start', zeilen: ['M' + m.nr + ' ' + m.name] });
+      // Schmale Karte zeigt nur Kürzel in den Knoten: Titel der aktuellen Lektion in die Modulzeile
+      const akt = m.lektionen.find(l => l.id === aktuelleId);
+      titel.push({ x: 16, y: y - 32, anker: 'start', zeilen: ['M' + m.nr + ' ' + m.name + (akt ? ' · du bist hier: ' + akt.id + ' ' + (akt.titel || '') : '')] });
     });
   }
   const svg = el('svg', { viewBox: `0 0 ${breite} ${hoehe}`, class: 'karte' + (schmal ? ' schmal' : ''), role: 'img', 'aria-label': 'Level-Karte aller Lektionen' }, rahmen);

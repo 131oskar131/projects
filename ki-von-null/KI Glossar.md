@@ -39,7 +39,7 @@ Jeder Begriff in einem Satz, dazu die Lektion, in der du ihn baust oder zum erst
 - **Hash, SHA-256:** Fingerabdruck einer Datei. Ein anderes Bit, und er ist völlig anders. → [[L10 Daten finden]], [[L45 Time Capsule]]
 - **He-Initialisierung:** Startgewichte mit Streuung √(2 / Eingänge), damit Signale durch ReLU-Netze nicht verschwinden. → [[B5 Gradienten-Prüfstand]], [[L23 Initialisierung]]
 - **Kettenregel:** Die Ableitung von f(g(x)) ist f'(g(x)) · g'(x): äußere Ableitung an der Stelle g(x) mal innere Ableitung. → [[L07 Kettenregel]]
-- **Kontextfenster:** Wie viele Zeichen das Modell auf einmal sieht. Bei deinem GPT T = 64. → [[L29 Mehr Kontext]], [[L38 Mini-GPT]]
+- **Kontextfenster:** Wie viele Zeichen das Modell auf einmal sieht. Bei deinem GPT T = 64. → [[L29 Mehr Kontext]], [[L30 Attention]], [[L38 Mini-GPT]]
 - **Kreuzentropie:** Verlust für Klassen: minus der Logarithmus der Wahrscheinlichkeit für die richtige Klasse. → [[L18 Kreuzentropie]]
 
 ## L bis P

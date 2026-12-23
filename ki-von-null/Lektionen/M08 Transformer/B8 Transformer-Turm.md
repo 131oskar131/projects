@@ -53,8 +53,11 @@ d = block_rueck(R, c2, g, "b1_")        # rückwärts: zuerst der obere Block
 
 Dann der Rückweg: Schreib in `ki.py` die Funktion `block_rueck(dy, cache, g, pre)`. Die Gradienten kommen in g unter `pre + name`, zurück gibt sie dx.
 
-> [!todo] ▶ Tu das: Rückweg (7 Min)
-> Schreib `block_rueck`. Prüf ihn in einer neuen Datei `b8_block.py`, damit sich die Ausgaben nicht mit K1 bis K3 aus L37 mischen. Kopier die Datenzeilen aus `l37_block.py` hinein (rng, p, x und R) und prüf einen Block: rückwärts mit dy = R, dann `g["x"] = dx`. Testfunktion f = Summe von `block_vor(t["x"], t, "b0_", 2)[0] * R` mit `t = dict(p, x=x)`. **K1:** `grad_check(f, t, g)`.
+> [!todo] ▶ Tu das: Rückweg, Teil 1: MLP-Zweig (3 Min)
+> Schreib in `block_rueck` zuerst den MLP-Zweig rückwärts, also den zweiten Teil des Blocks. Prüf ihn in einer neuen Datei `b8_block.py`, damit sich die Ausgaben nicht mit K1 bis K3 aus L37 mischen. Kopier die Datenzeilen aus `l37_block.py` hinein (rng, p, x und R). Dann `block_vor` und `block_rueck` mit dy = R und `pre = "b0_"`. **K7:** `np.abs(g["b0_W1"]).sum()`. Prüf ihn sofort.
+
+> [!todo] ▶ Tu das: Rückweg, Teil 2: Attention-Zweig (4 Min)
+> Ergänze den Attention-Zweig und gib dx zurück, dann `g["x"] = dx`. Testfunktion f = Summe von `block_vor(t["x"], t, "b0_", 2)[0] * R` mit `t = dict(p, x=x)`. **K1:** `grad_check(f, t, g)`.
 
 > [!todo] ▶ Tu das: Turm rückwärts (3 Min)
 > Jetzt den Turm rückwärts mit R, zuerst b1_, dann b0_. **K3:** Gradientencheck über alle Parameter und x.
@@ -62,7 +65,7 @@ Dann der Rückweg: Schreib in `ki.py` die Funktion `block_rueck(dy, cache, g, pr
 > [!vorhersage] Vorhersage (1 Min)
 > Gleich baust du Fehler B ein: Ein Plus fehlt vorwärts und rückwärts gleichzeitig. Wird der Gradientencheck dann rot oder grün?
 
-Kopiere `block_rueck` als `block_rueck_kaputt`. Lass dort im ersten Teil (schauen) die Umgehung weg: Zurück gibst du nur den Gradienten über den MHA-Zweig, ohne den Anteil, der über das Plus direkt nach x fließt. Im Pseudocode von Stufe 3 heißt das `da` statt `dx + da`.
+Kopiere `block_rueck` als `block_rueck_kaputt`. Lass dort im ersten Teil (schauen) die Umgehung weg: Zurück gibst du nur den Gradienten über den MHA-Zweig, ohne den Anteil, der über das Plus direkt nach x fließt. Am Ende des ersten Teils fehlt also genau ein Summand: der Gradient, der unverändert über die Umgehung kommt.
 - **K4 (Fehler A):** Gradientencheck mit richtigem `block_vor`, aber `block_rueck_kaputt`.
 
 Kopiere `block_vor` als `block_vor_kaputt`. Lass dort im ersten Plus das x weg: Statt a = x + MHA(LN₁(x)) rechnest du nur a = MHA(LN₁(x)).
@@ -70,6 +73,9 @@ Kopiere `block_vor` als `block_vor_kaputt`. Lass dort im ersten Plus das x weg: 
 
 > [!todo] ▶ Tu das: Fehler jagen (7 Min)
 > K4, K5 und K6 messen. Vergleiche K6 mit K2.
+
+> [!interaktiv] schalter
+> Dein Turm im Großen: das fertige Demo-GPT, einmal komplett und einmal ohne ein Bauteil deiner Wahl. Auf der Website: http://127.0.0.1:1337/#/l/B8
 
 ## Hinweise
 
@@ -101,11 +107,13 @@ Kopiere `block_vor` als `block_vor_kaputt`. Lass dort im ersten Plus das x weg: 
 | K4 | Gradientencheck, Fehler A | ≥ 0.01 | Grenze |
 | K5 | Gradientencheck, Fehler B | ≤ 1e-5 | Grenze |
 | K6 | `y.sum()` mit Fehler B | 15.966085 | ± 0.00001 |
+| K7 | MLP-Zweig rückwärts: Beträge von `g["b0_W1"]` summiert | 238.528895 | ± 0.0001 |
 
 > [!todo] ▶ Prüfen (1 Min)
 > Ausgabe in den Prüfstand. K5 ist grün, obwohl der Turm falsch rechnet. Nur K6 verrät den Fehler. Merke: Gradientencheck plus Kontrollwert der Ausgabe, immer beides.
 
 > [!bug]- Pannenhilfe
+> - **K7 stimmt nicht:** Der Fehler sitzt im MLP-Zweig: die ReLU-Maske, W₂ vor W₁ rückwärts, oder LN₂ rückwärts. Zum Vergleich: `np.abs(g["b0_W2"]).sum()` ist 214.113692. Stimmt der, liegt es an ReLU, W₁ oder b₁.
 > - **K1 ist etwa 1:** Im Rückweg fehlt ein Plus, meistens das letzte `dx + da`. Oder ein Zweig bekommt den falschen Cache, zum Beispiel LN₁ und LN₂ vertauscht. Das läuft ohne Fehlermeldung, weil beide Caches gleich geformt sind.
 > - **K2 weicht ab, L37 stimmte:** Prüf die Reihenfolge: erst beide `block_init`, dann x, dann R.
 > - **K4 ist klein:** Dein f benutzt nicht `t["x"]`, oder die kaputte Kopie wird gar nicht aufgerufen.

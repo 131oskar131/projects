@@ -14,13 +14,21 @@ Du baust eine künstliche Intelligenz selbst, Zeile für Zeile: vom ersten Neuro
 Python-Grundlagen reichen: Variablen, Listen, `for`, `if` und eigene Funktionen mit `def`. NumPy lernst du hier von null. Für die Mathe genügt der LK.
 
 > [!todo] ▶ Tu das: Selbsttest (3 Min)
-> Sag ohne Ausprobieren, was diese drei Zeilen drucken:
-> 1. `print([x * x for x in range(4)])`
-> 2. `print(sum(1 for w in "a bb ccc".split() if len(w) > 1))`
-> 3. `def f(a, b=2): return a * b`, danach `print(f(3), f(3, 5))`
+> Sag ohne Ausprobieren, was diese drei Stücke drucken.
+>
+> **A:** `for i in range(4): print(i * i)`
+>
+> **B:**
+> ```python
+> for w in ["a", "bb", "ccc"]:
+>     if len(w) > 1:
+>         print(w)
+> ```
+>
+> **C:** `def f(a, b=2): return a * b`, danach `print(f(3), f(3, 5))`
 
 > [!success]- Auflösung
-> 1. `[0, 1, 4, 9]` · 2. `2` · 3. `6 15`. Alles richtig? Dann los mit L00. Eins falsch? Mach vorher die Nebenquest.
+> **A:** `0`, `1`, `4`, `9`, jede Zahl in einer eigenen Zeile · **B:** `bb` und `ccc`, je in einer Zeile · **C:** `6 15`. Alles richtig? Dann los mit L00. Eins falsch? Mach vorher die Nebenquest.
 
 > [!nebenquest]- Nebenquest: Python in 20 Minuten
 > Schreib in eine Datei `aufwaermen.py`, Schritt für Schritt:

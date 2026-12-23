@@ -19,7 +19,7 @@ weiter: L35
 
 > [!kurz]- ⚡ 5-Minuten-Version
 > Nur K1 und K3, noch ohne Positionen im Netz.
-> 1. **K1:** PE(3, 1) mit der Formel oben, nur mit `math`.
+> 1. **K1:** PE(3, 1) mit der Formel unten, nur mit `math`.
 > 2. In `l34_position.py`, genau in dieser Reihenfolge: `rng = np.random.default_rng(1)`, `E = rng.normal(0, 1, (10, 4))`, dann p wie in L32 (Wq, Wk, Wv, Wo, je `rng.normal(0, 0.5, (4, 4))`, dazu `"bo": np.zeros(4)`).
 > 3. **K3:** `E[[3, 7, 1, 5]]` und `E[[7, 3, 1, 5]]` mit h = 2 durch `mha_vor` (Form (1, 4, 4), siehe Syntax). Drucke den größten Unterschied der Ausgaben am letzten Zeichen.
 >

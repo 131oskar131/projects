@@ -68,7 +68,7 @@ M.max(axis=-1, keepdims=True)        # array([[5.], [3.]]): pro Zeile, Form blei
 np.exp(np.array([1000.0]))           # array([inf]) mit Warnung: zu groß für float64
 ```
 
-> [!todo] ▶ Tu das: Bauen (5 Min)
+> [!todo] ▶ Tu das: Bauen (3 Min)
 > Einfache Softmax schreiben, K1 bis K3 drucken und sofort im Prüfstand prüfen.
 
 > [!vorhersage] Vorhersage (1 Min)
@@ -77,7 +77,7 @@ np.exp(np.array([1000.0]))           # array([inf]) mit Warnung: zu groß für f
 - **K4 (kaputt machen):** Zweiter Eintrag von `softmax(np.array([1000.0, 1001.0]))`. Erst kommt `nan`. Repariere es mit dem Trick.
 - **K5:** `softmax(np.array([[1.0, 2.0, 3.0], [1.0, 1.0, 1.0]]))`, Eintrag `[1, 0]`.
 
-> [!todo] ▶ Tu das: Sprengen und reparieren (6 Min)
+> [!todo] ▶ Tu das: Sprengen und reparieren (8 Min)
 > Löse den Fehler aus, lies die Warnung, bau den Trick ein. Drucke K4 und K5.
 
 ## Hinweise

@@ -58,8 +58,11 @@ x.var(axis=-1, keepdims=True)        # Varianz pro Zeichen, geteilt durch n
 a.sum(axis=(0, 1))                   # Form (2, 3, 5) wird zu (5,)
 ```
 
-> [!todo] ▶ Tu das: Vorwärts (5 Min)
-> Schreib `layernorm_vor`. In `l35_layernorm.py` mit x = [1, 2, 3, 4], g = Einsen, b = Nullen: **K1** `y[0]`, **K2** `abs(y.mean())`, **K3** `y.std()`. Prüf alle drei sofort im Prüfstand.
+> [!todo] ▶ Tu das: Vorwärts, Teil 1 (3 Min)
+> Schreib `layernorm_vor`. In `l35_layernorm.py` mit x = [1, 2, 3, 4], g = Einsen, b = Nullen: **K1** `y[0]`. Prüf ihn sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Vorwärts, Teil 2 (2 Min)
+> **K2** `abs(y.mean())`, **K3** `y.std()`. Prüf beide. Stimmt deine Vorhersage?
 
 Jetzt `layernorm_rueck(dy, cache)` mit Rückgabe `(dx, dg, db)`. γ und β gelten für alle Zeichen, darum summierst du ihre Gradienten über alle Zeichen (alle Achsen außer der letzten):
 ```formel
@@ -70,6 +73,7 @@ dx = (dx̂ − mittel(dx̂) − x̂ ⊙ mittel(dx̂ ⊙ x̂)) / s          mitte
 > [!warum]- Woher kommt die dx-Zeile?
 > Ein Vektor mit n Zahlen. Jedes xᵢ steckt dreimal in x̂ⱼ: direkt, in μ und in s.
 > ```formel
+> 0.  μ = (1/n) · Σⱼ xⱼ, also ∂μ/∂xᵢ = 1/n
 > 1.  ∂σ²/∂xᵢ = (2/n) · (xᵢ − μ)                       der μ-Anteil fällt weg, weil Σⱼ (xⱼ − μ) = 0
 >     ∂s/∂xᵢ = 1/(2s) · (2/n) · (xᵢ − μ) = x̂ᵢ / n        denn s = √(σ² + ε) und x̂ᵢ = (xᵢ − μ) / s
 > 2.  ∂x̂ⱼ/∂xᵢ = (δᵢⱼ − 1/n − x̂ᵢ · x̂ⱼ / n) / s          Quotientenregel, δᵢⱼ = 1 für i = j, sonst 0

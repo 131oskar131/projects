@@ -8,7 +8,7 @@ const X = [[0, 0, 0], [1, 0, 0], [2, 1, 0], [0, 1, 1], [3, 0, 0], [1, 1, 1], [4,
 const Y = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0];
 const MAILS = { A: [4, 3, 1], B: [0, 1, 0], C: [2, 2, 1] };
 
-export function mount(el) {
+export function mount(el, { toast } = {}) {
   const u = eindeutig('neu');
   el.innerHTML = `<div class="widget">
     <div class="widget-kopf"><h3>Neuron: Ist das Phishing?</h3><p>Dreh an Eingaben, Gewichten und Bias. Alles wird sofort neu gerechnet.</p></div>
@@ -51,12 +51,25 @@ export function mount(el) {
   }
   passe();
   const f2 = v => v.toFixed(2), f1 = v => v.toFixed(1), f0 = v => String(v);
+  // Die wahren Gewichte sind Kommazahlen. Die Regler zeigen sie nur an: Ihr Raster (0.05 und 0.1)
+  // würde die kleinen Lernschritte sonst wegrunden, und das Lernen bliebe stehen.
+  const g = { w: [0.8, 1.2, 2.0], b: -6 };
   const R = {};
-  for (const [k, f] of [['x1', f0], ['x2', f0], ['x3', f0], ['w1', f2], ['w2', f2], ['w3', f2], ['b', f1]]) R[k] = verbindeRegler(el, u + '-' + k, f, zeichne);
+  for (const [k, f] of [['x1', f0], ['x2', f0], ['x3', f0]]) R[k] = verbindeRegler(el, u + '-' + k, f, zeichne);
+  for (const [k, f, j] of [['w1', f2, 0], ['w2', f2, 1], ['w3', f2, 2], ['b', f1, -1]]) {
+    R[k] = verbindeRegler(el, u + '-' + k, f, v => { if (j < 0) g.b = v; else g.w[j] = v; zeichne(); });
+  }
+  function setzeGewichte(w, b) {
+    g.w = w.slice(); g.b = b;
+    [['w1', w[0], f2], ['w2', w[1], f2], ['w3', w[2], f2], ['b', b, f1]].forEach(([k, v, f]) => {
+      R[k].wert = v;
+      el.querySelector('#' + u + '-' + k + '-wert').textContent = f(v);
+    });
+  }
   let lernt = false, schritte = 0, verlauf = [], anim = 0;
 
   function zustand() {
-    const w = [R.w1.wert, R.w2.wert, R.w3.wert], b = R.b.wert, x = [R.x1.wert, R.x2.wert, R.x3.wert];
+    const w = g.w.slice(), b = g.b, x = [R.x1.wert, R.x2.wert, R.x3.wert];
     const z = w[0] * x[0] + w[1] * x[1] + w[2] * x[2] + b;
     return { w, b, x, z, p: sigmoid(z) };
   }
@@ -158,8 +171,8 @@ export function mount(el) {
   }
 
   function lernSchritt() {
-    // Gradientenabstieg auf den 12 Mails (Lernrate 0.1), 10 Schritte pro Bild
-    let w = [R.w1.wert, R.w2.wert, R.w3.wert], b = R.b.wert;
+    // Gradientenabstieg auf den 12 Mails (Lernrate 0.1), 10 Schritte pro Bild, mit den echten Kommazahlen
+    let w = g.w.slice(), b = g.b;
     for (let k = 0; k < 10; k++) {
       const gw = [0, 0, 0]; let gb = 0;
       X.forEach((x, i) => {
@@ -169,30 +182,37 @@ export function mount(el) {
       });
       w = w.map((v, j) => v - 0.1 * gw[j]); b -= 0.1 * gb; schritte++;
     }
-    R.w1.wert = Math.max(-3, Math.min(3, w[0])); R.w2.wert = Math.max(-3, Math.min(3, w[1]));
-    R.w3.wert = Math.max(-3, Math.min(3, w[2])); R.b.wert = Math.max(-10, Math.min(4, b));
-    verlauf.push(datensatz([R.w1.wert, R.w2.wert, R.w3.wert], R.b.wert).verlust);
+    setzeGewichte(w.map(v => Math.max(-3, Math.min(3, v))), Math.max(-10, Math.min(4, b)));
+    verlauf.push(datensatz(g.w, g.b).verlust);
     if (verlauf.length > 300) verlauf.shift();
     zeichne();
+    // Bei 1000 Schritten kurz anhalten: Der Verlust lässt sich dann mit L16 vergleichen
+    if (schritte === 1000) {
+      setzeLernen(false);
+      if (toast) toast('1000 Lernschritte: Verlust ' + fmt(datensatz(g.w, g.b).verlust, 6) + '. „Lernen lassen“ macht weiter.', 'gut', 5000);
+      return;
+    }
     if (lernt) anim = requestAnimationFrame(lernSchritt);
   }
 
   const lernKnopf = el.querySelector('#' + u + '-lern');
-  lernKnopf.addEventListener('click', () => {
-    lernt = !lernt;
+  function setzeLernen(an) {
+    lernt = an;
     lernKnopf.setAttribute('aria-pressed', String(lernt));
     lernKnopf.textContent = lernt ? 'Lernen anhalten' : 'Lernen lassen';
-    if (lernt) anim = requestAnimationFrame(lernSchritt); else cancelAnimationFrame(anim);
-  });
+    cancelAnimationFrame(anim);
+    if (lernt) anim = requestAnimationFrame(lernSchritt);
+  }
+  lernKnopf.addEventListener('click', () => setzeLernen(!lernt));
   el.querySelectorAll('[data-mail]').forEach(k => k.addEventListener('click', () => {
     const m = MAILS[k.dataset.mail];
     R.x1.wert = m[0]; R.x2.wert = m[1]; R.x3.wert = m[2]; zeichne();
   }));
   el.querySelector('#' + u + '-start').addEventListener('click', () => {
-    R.w1.wert = 0.8; R.w2.wert = 1.2; R.w3.wert = 2.0; R.b.wert = -6; schritte = 0; verlauf = []; zeichne();
+    setzeGewichte([0.8, 1.2, 2.0], -6); schritte = 0; verlauf = []; zeichne();
   });
   el.querySelector('#' + u + '-null').addEventListener('click', () => {
-    R.w1.wert = 0; R.w2.wert = 0; R.w3.wert = 0; R.b.wert = 0; schritte = 0; verlauf = []; zeichne();
+    setzeGewichte([0, 0, 0], 0); schritte = 0; verlauf = []; zeichne();
   });
   zeichne();
   const beobachter = new ResizeObserver(() => { if (passe()) zeichne(); });

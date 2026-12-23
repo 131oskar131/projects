@@ -50,8 +50,10 @@ Schritt = η · 4 / √16 = η · 1
 
 ## Bild
 ```bild
- Gradientenabstieg:  Schritt = η · g              steil = Riesenschritt, flach = Schneckentempo
- Adam:               Schritt ≈ η · g / |g|         jedes Gewicht etwa η weit, Richtung vom Gradienten
+ Gradientenabstieg:  Schritt = η · g
+                     steil = Riesenschritt, flach = Schneckentempo
+ Adam:               Schritt ≈ η · g / |g|
+                     jedes Gewicht etwa η weit, Richtung vom Gradienten
 ```
 
 ## Aufgabe
@@ -65,8 +67,11 @@ z = {"t": 0, "m": {name: np.zeros_like(a) for name, a in p.items()}}
 z["t"] += 1
 ```
 
-> [!todo] ▶ Tu das: Bauen (8 Min)
+> [!todo] ▶ Tu das: Bauen, Teil 1 (4 Min)
 > Schreib beide Funktionen in `ki.py`. Sobald `adam_schritt` läuft, drucke K1 und K2 (Liste darunter) und prüf sie sofort im Prüfstand. Stimmte deine Vorhersage?
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (4 Min)
+> Lass Adam 200 Schritte auf der Schüssel laufen: K3 und K4. Landet er im Tal bei (3, −1)?
 
 In `l24_adam.py`:
 - Schüssel aus L15, Start (0, 0), lr = 0.1, Gewichte als `p = {"w": np.array([0.0, 0.0])}`. **K1, K2:** w nach dem ersten Schritt. **K3, K4:** w nach 200 Schritten, 4 Stellen.

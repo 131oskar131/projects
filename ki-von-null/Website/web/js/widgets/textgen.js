@@ -19,7 +19,7 @@ export function generator(el, { quelleFest = null, titel = 'Textgenerator', star
     <div class="eingabe-zeile">
       <button class="knopf primaer" id="${u}-los" type="button">Generieren</button>
       <label class="knopf"><input type="checkbox" id="${u}-gierig"> Gierig (immer das wahrscheinlichste Zeichen)</label>
-      <label class="hinweis-zeile" for="${u}-seed">Seed</label><input class="feld" id="${u}-seed" type="number" value="42" style="flex:0 0 90px;min-width:0">
+      <span class="feld-paar"><label class="hinweis-zeile" for="${u}-seed">Seed</label><input class="feld" id="${u}-seed" type="number" value="42" style="flex:0 0 90px;min-width:0;width:90px"></span>
     </div>
     <div class="zweispaltig">
       <div class="ausgabe-text" id="${u}-aus" aria-live="off"></div>

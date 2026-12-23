@@ -15,7 +15,9 @@ const PROBE = 'Habe nun, ach! Philosophie,\nJuristerei und Medizin,\nUnd leider 
 
 export async function mount(el, { lektion } = {}) {
   const u = eindeutig('sch');
-  const vor = Object.keys(TEILE).find(k => TEILE[k].lektion === lektion) || 'pos';
+  // Voreinstellung je Lektion: das Bauteil, um das es dort geht
+  const VOR = { L32: 'kopf', L33: 'kopf', L34: 'pos', L35: 'ln', L36: 'res', L37: 'res', B8: 'ln' };
+  const vor = VOR[lektion] || 'pos';
   el.innerHTML = `<div class="widget">
     <div class="widget-kopf"><h3>Bauteil abschalten</h3><p>Das fertig trainierte Demo-GPT, einmal komplett und einmal ohne ein Bauteil. Gleicher Seed, gleiche Temperatur 0.8.</p></div>
     <div class="eingabe-zeile">
@@ -34,13 +36,19 @@ export async function mount(el, { lektion } = {}) {
   try { modell = (await lade('demo:mini_gpt.npz', 'gpt')).modell; }
   catch (e) { q('werte').textContent = 'Demo-Modell nicht ladbar: ' + e.message; q('los').disabled = true; return; }
 
+  // Nach spätestens 30 ms Rechnen kurz Luft holen, damit die Seite beim Scrollen und Tippen flüssig bleibt
+  let seit = 0;
+  async function luft(nr) {
+    if (performance.now() - seit > 30) { await naechstesBild(); seit = performance.now(); }
+    return nr === lauf;
+  }
   async function verlust(aus, nr) {
     const ids = kodiere(modell, PROBE);
     let summe = 0;
     for (let t = 1; t < ids.length; t++) {
       const p = softmax(gptVorwaerts(modell, ids.slice(0, t), false, aus).logits);
       summe -= Math.log(Math.max(p[ids[t]], 1e-12));
-      if (t % 12 === 0) { await naechstesBild(); if (nr !== lauf) return null; }
+      if (!(await luft(nr))) return null;
     }
     return summe / (ids.length - 1);
   }
@@ -51,25 +59,42 @@ export async function mount(el, { lektion } = {}) {
     for (let i = 0; i < 160; i++) {
       const { id } = stichprobe(gptVorwaerts(modell, ids, false, aus).logits, 0.8, 0, rng);
       ids.push(id); aus_text += modell.vocab[id];
-      if (i % 20 === 0) { await naechstesBild(); if (nr !== lauf) return null; }
+      if (!(await luft(nr))) return null;
     }
     return aus_text;
   }
+  // Ergebnisse merken: „komplett“ rechnet nur einmal, jedes Bauteil auch
+  const verluste = new Map(), texte = new Map();
+  async function gemerkt(karte, schluessel, rechne) {
+    if (!karte.has(schluessel)) { const v = await rechne(); if (v === null) return null; karte.set(schluessel, v); }
+    return karte.get(schluessel);
+  }
   async function vergleiche() {
     const nr = ++lauf;
+    seit = performance.now();
     const k = q('teil').value, aus = { [k]: true };
     q('ohne').textContent = 'Ohne ' + TEILE[k].name;
     q('werte').textContent = 'Rechne …';
-    const la = await verlust({}, nr), lb = await verlust(aus, nr);
-    if (la === null || lb === null) return;
+    const la = await gemerkt(verluste, '', () => verlust({}, nr));
+    const lb = la === null ? null : await gemerkt(verluste, k, () => verlust(aus, nr));
+    if (la === null || lb === null || nr !== lauf) return;
     q('werte').textContent = `Verlust auf den ersten Faust-Zeilen: komplett ${la.toFixed(3)} · ohne ${TEILE[k].name} ${lb.toFixed(3)}. Kleiner ist besser.`;
-    const ta = await text({}, nr), tb = await text(aus, nr);
-    if (ta === null || tb === null) return;
+    const ta = await gemerkt(texte, '', () => text({}, nr));
+    const tb = ta === null ? null : await gemerkt(texte, k, () => text(aus, nr));
+    if (ta === null || tb === null || nr !== lauf) return;
     q('a').textContent = ta;
     q('b').textContent = tb;
   }
   q('los').addEventListener('click', vergleiche);
   q('teil').addEventListener('change', vergleiche);
-  vergleiche();
-  return () => { lauf++; };
+  // Erst rechnen, wenn das Widget ins Bild kommt: Die Lektion lädt so ohne Ruckeln
+  q('werte').textContent = 'Startet, sobald du hierher scrollst, oder mit „Vergleichen“.';
+  let beob = null;
+  if ('IntersectionObserver' in window) {
+    beob = new IntersectionObserver(e => {
+      if (e.some(x => x.isIntersecting)) { beob.disconnect(); beob = null; if (!lauf) vergleiche(); }
+    }, { rootMargin: '100px 0px' });
+    beob.observe(el);
+  } else vergleiche();
+  return () => { lauf++; if (beob) beob.disconnect(); };
 }

@@ -7,7 +7,7 @@ modulname: Backprop
 art: lektion
 aufgabe: fehler jagen
 minuten: 20
-kurzversion: K1
+kurzversion: K1, K3
 mathe: nein
 weiter: B5
 ---
@@ -18,7 +18,11 @@ weiter: B5
 > Du baust einen Lügendetektor für Backpropagation. Dann baust du zwei typische Fehler ein und schaust, ob er sie entlarvt, obwohl Python keinen Mucks macht.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> `grad_check` schreiben und dein Netz aus L20 prüfen: K1.
+> 1. Schreib `grad_check(f, p, g)` in deine `ki.py`, beschrieben unter „Aufgabe“: für jeden Namen `num_gradient` und `rel_fehler`, zurück kommt der größte Fehler.
+> 2. In `l21_check.py`: X, y und P aus deinem `l20_netz.py`, dazu `L, G = mlp_verlust(P, X, y)` und `f` wie in der Syntax. **K1:** `grad_check(f, P, G)`.
+> 3. Schlägt der Detektor an? `G2 = dict(G)`, dann `G2["b2"] = G["b2"] / 2`. **K3:** `grad_check(f, P, G2)`.
+>
+> Die zwei kaputten Netze baust du beim nächsten Mal.
 
 ## Wozu?
 Backprop-Fehler stürzen fast nie ab. Das Netz lernt nur schlechter, und du suchst tagelang an der falschen Stelle. Der Gradientencheck vergleicht jede einzelne Ableitung mit der Messung aus `num_gradient`. Profis machen ihn bei jeder neuen Schicht.
@@ -48,8 +52,11 @@ for name in P: print(name, P[name].shape)
 num_gradient(lambda w: f(), P["W1"])    # w wird ignoriert, P["W1"] wackelt direkt
 ```
 
-> [!todo] ▶ Tu das: Detektor (6 Min)
+> [!todo] ▶ Tu das: Detektor (4 Min)
 > Schreib `grad_check`. **K1:** Prüf damit dein richtiges `mlp_verlust` mit den Daten aus L20 in `l21_check.py`.
+
+> [!todo] ▶ Tu das: Detektor testen (2 Min)
+> Schlägt er an? `G2 = dict(G)`, dann `G2["b2"] = G["b2"] / 2` und `grad_check(f, P, G2)`. Der Fehler muss weit über 1e-7 liegen. Merk dir die Zahl, sie kommt bei Fehler 2 wieder.
 
 Jetzt die Jagd:
 - **K2 (Fehler 1):** Kopiere `mlp_verlust` als `mlp_kaputt1` und lass darin `relu_rueck` weg. Prüfe die Gradienten von `mlp_kaputt1` gegen das richtige f.
@@ -92,6 +99,7 @@ Jetzt die Jagd:
 > [!bug]- Pannenhilfe
 > - **K1 ist größer als 1e-7:** Dein Netz hat noch einen Fehler. Drucke den Fehler pro Name: Welcher Name ist schuld?
 > - **K2 ist 0:** Du hast auch das f kaputt gemacht. f muss das richtige `mlp_verlust` nutzen.
+> - **K3 aus der Probe ist 0:** `grad_check` gibt nicht den größten Fehler über alle Namen zurück, sondern etwa nur den ersten. Oder G2 zeigt noch auf die alten Arrays: `G2["b2"]` muss ein neues Array bekommen.
 > - **Alles läuft sehr langsam:** Prüf, dass f nur einen Verlust ausrechnet und nicht nebenbei trainiert.
 
 > [!nebenquest]- Nebenquest: Wo genau?

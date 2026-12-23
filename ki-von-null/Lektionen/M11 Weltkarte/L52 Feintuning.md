@@ -7,7 +7,7 @@ modulname: Weltkarte
 art: lektion
 aufgabe: kaputt machen
 minuten: 25
-kurzversion: K1
+kurzversion: K5, K1
 mathe: nein
 weiter: L53
 ---
@@ -18,7 +18,10 @@ weiter: L53
 > Dein Faust-GPT lernt in 300 Schritten Schillers „Wilhelm Tell“. Dabei geht etwas kaputt: Wie viel Faust vergisst es?
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur K1: dein Modell laden und den Tell-Verlust vor dem Feintuning messen.
+> 1. In `l52_feintuning.py`: `../daten/tell.txt` lesen, mit deinem Faust-Tokenizer kodieren und 90 zu 10 teilen wie unter „Aufgabe“. **K5:** die Länge von `ttr`.
+> 2. Modell laden, nur die Parameter. `verlust_auf` schreiben wie unter „Aufgabe“. **K1:** Tell-Verlust auf `tva`.
+>
+> Das Feintuning selbst machst du beim nächsten Mal.
 
 ## Wozu?
 Große Modelle trainiert niemand für jede Aufgabe neu. Man nimmt ein vortrainiertes Modell und trainiert kurz mit eigenen Daten weiter: Feintuning. So werden aus Basismodellen Assistenten oder Fachmodelle. Der Preis: Altes Wissen kann verloren gehen. Das heißt katastrophales Vergessen.
@@ -35,6 +38,7 @@ Große Modelle trainiert niemand für jede Aufgabe neu. Man nimmt ein vortrainie
 
 ## Aufgabe
 In `l52_feintuning.py`: Lade dein Modell, nimm aber nur die Parameter, ohne die vier Bauplan-Arrays. Kodiere `../daten/tell.txt` mit deinem Faust-Tokenizer und teile 90 zu 10: `ttr`, `tva`. Schreib `verlust_auf(p, daten)` wie `val_verlust` aus L39, nur für beliebige Daten.
+- **K5:** die Länge von `ttr`. So prüfst du die Teilung, bevor du rechnest.
 - **K1:** Tell-Verlust auf `tva` vor dem Feintuning.
 
 Syntax (nicht die Lösung):
@@ -42,11 +46,11 @@ Syntax (nicht die Lösung):
 kopie = {k: v.copy() for k, v in p.items()}    # echte Kopie, das Original bleibt unverändert
 ```
 
-> [!todo] ▶ Tu das: Messen, Teil 1 (3 Min)
-> Lade dein Modell, miss K1 und prüf ihn sofort im Prüfstand.
+> [!todo] ▶ Tu das: Messen, Teil 1 (2 Min)
+> Drucke K5 und prüf ihn sofort.
 
-> [!todo] ▶ Tu das: Messen, Teil 2 (3 Min)
-> Miss den Faust-Verlust auf deiner Validierung vorher. Den brauchst du für K4.
+> [!todo] ▶ Tu das: Messen, Teil 2 (4 Min)
+> Lade dein Modell, miss K1 und prüf ihn. Miss dann den Faust-Verlust auf deiner Validierung vorher. Den brauchst du für K4.
 
 Feintuning: eine Kopie der Parameter, `rng = np.random.default_rng(0)`, Adam mit lr = 0.001, 300 Schritte mit je 32 Fenstern aus `ttr`, h = 4, wie in L39.
 - **K2:** Tell-Verlust nachher. **K3:** K1 − K2.
@@ -81,11 +85,13 @@ Feintuning: eine Kopie der Parameter, `rng = np.random.default_rng(0)`, Adam mit
 | K2 | Tell-Verlust nachher | 1.55 … 1.72 | Bereich |
 | K3 | Verbesserung bei Tell | ≥ 0.15 | Grenze |
 | K4 | Faust-Verlust nachher minus vorher | 0.02 … 0.15 | Bereich |
+| K5 | Länge von `ttr` | 154295 | exakt |
 
 > [!todo] ▶ Prüfen (1 Min)
 > Ausgabe in den Prüfstand. Tell wird deutlich besser, Faust etwas schlechter: Das Modell hat für Tell Platz gemacht. Darum mischt man beim Feintuning oft alte Daten unter.
 
 > [!bug]- Pannenhilfe
+> - **K5 weicht ab:** Teile mit `int(0.9 * len(tell))` wie bei Faust in L39. Kodiere den Text unverändert, ohne Zeilen oder Leerzeichen zu entfernen.
 > - **`KeyError: 'vocab'` in `adam_schritt`:** Die vier Bauplan-Arrays stecken noch in p. Nimm sie heraus.
 > - **K1 ist etwa 4.3:** Du misst ein frisches GPT aus `gpt_init` statt deines geladenen Modells.
 > - **K3 liegt unter 0.15 und K4 ist negativ:** Du trainierst mit `tr` statt `ttr`. Dann lernt dein Modell weiter Faust.

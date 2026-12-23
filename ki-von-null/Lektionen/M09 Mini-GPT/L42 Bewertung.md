@@ -25,7 +25,9 @@ Perplexität heißt: Das Modell ist im Schnitt so unsicher, als würfle es zwisc
 
 ## Formel
 ```formel
-Perplexität = e^Verlust          Bits pro Zeichen = Verlust / ln 2          reines Raten: Verlust = ln V, Perplexität = V
+Perplexität = e^Verlust
+Bits pro Zeichen = Verlust / ln 2
+reines Raten: Verlust = ln V, Perplexität = V
 ```
 Rechenbeispiel: Verlust 0.6931 = ln 2. Dann ist die Perplexität 2 und es braucht 1 Bit pro Zeichen, wie ein Münzwurf.
 

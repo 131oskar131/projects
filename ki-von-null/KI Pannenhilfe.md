@@ -28,7 +28,7 @@ Der Port bleibt immer 1337, denn der Prüfstand und alle Links der Notizen zeige
 2. Oder bei knapper SSD den Installer von python.org nehmen.
 3. Danach das Terminal schließen und neu öffnen, dann `python3 --version` testen.
    Achtung: Auch ohne Python zeigt `which python3` oft `/usr/bin/python3`. Das ist dann nur ein Platzhalter von Apple, der das Installationsfenster öffnet. Ob Python wirklich da ist, zeigt erst `python3 --version`.
-4. Weiter mit Schritt 3 aus [[L00 Systemstart]]: die Kurs-Umgebung `~/.ki-venv` mit NumPy.
+4. Weiter in [[L00 Systemstart]] mit Schritt 1 (Version ablesen), dann Schritt 2 (Website starten) und der Reihe nach weiter.
 
 ## Die Website lädt nicht
 - Läuft der Server? Das Terminal-Fenster von `Start.command` muss offen bleiben, solange du lernst. Schließt du es, ist die Website weg.
@@ -41,6 +41,8 @@ Der Port bleibt immer 1337, denn der Prüfstand und alle Links der Notizen zeige
   5. Einmal für alle Dateien, wie in [[L00 Systemstart]], Schritt 2: im Terminal `xattr -dr com.apple.quarantine ` mit Leerzeichen am Ende tippen, den Ordner „KI von Null“ ins Fenster ziehen, Enter. Kommt keine Meldung, hat es geklappt. „No such xattr“ heißt: Die Datei war gar nicht gesperrt.
 - „Terminal möchte auf Dateien in deinem Ordner Schreibtisch zugreifen“: „Erlauben“ klicken. Hast du abgelehnt, meldet Python `Operation not permitted`. Dann: Systemeinstellungen → Datenschutz & Sicherheit → Dateien und Ordner → Terminal → „Schreibtischordner“ einschalten.
 - „Permission denied“: Im Terminal `chmod +x ` tippen, mit Leerzeichen am Ende, die Datei ins Fenster ziehen, Enter.
+- macOS blockiert das Einfügen ins Terminal und warnt vor möglicher Schadsoftware: Neuere macOS-Versionen tun das bei Befehlen aus dem Browser. „Nicht einfügen“ klicken und den Befehl abtippen. Nicht am Mac getestet, der Wortlaut kann abweichen.
+- Liegt dein Schreibtisch in iCloud, liegt dort auch der Kurs. Bei fast voller SSD lagert macOS Dateien aus. Rechtsklick auf `KI von Null` → „Geladene Objekte behalten“ (ab macOS 15, Wortlaut nicht am Mac geprüft).
 
 ## Die Website zeigt einen alten Stand
 Die Website lädt Notizen live neu, sobald du sie in Obsidian speicherst. Klappt das einmal nicht, lade die Seite mit ⌘R neu. Hilft das nicht, starte den Server neu: Terminal-Fenster schließen, `Start.command` doppelklicken. Dein Fortschritt bleibt erhalten.
@@ -58,6 +60,20 @@ Die Website lädt Notizen live neu, sobald du sie in Obsidian speicherst. Klappt
 
 ## SyntaxError mit Anführungszeichen
 `SyntaxError: invalid character '“'` heißt: Dein Editor hat schöne Anführungszeichen gesetzt. Im Code gilt nur `"` oder `'`. In TextEdit: Einstellungen → „Intelligente Anführungszeichen“ aus, und Format → „In reinen Text umwandeln“.
+
+## TabError oder IndentationError
+Python liest die Einrückung als Teil des Codes. Die Meldung nennt die Zeile, unter `line …` steht sie selbst.
+- `TabError: inconsistent use of tabs and spaces in indentation`: Im selben Block stehen Tabs und Leerzeichen gemischt.
+- `IndentationError: expected an indented block after 'for' statement on line 1`: Nach einer Zeile mit `:` (`for`, `if`, `def`) fehlt die Einrückung. Ältere Python-Versionen sagen nur `expected an indented block`.
+- `IndentationError: unexpected indent`: Eine Zeile ist eingerückt, obwohl davor kein `:` steht.
+- `IndentationError: unindent does not match any outer indentation level`: Die Zeile ist weniger eingerückt als ihr Block, aber auf keiner Stufe davor.
+
+So reparierst du es:
+1. Geh in die genannte Zeile. Lösch alles vor dem ersten Zeichen.
+2. Rück mit Leerzeichen neu ein: 4 pro Stufe, nie mit der Tab-Taste.
+3. Mach dasselbe mit den Nachbarzeilen im selben Block.
+
+Kommt der Fehler immer wieder, nimm den Editor IDLE aus der Nebenquest in [[L00 Systemstart]]. Er setzt die Leerzeichen selbst.
 
 ## Formen passen nicht
 `ValueError: matmul: Input operand 1 has a mismatch …` oder `operands could not be broadcast together with shapes …`:
@@ -97,11 +113,13 @@ Die Website nimmt in der Zwischenzeit automatisch die Kopie auf dem Mac. Du verl
 6. Der Finder hängt: Auswerfen-Symbol neben ihrem Namen oder `diskutil unmount force /Volumes/Data`, dann neu verbinden.
 7. Fragt macOS, ob das Terminal auf ein Netzwerkvolume, ein Wechselvolume oder iCloud Drive zugreifen darf: „Erlauben“. Das Fenster kann hinter dem Browser warten. Ändern geht unter Systemeinstellungen → Datenschutz & Sicherheit → Dateien und Ordner → Terminal. Danach Terminal mit ⌘Q beenden und `Start.command` neu starten. Melden die Einstellungen der Website „Kein Zugriff“, fehlt genau so eine Freigabe.
 8. Kein Schalter für Terminal zu sehen, obwohl du einmal „Ablehnen“ geklickt hast: `tccutil reset All com.apple.Terminal` setzt alle Freigaben des Terminals zurück. Danach fragt macOS bei jedem Ordner neu, und du klickst „Erlauben“. Das stammt aus dem Apple-Entwicklerforum und ist nicht auf einem echten Mac getestet.
-9. Stimmt der Pfad in den Einstellungen der Website? Ordner im Finder auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“. Oder im Terminal `cd` und ein Leerzeichen tippen, den Ordner ins Fenster ziehen, Enter, dann `pwd`. Anführungszeichen um den Pfad stören nicht, die Website entfernt sie.
+9. Stimmt der Pfad in den Einstellungen der Website? Ordner im Finder auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“. Oder im Terminal `cd` und ein Leerzeichen tippen, den Ordner ins Fenster ziehen, Enter, dann `pwd`, danach `cd -`. Anführungszeichen um den Pfad stören nicht, die Website entfernt sie.
 10. Plan B mit iCloud Drive: Zeigt der Finder eine Wolke neben `mini_gpt.npz`, hat macOS die Datei ausgelagert, weil die SSD voll ist. Sie kommt beim nächsten Zugriff aus dem Netz zurück, ohne Internet nimmt die Website die Mac-Kopie.
 11. Pfad mit Leerzeichen: Im Terminal in Anführungszeichen setzen. In Anführungszeichen wirkt `~` nicht, schreib dort `$HOME`, etwa `"$HOME/Library/Mobile Documents/com~apple~CloudDocs/KI-Modelle"`. In Python schreibst du den vollen Pfad, denn `np.load` versteht `~` nicht.
 12. Liegt in `mein-code` plötzlich ein Ordner namens `~`? Er entsteht, wenn `~` in Anführungszeichen stand. **Lösch ihn nie mit `rm -rf ~`: Das löscht deinen ganzen Benutzerordner.** Zieh ihn im Finder in den Papierkorb.
 13. USB-Stick meldet `Read-only file system`: Er ist mit NTFS formatiert, das kann der Mac nur lesen. Nimm einen Stick mit APFS oder exFAT. Umformatieren im Festplattendienstprogramm löscht alles auf dem Stick.
+14. Unterwegs meldet macOS „Server-Verbindung unterbrochen“: „Trennen“ klicken. Die Website nimmt die Mac-Kopie. Zu Hause verbindest du neu wie in Schritt 2. Nicht am Mac getestet.
+15. Das Finale zeigt „✗ kaputt“ bei einer Kopie: Kopiere die heile über die kaputte, nie andersherum. Wie, steht in [[L45 Time Capsule]], Pannenhilfe.
 
 ## Der Gradientencheck schlägt fehl
 - Rechne beim Check mit `float64`, nicht mit `float32`.

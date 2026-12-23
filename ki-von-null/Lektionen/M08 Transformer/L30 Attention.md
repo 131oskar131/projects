@@ -18,7 +18,11 @@ weiter: L31
 > Jedes Zeichen darf auf frühere Zeichen schauen und sich holen, was es braucht. Du baust diesen Blick, die Attention, und sagst vorher, wohin jedes Zeichen schaut.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur rechnen, noch ohne Funktion. Rechne das Rechenbeispiel A[1] in Python mit 6 Stellen nach, die Softmax hast du aus L17. **K1** ist der zweite Wert. Dann A[2] aus dem Kasten „Kopfrechnen“: **K2** ist der letzte Wert. `attention_vor` baust du beim nächsten Mal.
+> Nur rechnen, noch ohne Funktion. X = [[1, 0], [0, 1], [1, 1]], d = 2, s = 1/√2. Die Softmax hast du aus L17.
+> 1. Zeichen 1 sieht Zeichen 0 und sich selbst. Die Skalarprodukte sind 0 und 1. Mal s, dann Softmax. **K1** ist der zweite Wert, 6 Stellen.
+> 2. Zeichen 2 sieht 0, 1 und sich selbst. Die Skalarprodukte sind 1, 1 und 2. Mal s, dann Softmax. **K2** ist der letzte Wert.
+>
+> `attention_vor` baust du beim nächsten Mal.
 
 ## Wozu?
 Das Bigramm sieht ein Zeichen zurück, und Zähltabellen für mehr Kontext explodieren (L29). Attention löst das: Jedes Zeichen stellt eine Frage (Query), jedes frühere Zeichen trägt ein Schild (Key) und einen Inhalt (Value). Passt die Frage gut zum Schild, holt sich das Zeichen viel von diesem Inhalt. Wie ein SIEM, das zu jedem neuen Log-Eintrag die passenden früheren Einträge heraussucht.
@@ -32,10 +36,12 @@ S = Q · Kᵀ / √d                 T × T Punkte: Wie gut passt Frage i zu Sch
 S[i, j] = −∞  für j > i         Maske: kein Blick in die Zukunft
 A = softmax(S)  pro Zeile       jede Zeile summiert sich zu 1
 out = A · V                     jedes Zeichen bekommt einen Mix der Inhalte
+T = Zeichen im Fenster (Beispiel: 3, GPT: 64), d = Länge der Vektoren, B = Fenster im Stapel
 ```
 Rechenbeispiel mit X = [[1, 0], [0, 1], [1, 1]], Q = K = V = X, d = 2. Zeichen 1 sieht Zeichen 0 und sich selbst:
 ```formel
-S[1] = [0·1 + 1·0, 0·0 + 1·1] / √2 = [0, 0.7071]       A[1] = softmax([0, 0.7071]) = [0.3302, 0.6698]
+S[1] = [0·1 + 1·0, 0·0 + 1·1] / √2 = [0, 0.7071]
+A[1] = softmax([0, 0.7071]) = [0.3302, 0.6698]
 ```
 
 > [!todo] ▶ Tu das: Kopfrechnen (2 Min)
@@ -51,7 +57,7 @@ S[1] = [0·1 + 1·0, 0·0 + 1·1] / √2 = [0, 0.7071]       A[1] = softmax([0, 
 ```
 
 ## Aufgabe
-Schreib in `ki.py` die Funktion `attention_vor(q, k, v)`. Rückgabe: `(out, cache)` mit `cache = (q, k, v, A, s)` und s = 1/√d. Später kommen Stapel mit den Formen (B, T, d) und (B, h, T, d). Nimm darum T und d von hinten: `T, d = q.shape[-2], q.shape[-1]`.
+Schreib in `ki.py` die Funktion `attention_vor(q, k, v)`. Rückgabe: `(out, cache)` mit `cache = (q, k, v, A, s)` und s = 1/√d. Später kommen Stapel (B, T, d) und (B, h, T, d) mit h Köpfen. Nimm T und d von hinten: `T, d = q.shape[-2], q.shape[-1]`.
 
 Syntax (nicht die Lösung):
 ```python

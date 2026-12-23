@@ -39,9 +39,7 @@ Rechenbeispiel: Gleiche Punkte, r_A = r_B. Dann ist P = σ(0) = 0.5 und der Verl
 ```
 
 ## Aufgabe
-Best-of-8 mit einer einfachen Belohnung: dem Anteil echter Wörter. `woerter(s)` kommt in `ki.py` und trennt einen Text an allen Zeichen, die keine Buchstaben sind. Der Wortschatz ist die Menge aller Wörter deines Faust-Trainingstexts, als String.
-- 8 Texte mit je 150 Zeichen nach „FAUST:“ plus Zeilenumbruch, Temperatur 1.0, ohne Top-k, alle mit demselben `rng = np.random.default_rng(3)`. Bewerte jeden Text samt Anfang.
-- **K3:** höchste Belohnung. **K4:** mittlere Belohnung. **K5:** K3 − K4.
+Best-of-8 mit einer einfachen Belohnung: dem Anteil echter Wörter. `woerter(s)` kommt in `ki.py` und trennt einen Text an allen Zeichen, die keine Buchstaben sind. Der Wortschatz ist die Menge aller Wörter im Faust-Trainingstext. Nimm dafür den Text selbst, nicht das Array mit den Zeichennummern.
 
 Syntax (nicht die Lösung):
 ```python
@@ -49,8 +47,15 @@ Syntax (nicht die Lösung):
 "Ach" in {"Ach", "Gott"}                                           # True
 ```
 
-> [!todo] ▶ Tu das: Best-of-8 (10 Min)
-> Bau `belohnung(text)` und die Schleife. Lies den besten und den schlechtesten Text.
+> [!todo] ▶ Tu das: Belohnung (4 Min)
+> Bau `woerter`, den Wortschatz und `belohnung(text)`. Test: `belohnung("Habe nun, ach! Qwertz")` ergibt 0.75, denn drei von vier Wörtern stehen im Wortschatz.
+
+Dann Best-of-8:
+- 8 Texte mit je 150 Zeichen nach „FAUST:“ plus Zeilenumbruch, Temperatur 1.0, ohne Top-k, alle mit demselben `rng = np.random.default_rng(3)`. Bewerte jeden Text samt Anfang.
+- **K3:** höchste Belohnung. **K4:** mittlere Belohnung. **K5:** K3 − K4.
+
+> [!todo] ▶ Tu das: Best-of-8 (6 Min)
+> Bau die Schleife über 8 Texte, drucke K3 bis K5 und prüf sie. Lies den besten und den schlechtesten Text.
 
 ## Hinweise
 

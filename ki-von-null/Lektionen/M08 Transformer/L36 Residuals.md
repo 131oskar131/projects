@@ -66,7 +66,7 @@ Rechenbeispiel mit Zahlen statt Matrizen, jede Schicht hat die Ableitung 0.1: Oh
 Baue in `l36_tief.py` einen Turm aus 30 tanh-Schichten, nur mit NumPy. Daten: `rng = np.random.default_rng(0)`, dann `x = rng.normal(0, 1, (1, 16))`, danach die 30 Matrizen wie in der ersten Syntax-Zeile unten.
 
 > [!todo] ▶ Tu das: Vorwärts (3 Min)
-> Rechne den Turm vorwärts, einmal ohne und einmal mit Umgehung. Drucke jeweils `np.abs(h).mean()` am Ende. Was fällt dir auf?
+> Rechne den Turm vorwärts, einmal ohne und einmal mit Umgehung. Drucke jeweils `np.abs(h).mean()` am Ende. **K4:** der Wert mit Umgehung, prüf ihn sofort. Was fällt dir ohne Umgehung auf?
 
 Rückwärts startest du mit d = Einsen der Form (1, 16). Am Ende misst du `math.log10(np.linalg.norm(d))`.
 
@@ -118,6 +118,7 @@ Jetzt wird es kürzer: Starte neu mit Seed 0, ziehe x und nur 10 Matrizen.
 | K1 | log10 Gradient, 30 Schichten ohne | -8.60 | ± 0.02 |
 | K2 | log10 Gradient, 30 Schichten mit | 1.21 | ± 0.02 |
 | K3 | log10 Gradient, 10 Schichten ohne | -2.11 | ± 0.02 |
+| K4 | `np.abs(h).mean()` vorwärts, mit Umgehung | 2.864789 | ± 0.000001 |
 
 > [!todo] ▶ Prüfen (1 Min)
 > Ausgabe in den Prüfstand. Ohne Umgehung kommen am Eingang ein paar Milliardstel an, mit Umgehung etwa 16. Dein Transformer bekommt darum zwei Pluszeichen pro Block.

@@ -59,7 +59,7 @@ P(u | q) = (9 + 1) / (9 + 3) = 0.8333        P(a | q) = (0 + 1) / 12 = 0.0833
 Echte Zählungen aus dem Faust-Training.
 
 > [!todo] ▶ Tu das: Daten holen (2 Min)
-> Übernimm in `l27_bigramm.py` aus L26 den Tokenizer und mach Training und Validierung zu Arrays von Nummern: `tr`, `va`.
+> Übernimm in `l27_bigramm.py` aus L26 den Tokenizer und mach Training und Validierung zu Arrays von Nummern: `tr`, `va`. Drucke schon mal K2 (Liste darunter): wie oft „ch“ im Trainingstext steht, mit `.count("ch")` auf dem Text. Prüf ihn sofort.
 
 ## Aufgabe
 - **K1:** das häufigste Paar als Text, mit `repr`. **K2:** wie oft „ch“ im Training vorkommt.
@@ -73,7 +73,7 @@ np.unravel_index(5, (3, 3))                   # (1, 2): Zeile und Spalte der fla
 ```
 
 > [!todo] ▶ Tu das: Bauen, Teil 1 (3 Min)
-> Zähle die Paare. Drucke K1 und K2 und prüf sie sofort im Prüfstand. Lag dein Tipp richtig?
+> Zähle die Paare in einer Matrix. Drucke K1 und prüf ihn sofort. Zeigt deine Matrix bei „ch“ wieder K2? Lag dein Tipp richtig?
 
 > [!todo] ▶ Tu das: Bauen, Teil 2 (7 Min)
 > Normiere und miss: K3 bis K6.

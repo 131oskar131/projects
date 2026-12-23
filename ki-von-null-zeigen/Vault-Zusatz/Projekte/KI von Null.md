@@ -22,11 +22,11 @@ Eine eigene KI von null bauen: Neuron, Ziffern-Netz, Tokenizer, Transformer und 
 
 ## Aufbau
 - 12 Module (M0 bis M11), 57 Lektionen und 12 Bosskämpfe.
-- Zeitbedarf laut [[KI Masterplan]]: 1481 Minuten, also gut 24 Stunden (geschätzt).
+- Zeitbedarf laut [[KI Masterplan]]: 1483 Minuten, also 24 Stunden 43 Minuten (geschätzt).
 - Fortschritt: [[KI Fortschritt]] und die Level-Karte der Website.
 
 ## Stand
-- Kurs fertig und geprüft. Die Prüfberichte liegen im Kursordner unter `Prüfberichte/`.
+- Kurs fertig und geprüft. Die Prüfberichte liegen im Ordner `Projekte/KI von Null Prüfberichte/`: ADHS-Messwerte, Browser-Test, Referenz-Beleg.
 - Noch keine Lektion bearbeitet.
 
 ## Offene Punkte

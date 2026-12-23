@@ -57,7 +57,7 @@ dV[0, 0] = 1 + 0.3302 + 0.2483 ≈ 1.5785
 > Rechne dV[1, 0] genauso. Welche Spalte von A brauchst du?
 
 > [!success]- Sofort-Kontrolle
-> Spalte 1 von A: 0 + 0.6698 + 0.2483 ≈ 0.9180. Das ist dV[1, 0].
+> Spalte 1 von A: 0 + 0.66976 + 0.24826 ≈ 0.9180. Das ist dV[1, 0].
 
 ## Bild
 ```bild
@@ -92,6 +92,9 @@ t = {"q": q, "k": k, "v": v}           # grad_check prüft jedes Array im dict
 > 3. q, k, v in das dict `t` stecken
 >
 > K4 messen. Unter 1e-6 heißt: Deine Attention ist lernfähig.
+
+> [!interaktiv] attention
+> Diese Gewichte hat derselbe Rückweg eingestellt, den du gerade gebaut hast, nur tausendfach wiederholt. Auf der Website siehst du hier, wohin jedes Zeichen im trainierten Mini-GPT schaut: http://127.0.0.1:1337/#/l/L31
 
 ## Hinweise
 

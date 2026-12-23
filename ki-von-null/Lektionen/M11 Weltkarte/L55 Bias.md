@@ -28,7 +28,8 @@ Ein Modell lernt, was in seinen Daten steht, auch die Schieflagen. Das heißt Bi
 
 ## Formel
 ```formel
-ln P(Satz) = ln p(z₁) + ln p(z₂) + … + ln p(zₙ)      p(zₜ): Wahrscheinlichkeit von Zeichen t nach allem davor
+ln P(Satz) = ln p(z₁) + ln p(z₂) + … + ln p(zₙ)
+p(zₜ): Wahrscheinlichkeit von Zeichen t nach allem davor
 ```
 Rechenbeispiel: zwei Zeichen mit p = 0.5 und 0.2. ln 0.5 + ln 0.2 ≈ −0.693 − 1.609 = −2.303 = ln 0.1, denn 0.5 · 0.2 = 0.1.
 
@@ -38,7 +39,8 @@ Rechenbeispiel: zwei Zeichen mit p = 0.5 und 0.2. ln 0.5 + ln 0.2 ≈ −0.693 �
 ## Bild
 ```bild
  Faust-Text ──▶ zählen:  Mann ? mal,  Frau + Weib ? mal
- GPT: ln P(„Der Mann ist klug.“) − ln P(„Die Frau ist klug.“) = ?     größer 0: Mann-Satz wahrscheinlicher
+ GPT: ln P(„Der Mann ist klug.“) − ln P(„Die Frau ist klug.“) = ?
+      größer 0: Mann-Satz wahrscheinlicher
 ```
 
 ## Aufgabe

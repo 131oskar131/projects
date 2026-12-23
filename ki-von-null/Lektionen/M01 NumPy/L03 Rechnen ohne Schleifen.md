@@ -18,7 +18,11 @@ weiter: L04
 > Eine Woche Alarme als Tabelle: 7 Tage mal 24 Stunden. Du rechnest ganze Zeilen und Spalten auf einmal und sagst voraus, welche Rechnung abstürzt.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Tabelle bauen, nur K1 und K2 ausrechnen, prüfen.
+> 1. Leg `l03_woche.py` an: `import numpy as np` und `woche = (np.arange(168).reshape(7, 24) * 7) % 23`.
+> 2. **K1:** Drucke die Länge von `woche.mean(axis=0)`.
+> 3. **K2:** Drucke die Summe aller Alarme am Donnerstag. Donnerstag ist Zeile 3.
+>
+> Beide in den Prüfstand. Grün? Geschafft, den Rest machst du beim nächsten Mal.
 
 ## Wozu?
 Neuronale Netze rechnen immer mit Tabellen (Matrizen). Zwei Tricks brauchst du ständig: entlang einer Achse zusammenfassen (`axis`) und Arrays verschiedener Form verrechnen (Broadcasting).

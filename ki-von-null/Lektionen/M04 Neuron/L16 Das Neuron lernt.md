@@ -18,7 +18,7 @@ weiter: B4
 > Dein Neuron startet ahnungslos mit lauter Nullen und findet seine Gewichte aus 12 Beispiel-Mails selbst. Zum ersten Mal lernt eine Maschine von dir.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Kopier die zwei Datenzeilen von oben in `l16_lernen.py`. Drucke den Verlust mit w = (0, 0, 0) und b = 0 und prüf ihn als K1. Dann schreib die Schleife mit nur 100 Schritten und η = 0.1 und drucke alle 10 Schritte den Verlust. Er fällt von 0.69 auf etwa 0.41.
+> Kopier die zwei Datenzeilen aus dem Abschnitt „Aufgabe“ unten in `l16_lernen.py`. Drucke den Verlust mit w = (0, 0, 0) und b = 0 und prüf ihn als K1. Dann schreib die Schleife mit nur 100 Schritten und η = 0.1 und drucke alle 10 Schritte den Verlust. Er fällt von 0.69 auf etwa 0.41.
 
 ## Wozu?
 In L13 hast du die Gewichte erfunden. Echte KI erfindet nichts: Sie startet bei null und verbessert sich mit Gradientenabstieg aus L15. Das hier ist ein komplettes Training im Kleinen.
@@ -37,14 +37,16 @@ Das ist B2 für viele Mails: Pro Mail ist dL/dz = p − y, für y = 1 und für y
 > [!warum]- Warum p − y, und warum Xᵀ?
 > - y = 1: L = −ln p, also dL/dz = −1/p · p(1 − p) = p − 1 = p − y.
 > - y = 0: L = −ln(1 − p). Die innere Ableitung von 1 − p nach p ist −1, also dL/dp = −1/(1 − p) · (−1) = 1/(1 − p). Mal dp/dz = p(1 − p) gibt dL/dz = p = p − y.
-> - Mail i hat zᵢ = Σⱼ xᵢⱼ·wⱼ + b, also dzᵢ/dwⱼ = xᵢⱼ. Mittelwert über n Mails: ∂L/∂wⱼ = (1/n) · Σᵢ (pᵢ − yᵢ) · xᵢⱼ.
+> - Mail i hat zᵢ = Σⱼ xᵢⱼ·wⱼ + b, also ∂zᵢ/∂wⱼ = xᵢⱼ. Mittelwert über n Mails: ∂L/∂wⱼ = (1/n) · Σᵢ (pᵢ − yᵢ) · xᵢⱼ.
 > - Xᵀ heißt „X transponiert“: Zeilen und Spalten tauschen, Xᵀ[j, i] = X[i, j]. In NumPy schreibst du `X.T`.
 > - Diese Summe über i ist genau Eintrag j von Xᵀ · (p − y). Darum steht dort Xᵀ.
 
 Rechenbeispiel mit 2 Mails, X = [[1, 2], [0, 1]], y = (1, 0), w = (0, 0), b = 0:
 ```formel
 p = (0.5, 0.5)      p − y = (−0.5, 0.5)
-Xᵀ = [[1, 0], [2, 1]]      ∇w L = Xᵀ·(−0.5, 0.5) / 2 = (−0.5, −0.5) / 2 = (−0.25, −0.25)        ∂L/∂b = 0
+Xᵀ = [[1, 0], [2, 1]]
+∇w L = Xᵀ·(−0.5, 0.5) / 2 = (−0.5, −0.5) / 2 = (−0.25, −0.25)
+∂L/∂b = 0
 ```
 
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)

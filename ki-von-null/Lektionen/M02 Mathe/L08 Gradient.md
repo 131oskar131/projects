@@ -61,8 +61,11 @@ w.flat[4] = 7.0                  # Eintrag Nr. 4, egal welche Form
 g = np.zeros_like(w)             # gleiche Form, lauter Nullen
 ```
 
-> [!todo] ▶ Tu das: Bauen (10 Min)
-> Schreib `num_gradient`, drucke die vier Steigungen und vergleich mit deiner Vorhersage.
+> [!todo] ▶ Tu das: Bauen, Teil 1 (6 Min)
+> Schreib `num_gradient`. Teste an der Stelle (0, 0): K1 und K2, gleich prüfen.
+
+> [!todo] ▶ Tu das: Bauen, Teil 2 (4 Min)
+> Jetzt an der Stelle (1, 2): K3 und K4. Vergleich mit deiner Vorhersage. Drucke danach w: Ist es unverändert?
 
 ## Hinweise
 

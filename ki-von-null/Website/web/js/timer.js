@@ -68,8 +68,10 @@ function meldung() {
 
 function zeichne() {
   const s = rest();
-  const kopf = document.getElementById('kopf-timer');
-  if (kopf) {
+  // Anzeige im Kopf und in der Leiste schmaler Fenster (dort scrollt der Kopf weg)
+  for (const kid of ['kopf-timer', 'leiste-timer']) {
+    const kopf = document.getElementById(kid);
+    if (!kopf) continue;
     const sichtbar = zustand.ende || (zustand.rest > 0 && zustand.rest < zustand.dauer) || zustand.vorbei;
     kopf.hidden = !sichtbar;
     kopf.classList.toggle('laeuft', !!zustand.ende);
@@ -170,14 +172,17 @@ export function knopf(el, minuten, wo) {
 
 export function zeigeNeu() { zeichne(); }
 
+// Klick auf eine Timer-Anzeige: Meldung schließen, anhalten oder weiterlaufen lassen
+export function klick() {
+  if (zustand.vorbei) stopp();
+  else if (zustand.ende) pause();
+  else weiter();
+}
+
 export function einrichten({ ende, tonHinweis }) {
   beiEnde = ende || (() => {});
   const kopf = document.getElementById('kopf-timer');
-  if (kopf) kopf.addEventListener('click', () => {
-    if (zustand.vorbei) stopp();
-    else if (zustand.ende) pause();
-    else weiter();
-  });
+  if (kopf) kopf.addEventListener('click', klick);
   // anderer Tab hat den Timer geändert
   window.addEventListener('storage', e => {
     if (e.key !== SCHLUESSEL) return;

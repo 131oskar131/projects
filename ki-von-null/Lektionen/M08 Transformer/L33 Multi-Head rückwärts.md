@@ -76,6 +76,9 @@ print("K5", grad_check(f, t, g))
 > [!todo] ▶ Tu das: Beweisen (3 Min)
 > K5 messen. Unter 1e-6? Dann lernen alle Köpfe richtig.
 
+> [!interaktiv] schalter
+> Lohnen sich mehrere Köpfe? Hier rechnet das Demo-GPT einmal mit allen Köpfen und einmal nur mit Kopf 1. Auf der Website: http://127.0.0.1:1337/#/l/L33
+
 ## Hinweise
 
 > [!tip]- Stufe 1 · Tipp

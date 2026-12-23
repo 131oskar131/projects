@@ -18,7 +18,11 @@ weiter: L12
 > Die Datei ist ein Haufen Bytes ohne Erklärung. Du knackst ihr Format wie ein Reverse Engineer und malst die erste Ziffer ins Terminal.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur die ersten 16 Bytes lesen: K1 und K2.
+> 1. In `l11_format.py`: `roh = np.fromfile("../daten/train-images-idx3-ubyte", dtype=np.uint8)`.
+> 2. Die ersten 16 Bytes sind vier Zahlen zu je 4 Bytes, das höchste Byte zuerst. Mach daraus vier Zahlen mit `np.frombuffer` und `dtype=">i4"`, wie in der Syntax unter „Aufgabe“.
+> 3. **K1** ist die erste Zahl, **K2** die zweite. Beide in den Prüfstand.
+>
+> `lade_idx` und `ascii_bild` baust du beim nächsten Mal.
 
 ## Wozu?
 Echte Daten kommen selten als hübsche Tabelle. Wer rohe Bytes lesen kann, kommt an jede Quelle. Genau so analysieren Forensiker unbekannte Dateien.
@@ -56,8 +60,11 @@ roh = np.fromfile("../daten/datei", dtype=np.uint8)   # alle Bytes als Array
 np.frombuffer(bytes([0, 0, 1, 0]), dtype=">i4")       # die Zahl 256 als Array
 ```
 
-> [!todo] ▶ Tu das: Bauen, Teil 1 (5 Min)
-> Schreib `lade_idx`, drucke K1 und K2 und prüf sie sofort im Prüfstand.
+> [!todo] ▶ Tu das: Kopf lesen (3 Min)
+> Lies die ersten 16 Bytes der Bilder-Datei als vier Zahlen, wie in der Syntax. Drucke K1 und K2 und prüf sie sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Bauen, Teil 1 (2 Min)
+> Pack das in `lade_idx`: Kopf und Daten, Bilder als (Anzahl, 28, 28).
 
 > [!todo] ▶ Tu das: Bauen, Teil 2 (8 Min)
 > Drucke K3 bis K6. Schreib `ascii_bild` und dann `print(ascii_bild(bilder[0]))`. Stimmt die Ziffer mit K4 überein?

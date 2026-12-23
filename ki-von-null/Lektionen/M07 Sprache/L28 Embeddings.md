@@ -72,8 +72,11 @@ a = np.zeros(3); a[[0, 0]] += 1        # a = [1, 0, 0]: doppelter Index zählt n
 b = np.zeros(3); np.add.at(b, [0, 0], 1)   # b = [2, 0, 0]: zählt richtig
 ```
 
-> [!todo] ▶ Tu das: Bauen und jagen (10 Min)
-> Schreib beide Funktionen, drucke K1 bis K4. Laufen richtige und falsche Version beide ohne Fehlermeldung?
+> [!todo] ▶ Tu das: Rückwärts (4 Min)
+> Schreib `embedding_rueck`. Drucke K2 und prüf ihn sofort.
+
+> [!todo] ▶ Tu das: Jagen (6 Min)
+> Rechne K3 mit der falschen Version und K4, den Gradientencheck mit 2D-idx. Laufen richtige und falsche Version beide ohne Fehlermeldung?
 
 ## Hinweise
 

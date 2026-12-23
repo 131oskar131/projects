@@ -57,8 +57,11 @@ round(3.14159, 2)         # 3.14
 > [!todo] ▶ Tu das: Bauen, Teil 1 (2 Min)
 > Rechne K1 und K2, drucke sie als Kontrollzeilen und prüf sie sofort im Prüfstand.
 
-> [!todo] ▶ Tu das: Bauen, Teil 2 (9 Min)
-> Rechne K3 bis K6 aus und drucke sie. Danach Bonus fürs Auge: Für jede Stunde eine Zeile mit so vielen `#` wie Fehlversuchen.
+> [!todo] ▶ Tu das: Bauen, Teil 2 (4 Min)
+> Rechne K3 und K4, drucke sie und prüf sie sofort im Prüfstand.
+
+> [!todo] ▶ Tu das: Bauen, Teil 3 (5 Min)
+> Rechne K5 und K6 und prüf sie. Danach Bonus fürs Auge: Für jede Stunde eine Zeile mit so vielen `#` wie Fehlversuchen.
 
 ## Hinweise
 

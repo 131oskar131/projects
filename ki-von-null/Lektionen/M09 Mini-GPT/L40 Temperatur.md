@@ -25,7 +25,9 @@ Für das nächste Zeichen liefert dein GPT Wahrscheinlichkeiten. Nimmst du immer
 
 ## Formel
 ```formel
-p = softmax(z / τ)        τ < 1: schärfer      τ = 1: unverändert      τ > 1: flacher      τ → 0: immer das Maximum
+p = softmax(z / τ)
+τ < 1: schärfer      τ = 1: unverändert      τ > 1: flacher
+τ → 0: immer das Maximum
 ```
 T bleibt die Kontextlänge (64 Zeichen).
 Rechenbeispiel mit z = [1, 0]: Bei τ = 1 ist p = [0.731, 0.269]. Bei τ = 0.5 ist p = softmax([2, 0]) = [0.881, 0.119].
@@ -61,7 +63,7 @@ rng.choice(3, p=np.array([0.2, 0.5, 0.3]))           # zieht 0, 1 oder 2 nach Wa
 ```
 
 > [!todo] ▶ Tu das: Kaputt machen (6 Min)
-> Lade dein Modell, baue stoi und itos aus `daten["vocab"]`. Erzeuge mit `rng = np.random.default_rng(7)` je 200 Zeichen nach „FAUST:“ plus Zeilenumbruch, mit Temperatur 0.1, 1.0 und 2.0. Lies alle drei.
+> Lade dein Modell, baue stoi und itos aus `daten["vocab"]`. Erzeuge je 200 Zeichen nach „FAUST:“ plus Zeilenumbruch, mit Temperatur 0.1, 1.0 und 2.0, für jede mit einem frischen `rng = np.random.default_rng(7)`. Lies alle drei.
 
 > [!interaktiv] textgen
 > Auf der Website wählst du hier dein Modell „Mein Modell auf dem Mac: mini_gpt.npz“ und schiebst den Temperatur-Regler: http://127.0.0.1:1337/#/l/L40

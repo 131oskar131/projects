@@ -21,7 +21,10 @@ weiter: L43
 > Nur `b9_fortsetzen.py` bauen, einen Satz eingeben und K1 prüfen.
 
 ## Wozu?
-Das ist das Ziel des ganzen Kurses: Eine KI, die du selbst gebaut und trainiert hast, schreibt deinen Text weiter. Die Website rechnet dabei mit deinen gespeicherten Gewichten, in JavaScript statt Python. Stimmen beide Zeichen für Zeichen überein, ist bewiesen: Die Datei enthält wirklich deine KI.
+Das ist das Ziel des ganzen Kurses: Eine KI, die du selbst gebaut und trainiert hast, schreibt deinen Text weiter. Die Website rechnet dabei mit deinen gespeicherten Gewichten, in JavaScript statt Python. Stimmen beide Zeichen für Zeichen überein, rechnen zwei ganz verschiedene Programme mit deiner Datei exakt gleich.
+
+> [!warum]- Und wenn mein Modell genauso schreibt wie das Demo-Modell?
+> Gleicher Seed, gleiche Daten, gleicher Code: Deine Gewichte können Zahl für Zahl denen des Demo-Modells gleichen. Das ist kein Fehler, sondern Determinismus. Dass die Website wirklich deine Datei nimmt, zeigt die Modellauswahl: „Mein Modell auf dem Mac: mini_gpt.npz“.
 
 ## Bild
 ```bild

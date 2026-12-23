@@ -115,6 +115,7 @@ zsh zeigt am Ende `… total`, zum Beispiel `2:13.450 total`, also 133 Sekunden.
 > - **Verlust fällt nach 50 Schritten unter 0.1:** Die Ziele sind nicht verschoben. Das GPT lernt nur abschreiben (in der Referenz 0.08 nach 50 Schritten).
 > - **`MemoryError` oder der Mac wird zäh:** Rechne `val_verlust` wirklich in Paketen zu 64 Fenstern, nicht alle 772 auf einmal.
 > - **`FileNotFoundError` beim Speichern:** Das Skript muss im Ordner `mein-code` laufen, damit `../modelle/` stimmt.
+> - **`OSError: [Errno 28] No space left on device` beim Speichern:** Die SSD ist voll, und `mini_gpt.npz` ist jetzt nur halb geschrieben. Mach Platz, etwa Papierkorb leeren, und speichere neu. Kopiere die halbe Datei nie auf die Time Capsule.
 
 > [!nebenquest]- Nebenquest: Länger trainieren
 > Mach weiter: noch einmal 1500 Schritte mit dem geladenen Modell. Sinkt der Validierungsverlust weiter? Achte auf den Abstand zum Trainingsverlust, das kommt in L42.

@@ -42,7 +42,7 @@ Merkmale x, Gewichte w, Bias b (verschiebbare Schwelle). Label 1 heißt Phishing
 
 ```formel
 z = w₀·x₀ + w₁·x₁ + b          p = σ(z)          L = −ln(p), denn die Mail ist Phishing: y = 1
-Kettenglieder:   dL/dp = −1/p     dp/dz = p·(1 − p)     dz/dw₀ = x₀     dz/dw₁ = x₁     dz/db = 1
+Kettenglieder:   dL/dp = −1/p     dp/dz = p·(1 − p)     ∂z/∂w₀ = x₀     ∂z/∂w₁ = x₁     ∂z/∂b = 1
 rel_fehler(a, n) = max über alle Einträge von  |a − n| / max(1e-8, |a| + |n|)
 ```
 Rechenbeispiel bei z = 0, also p = 0.5:
@@ -62,9 +62,6 @@ Daten: `x = np.array([2.0, -1.0])`, `w = np.array([0.5, 0.25])`, `b = 0.1`.
 
 Schreib `rel_fehler(a, n)` in deine `ki.py`. Dann in `b2_jagd.py`:
 - **K1:** Verlust L, 6 Stellen.
-- **K2, K3, K4:** deine richtigen ∂L/∂w₀, ∂L/∂w₁, ∂L/∂b, je 6 Stellen.
-- **K5:** `rel_fehler` deiner drei Werte gegen `num_gradient`.
-- **K6:** dasselbe für die Formeln der Kollegin.
 
 Syntax (nicht die Lösung):
 ```python
@@ -73,11 +70,18 @@ q[:2], q[2]                        # die ersten zwei, der letzte
 np.maximum(1e-8, np.array([0.0, 3.0]))   # array([1.e-08, 3.e+00])
 ```
 
-> [!todo] ▶ Tu das: Jagd, Runde 1 (4 Min)
+> [!todo] ▶ Tu das: Jagd, Runde 1 (3 Min)
 > Rechne K1, den Verlust, und prüf ihn sofort im Prüfstand.
 
-> [!todo] ▶ Tu das: Jagd, Runde 2 (11 Min)
-> Rechne beide Varianten. Ist K5 winzig und K6 groß, hast du alle Fehler gefunden.
+- **K2, K3, K4:** deine richtigen ∂L/∂w₀, ∂L/∂w₁, ∂L/∂b, je 6 Stellen.
+- **K5:** `rel_fehler` deiner drei Werte gegen `num_gradient`.
+- **K6:** dasselbe für die Formeln der Kollegin.
+
+> [!todo] ▶ Tu das: Jagd, Runde 2 (5 Min)
+> Rechne deine drei Ableitungen K2 bis K4 und prüf sie sofort.
+
+> [!todo] ▶ Tu das: Jagd, Runde 3 (7 Min)
+> Schreib `rel_fehler` und vergleiche beide Varianten mit `num_gradient`: K5 und K6. Ist K5 winzig und K6 groß, hast du alle Fehler gefunden.
 
 ## Hinweise
 

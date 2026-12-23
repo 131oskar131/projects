@@ -62,11 +62,14 @@ M = np.array([[1, 0], [0, 1]])   # 2×2-Matrix
 (M @ M).shape                    # (2, 2)
 ```
 
-> [!todo] ▶ Tu das: Bauen, Teil 1 (3 Min)
+> [!todo] ▶ Tu das: Bauen, Teil 1 (2 Min)
 > Rechne `A @ B`, drucke K1 und K2 und prüf sie sofort im Prüfstand.
 
-> [!todo] ▶ Tu das: Bauen, Teil 2 (9 Min)
-> Drucke K3 bis K6.
+> [!todo] ▶ Tu das: Bauen, Teil 2 (5 Min)
+> Bau H und w wie im Bild. Drucke K3 und K4 und prüf sie sofort.
+
+> [!todo] ▶ Tu das: Bauen, Teil 3 (5 Min)
+> Jetzt mit W2: Drucke K5 und K6.
 
 ## Hinweise
 

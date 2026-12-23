@@ -45,8 +45,11 @@ z = {}; z[("a", "b")] = z.get(("a", "b"), 0) + 1    # Paare zählen
 max(z, key=lambda q: z[q])                         # Schlüssel mit dem größten Wert
 ```
 
-> [!todo] ▶ Tu das: BPE bauen (10 Min)
-> Schreib `bpe` und drucke nach jedem Merge die Token-Liste.
+> [!todo] ▶ Tu das: BPE bauen, Teil 1 (5 Min)
+> Erst ein einziger Merge: Paare zählen, das häufigste verschmelzen. Drucke K1 und K2 und prüf sie sofort.
+
+> [!todo] ▶ Tu das: BPE bauen, Teil 2 (5 Min)
+> Mach daraus eine Schleife über `merges` Runden. Drucke nach jedem Merge die Token-Liste, dann K3.
 
 ## Hinweise
 

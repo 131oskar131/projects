@@ -7,7 +7,7 @@ modulname: Daten
 art: boss
 aufgabe: bauen
 minuten: 25
-kurzversion: K1, K2
+kurzversion: K2, K4
 mathe: nein
 weiter: L13
 ---
@@ -18,7 +18,11 @@ weiter: L13
 > Dein Netz frisst Daten nur in einer Form: flach, skaliert, als `float32`, die Labels als One-Hot. Du baust die Pipeline, die das auf Knopfdruck liefert, und beschwörst die Durchschnitts-Drei.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Nur `one_hot` schreiben und K2 prüfen, dazu K1 aus der Form.
+> 1. Schreib `one_hot(y, k)` in deine `ki.py`, beschrieben unter „Aufgabe“. Test: `one_hot(np.array([2]), 4)` ergibt `0. 0. 1. 0.`
+> 2. In `b3_pipeline.py`: `d = np.load("../daten/mnist.npz", allow_pickle=False)` und `ytr = d["y_train"]`.
+> 3. **K2:** Summe von `one_hot(ytr[:5], 10)`. **K4:** Wie viele Dreien stehen in `ytr`?
+>
+> `lade_mnist` und die anderen Werte machst du beim nächsten Mal.
 
 ## Wozu?
 Ab M4 holt jede Lektion die Ziffern mit einer einzigen Zeile. Fehler in der Pipeline sind tückisch: Das Netz lernt trotzdem irgendwas, nur schlecht, und du suchst den Fehler an der falschen Stelle.

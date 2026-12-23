@@ -63,13 +63,16 @@ a.update({"x": np.zeros(2)})                # dict um Einträge erweitern
 lg.reshape(-1, lg.shape[-1])                # (B, t, V) wird (B·t, V)
 ```
 
-> [!todo] ▶ Tu das: Erstes Raten (10 Min)
-> Schreib `gpt_vor` und `gpt_verlust`. Daten in `l38_gpt.py`:
+> [!todo] ▶ Tu das: Erstes Raten (5 Min)
+> Schreib `gpt_vor`. Daten in `l38_gpt.py`:
 > 1. p aus K1, dazu n_layer = 2 und h = 4
 > 2. `va` aus L27, davon 32 Fenster mit Start 0, 64, 128, …, 1984, je 64 Zeichen
 > 3. Ziele: dieselben Fenster, um ein Zeichen verschoben
 >
-> **K2:** Verlust. Den Rückweg in `gpt_verlust` prüfst du gleich zu Beginn von L39.
+> **K2:** Verlust, also `kreuzentropie` der Logits gegen die Ziele. Prüf ihn sofort.
+
+> [!todo] ▶ Tu das: Rückweg (5 Min)
+> Schreib `gpt_verlust`: derselbe Verlust wie K2, dazu alle Gradienten. **K3:** `np.abs(g["tok_emb"]).sum()` für dieselben Daten. Stimmt K3, kommt der Gradient durch alle Teile bis ganz unten an. Den vollen Gradientencheck machst du zu Beginn von L39.
 
 ## Hinweise
 
@@ -96,12 +99,14 @@ lg.reshape(-1, lg.shape[-1])                # (B, t, V) wird (B·t, V)
 |---|---|---|---|
 | K1 | Parameter deines GPT | 113096 | exakt |
 | K2 | Verlust vor dem Training | 4.319015 | ± 0.0001 |
+| K3 | Rückweg-Stichprobe: Beträge von `g["tok_emb"]` summiert | 13.118035 | ± 0.00001 |
 
 > [!todo] ▶ Prüfen (1 Min)
 > Ausgabe in den Prüfstand. K2 liegt knapp über ln 72 = 4.277: Dein GPT rät noch fast gleichmäßig. Das ändert sich in der nächsten Lektion.
 
 > [!bug]- Pannenhilfe
 > - **K1 ist 109000:** `pos_emb` fehlt.
+> - **K2 stimmt, K3 nicht:** Der Fehler sitzt im Rückweg. Grenz ihn ein, von oben nach unten: `np.abs(g["W_out"]).sum()` ist 40.34288, `np.abs(g["pos_emb"]).sum()` ist 11.309534. Wo es zuerst abweicht, sitzt der Fehler. Stimmt `pos_emb`, aber nicht `tok_emb`: Gleiche Zeichen im Fenster zählen mehrfach, also `np.add.at` wie in L28.
 > - **K2 ist genau 4.276666:** `W_out` ist Null statt Zufall. Dann sind alle Logits gleich.
 > - **K2 weicht leicht ab:** Prüf die Reihenfolge der Zufallszahlen und die Fenster: Start bei 0, 64, …, 1984.
 > - **`cannot reshape array`:** `kreuzentropie` will 2D-Logits und 1D-Ziele. Forme beide flach um.

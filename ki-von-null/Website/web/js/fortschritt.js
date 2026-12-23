@@ -225,7 +225,7 @@ export function bilanz(daten, lektionen) {
     if (!s) continue;
     xp += (s.schritte ? s.schritte.length : 0) * XP.schritt;
     if (s.fertig) { xp += l.art === 'boss' ? XP.boss : XP.lektion; fertig++; if (l.art === 'boss') bosse++; }
-    else if (s.geliehen) xp += XP.geliehen;
+    else if (s.geliehen) xp += s.uebersprungen ? 0 : XP.geliehen;   // nur übersprungen: keine XP
     else if (s.kurz) xp += XP.kurz;
   }
   return { xp, fertig, bosse, rang: RAENGE[Math.min(bosse, RAENGE.length - 1)] };

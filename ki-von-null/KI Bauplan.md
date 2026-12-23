@@ -15,7 +15,7 @@ Deine `ki.py` beginnt mit `import numpy as np` und `import math`. Deine Skripte 
 | `num_ableitung(f, x, h=1e-5)` | Steigung von f an der Stelle x, eine Zahl | [[L06 Ableitung]] |
 | `sigmoid(z)` | 1 / (1 + e^−z), für eine Zahl oder ein ganzes Array | [[L07 Kettenregel]] |
 | `num_gradient(f, w, h=1e-5)` | Array in der Form von w: jede Steigung einzeln gewackelt | [[L08 Gradient]] |
-| `rel_fehler(a, b)` | größter relativer Fehler über alle Einträge, eine Zahl | [[B2 Gradienten-Jagd]] |
+| `rel_fehler(a, n)` | größter relativer Fehler über alle Einträge, eine Zahl | [[B2 Gradienten-Jagd]] |
 | `grad_check(f, p, g)` | größter `rel_fehler` über alle Namen in p; f ist eine Funktion ohne Argument | [[L21 Gradientencheck]] |
 
 ## Daten

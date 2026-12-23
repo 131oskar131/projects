@@ -56,7 +56,7 @@ Apple hat AFP, das Protokoll der Time Capsule, in macOS 15.5 für veraltet erkl�
 > - **USB-Stick oder SSD (USB-C):** erscheint als `/Volumes/` plus Name, etwa `/Volumes/STICK/KI-Modelle`. Fragt macOS, ob Terminal auf Wechselvolumes zugreifen darf: „Erlauben“. Ein Stick mit NTFS ist am Mac schreibgeschützt (`Read-only file system`). Nimm einen mit APFS oder exFAT. Umformatieren im Festplattendienstprogramm löscht alles auf dem Stick.
 > - **iCloud Drive:** Ordner anlegen mit `mkdir -p "$HOME/Library/Mobile Documents/com~apple~CloudDocs/KI-Modelle"`, genau so: Ohne Anführungszeichen zerbricht der Pfad am Leerzeichen, und in Anführungszeichen wirkt `~` nicht, darum `$HOME`. Fragt macOS, ob Terminal auf iCloud Drive zugreifen darf: „Erlauben“. Ist „Mac-Speicher optimieren“ an, kann macOS die Datei auslagern, weil deine SSD fast voll ist. Dann zeigt der Finder eine Wolke neben dem Namen, und ohne Internet nimmt die Website die Mac-Kopie. Liegt dein Schreibtisch selbst in iCloud, nimm lieber einen USB-Stick, sonst liegen beide Kopien in derselben Cloud.
 >
-> Danach weiter wie unten, nur mit deinem Ordner statt `/Volumes/Data/KI-Modelle`. In Python schreibst du den vollen Pfad, nie `~`, denn `np.load` versteht `~` nicht. Den vollen Pfad holst du im Finder: Ordner auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“. Oder im Terminal: `cd` und ein Leerzeichen tippen, den Ordner ins Terminal-Fenster ziehen, Enter, dann `pwd`.
+> Danach weiter wie unten, nur mit deinem Ordner statt `/Volumes/Data/KI-Modelle`. In Python schreibst du den vollen Pfad, nie `~`, denn `np.load` versteht `~` nicht. Den vollen Pfad holst du im Finder: Ordner auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“. Oder im Terminal: `cd` und ein Leerzeichen tippen, den Ordner ins Terminal-Fenster ziehen, Enter, dann `pwd`. Danach `cd -`: Jetzt stehst du wieder in `mein-code`.
 
 > [!warning]- Plan C und D
 > - **Plan C, riskant und ungetestet:** Das Community-Projekt TimeCapsuleSMB installiert Samba 4 auf der Time Capsule. Dann klappt `smb://` auch ab macOS 27. Laut seiner Anleitung bleiben die Daten auf der Platte erhalten, aber die Apple-Einrichtung mit WLAN-Name und Kennwort kann zurückgesetzt werden. Neu einrichten geht nur mit dem AirPort-Dienstprogramm, und das fehlt auf neu eingerichteten Macs mit macOS 27. Die App der Anleitung braucht macOS 14 oder neuer und die Freigabe „Lokales Netzwerk“. Ein Ethernet-Kabel brauchst du laut Anleitung nur, wenn dein Mac direkt im WLAN der Time Capsule hängt. Deine hängt hinter der AirPort Express. Ältere Modelle (Generation 1 bis 4) brauchen nach jedem Neustart der Time Capsule den Befehl `tcapsule activate`. Nur mit Datensicherung und auf eigene Gefahr.
@@ -92,7 +92,7 @@ mv /Volumes/Data/KI-Modelle/a.npz.part /Volumes/Data/KI-Modelle/a.npz  # dann in
 > ```text
 > fall = "B", wenn sw_vers mit 27 oder mehr beginnt, sonst "A"
 > ziel = /Volumes/Data/KI-Modelle    (Plan B: /Volumes/STICK/KI-Modelle)
-> mkdir -p ziel;  cp ../modelle/mini_gpt.npz ziel/
+> mkdir -p ziel;  cp ../modelle/mini_gpt.npz ziel/mini_gpt.npz.part;  mv ziel/mini_gpt.npz.part ziel/mini_gpt.npz
 > shasum -a 256 ../modelle/mini_gpt.npz ziel/mini_gpt.npz   → K1, K2
 > Website: Einstellungen → ziel eintragen → K4
 > ```
@@ -120,6 +120,7 @@ mv /Volumes/Data/KI-Modelle/a.npz.part /Volumes/Data/KI-Modelle/a.npz  # dann in
 > - **Nach dem Ruhezustand ist die Time Capsule weg:** Einmal im Finder auf ihren Namen klicken oder ⌘K wiederholen. Mit gesichertem Kennwort geht das ohne Nachfrage. Die Website nimmt so lange die Mac-Kopie.
 > - **Finder hängt beim Verbinden:** Auswerfen-Symbol neben dem Namen der Time Capsule klicken oder im Terminal `diskutil unmount force /Volumes/Data`. Dann neu verbinden.
 > - **K2 ist ungleich K1:** Die Kopie ist unvollständig, etwa weil das WLAN abbrach. Kopier nochmal über den Hilfsnamen und miss erneut.
+> - **Die Mac-Kopie ist kaputt, die Archiv-Kopie heil:** Das Finale zeigt dann „✗ kaputt“ bei der Mac-Kopie, Python meldet `BadZipFile` wie in L44. Hol die Archiv-Kopie zurück: `cp /Volumes/Data/KI-Modelle/mini_gpt.npz ../modelle/mini_gpt.npz`, bei Plan B mit deinem Pfad. Kopiere nie eine kaputte Datei über eine heile.
 > - **Die Einstellungen melden „nicht erreichbar“:** Tippfehler im Pfad, die Time Capsule ist getrennt, oder ein Fenster „Terminal möchte auf … zugreifen“ wartet hinter dem Browser. Dann „Erlauben“ und nochmal „Speichern und prüfen“. Melden sie „Kein Zugriff“, steht dort, welcher Schalter fehlt. Pfad im Finder kopieren: Ordner auswählen, ⌥ halten, Rechtsklick, „… als Pfadname kopieren“.
 > - **Kurz „Plan B greift“, obwohl die Time Capsule verbunden ist:** Ihre Platte schläft und läuft erst an. Die Website fragt alle paar Sekunden neu und schaltet von selbst zurück. Melden die Einstellungen „antwortet gerade nicht“, warte 15 Sekunden.
 > - **Die Platte heißt nicht „Data“ oder `/Volumes/Data-1`:** Schau mit `ls /Volumes`, wie sie heißt, und nimm genau diesen Namen. Pfade mit Leerzeichen setzt du im Terminal in Anführungszeichen, etwa `"/Volumes/Meine Platte/KI-Modelle"`. In Anführungszeichen wirkt `~` nicht, schreib dort `$HOME`.

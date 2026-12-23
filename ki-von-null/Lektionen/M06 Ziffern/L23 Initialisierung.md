@@ -25,8 +25,10 @@ Sind alle Startwerte gleich, lernen alle Neuronen dasselbe. Sind sie zu groß, e
 
 ## Formel
 ```formel
-He:  W = Zufallszahl aus N(0, 1) · √(2 / din)        N(0, 1): Mittelwert 0, Streuung 1,  din = Eingänge,  b = 0
-Grund: Var(z) ≈ din · Var(w) · E[x²], und ReLU halbiert. Mit Var(w) = 2/din bleibt Var(z) konstant.
+He:  W = Zufallszahl aus N(0, 1) · √(2 / din),   b = 0
+N(0, 1): Mittelwert 0, Streuung 1.   din = Eingänge
+Grund: Var(z) ≈ din · Var(w) · E[x²], und ReLU halbiert.
+Mit Var(w) = 2/din bleibt Var(z) konstant.
 ```
 
 > [!warum]- E, Var und Streuung
@@ -40,8 +42,8 @@ Schicht 1:  din = 784  ->  √(2/784) = 0.0505        Schicht 2:  din = 128  -> 
 > [!warum]- Varianz-Regeln: Woher kommt √(2 / din)?
 > Drei Regeln für unabhängige Zufallszahlen:
 > - Var(X + Y) = Var(X) + Var(Y). Also hat eine Summe aus din gleichartigen Teilen die din-fache Varianz.
-> - Var(w · x) = Var(w) · E[x²], wenn E[w] = 0 ist. Damit gilt für z = Σ wᵢ·xᵢ: Var(z) = din · Var(w) · E[x²].
-> - ReLU lässt von einem um 0 symmetrischen z nur die positive Hälfte durch: E[relu(z)²] = Var(z) / 2.
+> - Var(w · x) = Var(w) · E[x²], wenn E[w] = 0 ist. Denn E[w·x] = E[w]·E[x] = 0 und E[w²x²] = E[w²]·E[x²] = Var(w)·E[x²]. Damit gilt für z = Σ wᵢ·xᵢ: Var(z) = din · Var(w) · E[x²].
+> - ReLU lässt von einem um 0 symmetrischen z nur die positive Hälfte durch: E[relu(z)²] = E[z²] / 2 = Var(z) / 2. Wegen E[z] = 0 ist E[z²] = Var(z).
 >
 > Die nächste Schicht bekommt also E[x²] = Var(z) / 2. Mit Var(w) = 2 / din wird Var(z) = din · (2 / din) · E[x²] = 2 · E[x²], und nach ReLU wieder E[x²]. Die Größe bleibt von Schicht zu Schicht gleich. Die Wurzel kommt daher, dass rng.normal eine Standardabweichung will, nicht die Varianz.
 
@@ -59,7 +61,8 @@ Schicht 1:  din = 784  ->  √(2/784) = 0.0505        Schicht 2:  din = 128  -> 
  Streuung der Werte nach Schicht 1 (1000 Bilder)
  null:   ▏ 0            alle Neuronen gleich, nichts fließt
  He:     ███ 0.27       gesund
- gross:  ██████████████████████████████████████████████ 5.3      Logits streuen um 66, Verlust am Start 120
+ gross:  ██████████████████████████████████████████████ 5.3
+         Logits streuen um 66, Verlust am Start 120
 ```
 
 ## Aufgabe
