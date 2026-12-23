@@ -491,6 +491,8 @@ async function zeigeLektion(id, abschnitt) {
   const aufgabe = abschnitte.find(a => a.id === 'aufgabe') || abschnitte[0] || null;
   baueWeiter(inhalt, l, naechsteL, aufgabe, kurzIds);
   const verdeck = verdeckeSollwerte(inhalt);
+  // Erst nach oben, dann Widgets einbauen: Sonst sehen sie noch die Scroll-Lage der vorigen Seite
+  if (!abschnitt) window.scrollTo({ top: 0, behavior: 'instant' });
   await montiereWidgets(inhalt, id);
   let kurzAn = false;
   pruefstand = bauePruefstand(document.getElementById('pruefstand'), l, kontrollen, kurzIds, { schritte, verdeck });
@@ -542,7 +544,7 @@ async function zeigeLektion(id, abschnitt) {
   // Wer zwei Minuten in einer Lektion bleibt, arbeitet daran
   const zweiMinuten = setTimeout(() => arbeit(id), 120000);
   aufraeumen.push(() => clearTimeout(zweiMinuten));
-  if (abschnitt) setTimeout(() => scrolleZu(abschnitt), 60); else window.scrollTo(0, 0);
+  if (abschnitt) setTimeout(() => scrolleZu(abschnitt), 60); else window.scrollTo({ top: 0, behavior: 'instant' });
   scrollWiederherstellen();
 }
 
@@ -1133,8 +1135,9 @@ async function zeigeNotiz(name, abschnitt) {
   haupt.innerHTML = `<div class="ansicht notiz inhalt" id="notiz">${renderMarkdown(rumpf, linkCtx())}</div>`;
   markiereUeberlauf(document.getElementById('notiz'));
   kopierKnoepfe(document.getElementById('notiz'));
+  if (!abschnitt) window.scrollTo({ top: 0, behavior: 'instant' });
   await montiereWidgets(document.getElementById('notiz'), null);
-  if (abschnitt) setTimeout(() => scrolleZu(abschnitt), 60); else window.scrollTo(0, 0);
+  if (abschnitt) setTimeout(() => scrolleZu(abschnitt), 60); else window.scrollTo({ top: 0, behavior: 'instant' });
   scrollWiederherstellen();
 }
 
@@ -1355,7 +1358,7 @@ async function liveAuffrischen(datei) {
   const y = window.scrollY;
   if (ansicht.art === 'karte' || ansicht.art === 'fortschritt' || ansicht.art === 'abschluss') {
     await route(true, 'live');
-    window.scrollTo(0, y);
+    window.scrollTo({ top: y, behavior: 'instant' });
     return;
   }
   if ((ansicht.art === 'l' || ansicht.art === 'n') && ansicht.pfad) {
@@ -1366,7 +1369,7 @@ async function liveAuffrischen(datei) {
     // Nur neu zeichnen, wenn sich die offene Notiz wirklich geändert hat: Timer und Eingaben bleiben
     if (neu !== ansicht.text || bild) {
       await route(true, 'live');
-      window.scrollTo(0, y);
+      window.scrollTo({ top: y, behavior: 'instant' });
       return;
     }
   }
@@ -1394,7 +1397,7 @@ async function start() {
       const y = window.scrollY;
       haupt.classList.add('still');
       await route(true, 'extern');
-      window.scrollTo(0, y);
+      window.scrollTo({ top: y, behavior: 'instant' });
       setTimeout(() => haupt.classList.remove('still'), 50);
     } else if (ansicht.art === 'l' && pruefstand) pruefstand.auffrischen();
   });
