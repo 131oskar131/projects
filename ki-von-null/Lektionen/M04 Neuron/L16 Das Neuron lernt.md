@@ -121,7 +121,7 @@ Start mit w = (0, 0, 0), b = 0. Dann 1000 Schritte Gradientenabstieg mit η = 0.
 > Ausgabe in den Prüfstand. K5 heißt: 10 von 12 richtig. Zwei Mails passen in kein einfaches Muster, das ist bei echten Daten normal.
 
 > [!interaktiv] neuron
-> Auf der Website kannst du hier „Lernen lassen“ drücken und dem Neuron beim Lernen zusehen: http://127.0.0.1:1337/#/l/L16
+> Auf der Website: Drück erst „Alles auf 0“, dann „Lernen lassen“, und sieh dem Neuron beim Lernen zu. Nach 1000 Schritten hält es an und zeigt den Verlust. Ist es dein K2? http://127.0.0.1:1337/#/l/L16
 
 > [!bug]- Pannenhilfe
 > - **Der Verlust steigt:** Im Update steht `+` statt `-`.

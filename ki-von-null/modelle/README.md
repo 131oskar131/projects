@@ -8,7 +8,7 @@ Hier speichern deine Skripte die trainierten Modelle als `.npz`-Dateien. Die Kur
 | `ziffern.npz` | B6 Ziffernleser | dein Ziffern-Netz: W1, b1, W2, b2 als float32 |
 | `mini_gpt.npz` | L39 Training | dein Mini-GPT mit allen Parametern und den vier Bauplan-Arrays |
 | `klein_gpt.npz` | L43 Speichern, Nebenquest | dasselbe GPT in float32, halb so groß |
-| `kopie_gpt.npz` | L44 Laden | eine Kopie zum Vergleichen |
+| `kopie_gpt.npz` | L44 Laden | eine Kopie zum Vergleichen, am Ende von L44 wieder gelöscht |
 | `tell_gpt.npz` | L52 Feintuning, Nebenquest | dein GPT nach dem Feintuning mit Wilhelm Tell |
 | `mini_gpt_seed1.npz` | B10 Finale, Nebenquest | ein zweites GPT mit anderem Zufall |
 

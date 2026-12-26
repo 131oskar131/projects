@@ -81,7 +81,7 @@ dx = (dx̂ − mittel(dx̂) − x̂ ⊙ mittel(dx̂ ⊙ x̂)) / s          mitte
 > ```
 > Die 1/n in Zeile 2 werden in Zeile 3 zu Mittelwerten: (1/n) · Σⱼ dx̂ⱼ = mittel(dx̂).
 
-**K4:** Prüf mit `grad_check` wie in L31, Testfunktion f = Summe von `y * R`.
+**K4:** Prüf mit `grad_check` wie in L31: Testfunktion f = Summe von `y * R` mit festem Zufalls-R, dein Rückweg bekommt dy = R.
 
 > [!todo] ▶ Tu das: Rückwärts (8 Min)
 > Schreib `layernorm_rueck`. Daten in dieser Reihenfolge, jedes mit `rng.normal(size=…)`:

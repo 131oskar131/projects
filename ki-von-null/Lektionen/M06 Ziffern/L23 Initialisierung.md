@@ -41,7 +41,7 @@ Schicht 1:  din = 784  ->  √(2/784) = 0.0505        Schicht 2:  din = 128  -> 
 
 > [!warum]- Varianz-Regeln: Woher kommt √(2 / din)?
 > Drei Regeln für unabhängige Zufallszahlen:
-> - Var(X + Y) = Var(X) + Var(Y). Also hat eine Summe aus din gleichartigen Teilen die din-fache Varianz.
+> - Var(X + Y) = Var(X) + Var(Y). Also hat eine Summe aus din gleichartigen Teilen die din-fache Varianz. Das gilt auch für die wᵢ·xᵢ, obwohl Nachbarpixel zusammenhängen: Die wᵢ sind unabhängig mit Mittelwert 0, darum ist E[wᵢxᵢ · wⱼxⱼ] = E[wᵢ] · E[wⱼ] · E[xᵢxⱼ] = 0 für i ≠ j.
 > - Var(w · x) = Var(w) · E[x²], wenn E[w] = 0 ist. Denn E[w·x] = E[w]·E[x] = 0 und E[w²x²] = E[w²]·E[x²] = Var(w)·E[x²]. Damit gilt für z = Σ wᵢ·xᵢ: Var(z) = din · Var(w) · E[x²].
 > - ReLU lässt von einem um 0 symmetrischen z nur die positive Hälfte durch: E[relu(z)²] = E[z²] / 2 = Var(z) / 2. Wegen E[z] = 0 ist E[z²] = Var(z).
 >

@@ -238,6 +238,8 @@ figure figcaption { font: 600 .72rem var(--mono); color: var(--nebel); padding: 
 .kopier-knopf:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
 figure pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.5; }
 figure pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+/* „Dein Weg“ im Abschluss passt auch ins iPhone-Fenster, ohne seitlich zu scrollen */
+@media (max-width: 480px) { .abschluss .block-code pre { font-size: .72rem; padding: 12px; } }
 .block-formel { border-color: rgba(73, 230, 255, .35); }
 .block-formel figcaption { color: var(--signal); }
 .block-formel pre { font-size: 1.02rem; color: #e8f9ff; padding: 18px 20px; }
@@ -288,7 +290,8 @@ details.callout[open] > .callout-inhalt { animation: aufklappen 240ms ease-out; 
 .widget-platz > p { padding: 12px 16px; margin: 0; color: var(--nebel); }
 
 /* Prüfstand */
-.pruefstand { position: sticky; top: 88px; display: grid; gap: 14px; }
+/* Am Desktop klebt der Prüfstand. Ist er höher als das Fenster, scrollt er für sich, damit Urteil und Knöpfe erreichbar bleiben. */
+.pruefstand { position: sticky; top: 88px; display: grid; gap: 14px; max-height: calc(100vh - var(--kopf-h, 76px) - 28px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .panel { background: var(--platine); border: 1px solid var(--bahn); border-radius: var(--radius); padding: 16px; }
 .panel h2 { font: 650 1rem var(--mono); margin: 0 0 4px; }
 .panel p.klein { margin: 0 0 12px; color: var(--nebel); font-size: .84rem; }
@@ -323,7 +326,7 @@ details.callout[open] > .callout-inhalt { animation: aufklappen 240ms ease-out; 
 .pruef-sprung.weg { display: none; }
 .rueck-sprung { margin-left: auto; font-family: var(--mono); border-color: var(--signal); color: var(--signal); }
 .rueck-sprung[hidden] { display: none; }
-html.mit-leiste { scroll-padding-bottom: 64px; }
+html.mit-leiste { scroll-padding-bottom: calc(var(--leiste-h, 64px) + 8px); }
 .vorhersage-feld { padding: 0 16px 14px; display: grid; gap: 6px; }
 .vorhersage-feld label { font: 600 .78rem var(--mono); color: var(--signal); }
 .vorhersage-feld .eingabe-zeile input { min-width: 160px; }
@@ -340,7 +343,12 @@ td.verdeckt:focus-visible { outline: 2px solid var(--bernstein); outline-offset:
 
 /* Toasts */
 .toasts { position: fixed; left: 20px; right: auto; bottom: 20px; display: grid; gap: 10px; z-index: 60; pointer-events: none; }
-.toast { background: var(--platine-2); border: 1px solid var(--bahn-hell); border-left: 3px solid var(--signal); border-radius: var(--radius-klein); padding: 10px 14px; font-size: .9rem; max-width: 360px; box-shadow: var(--schatten); pointer-events: none; animation: toast-rein 260ms cubic-bezier(.2, .8, .2, 1); }
+.toast { display: flex; align-items: flex-start; gap: 10px; background: var(--platine-2); border: 1px solid var(--bahn-hell); border-left: 3px solid var(--signal); border-radius: var(--radius-klein); padding: 10px 8px 10px 14px; font-size: .9rem; max-width: 360px; box-shadow: var(--schatten); pointer-events: none; animation: toast-rein 260ms cubic-bezier(.2, .8, .2, 1); }
+.toast > span { flex: 1; }
+/* Nur der Schließen-Knopf fängt Klicks, der Rest der Meldung lässt sie durch */
+.toast-zu { pointer-events: auto; flex: none; width: 26px; height: 26px; margin: -4px 0 -4px; border: 1px solid transparent; border-radius: var(--radius-klein); background: none; color: var(--nebel); font: 600 1.1rem/1 var(--mono); cursor: pointer; }
+.toast-zu:hover { color: var(--papier); border-color: var(--bahn-hell); }
+.toast-zu:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
 .toast.fehler { border-left-color: var(--gradient); }
 .toast.gut { border-left-color: var(--mint); }
 .toast.weg { animation: toast-raus 260ms forwards; }
@@ -409,7 +417,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .status-chip.geliehen { border-style: dotted; border-color: var(--lila); color: #d9c7ff; }
 .status-chip.fertig { border-color: var(--mint); color: var(--mint); }
 /* Abschluss */
-.abschluss .banner { font: clamp(.62rem, 1.1vw, .95rem)/1.15 var(--mono); color: var(--signal); overflow-x: auto; margin: 0 0 8px; text-shadow: 0 0 12px rgba(73, 230, 255, .45); }
+.abschluss .banner { font: min(.95rem, calc((100vw - 34px) / 44))/1.15 var(--mono); color: var(--signal); overflow-x: auto; margin: 0 0 8px; text-shadow: 0 0 12px rgba(73, 230, 255, .45); }
 .bau-liste { list-style: none; padding-left: 0 !important; }
 .bau-liste .haken { display: inline-block; width: 1.4em; color: var(--mint); font-family: var(--mono); }
 code.ascii { background: none; border: 0; color: var(--signal); font-size: .78rem; margin-left: 8px; letter-spacing: -.02em; }
@@ -448,7 +456,7 @@ html[data-ruhig="1"] .boot.tippt .boot-antwort { max-width: none; }
 @media (max-width: 1100px) {
   /* halber Bildschirm neben dem Terminal: eine Spalte, Prüfstand direkt hinter den Kontrollwerten */
   .lektion { grid-template-columns: minmax(0, 1fr); }
-  .pruefstand { position: static; margin: 18px 0 8px; }
+  .pruefstand { position: static; margin: 18px 0 8px; max-height: none; overflow: visible; }
   .kopf { position: static; }
   /* Toasts oben rechts, unten liegt die Leiste */
   .toasts { left: auto; right: 12px; top: 12px; bottom: auto; }

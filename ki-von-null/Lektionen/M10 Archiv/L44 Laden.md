@@ -18,7 +18,7 @@ weiter: L45
 > Du holst dein Modell aus einer Kopie zurück und beweist: Es rechnet exakt gleich. Dann machst du Dateien absichtlich kaputt und siehst, wie `np.load` dich schützt.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> 1. In `l44_laden.py`: Modell laden wie in L40, alle Arrays als `../modelle/kopie_gpt.npz` speichern, Syntax unter „Aufgabe“.
+> 1. In `l44_laden.py`: Modell laden wie in [[L40 Temperatur]], alle Arrays als `../modelle/kopie_gpt.npz` speichern, Syntax unter „Aufgabe“.
 > 2. Kopie laden. **K5:** Zähl die `.size` aller ihrer Arrays zusammen, in einer Schleife über `.files`.
 > 3. **K1:** größte Abweichung der Logits von Original und Kopie nach „Habe nun, ach! “ mit Leerzeichen am Ende.
 >
@@ -38,7 +38,7 @@ Ein Modell, das nach dem Laden auch nur minimal anders rechnet, ist nicht mehr d
 ```
 
 ## Aufgabe
-In `l44_laden.py`: Lade dein Modell wie in L40. Speichere alle Arrays als `../modelle/kopie_gpt.npz` und lade die Kopie.
+In `l44_laden.py`: Lade dein Modell wie in [[L40 Temperatur]]. Speichere alle Arrays als `../modelle/kopie_gpt.npz` und lade die Kopie.
 - **K1:** größte Abweichung der Logits von Original und Kopie nach „Habe nun, ach! “ mit Leerzeichen am Ende.
 - **K5:** alle Zahlen der Kopie: die `.size` aller Arrays zusammengezählt, die vier Bauplan-Arrays mitgezählt.
 
@@ -52,7 +52,7 @@ np.zeros((2, 3)).size                               # 6 Zahlen
 > [!todo] ▶ Tu das: Zwillinge, Teil 1 (2 Min)
 > Speichern, laden, K5 zählen und K1 messen. Prüf beide sofort im Prüfstand. Stimmt deine Vorhersage?
 
-- **K2:** 1, wenn beide mit `generiere`, Temperatur 0.8, top_k = 10 und je einem frischen `np.random.default_rng(42)` dieselben 120 Zeichen schreiben, sonst 0.
+- **K2:** 1, wenn beide mit `generiere` nach „Habe nun, ach! “, Temperatur 0.8, top_k = 10 und je einem frischen `np.random.default_rng(42)` dieselben 120 Zeichen schreiben, sonst 0.
 
 > [!todo] ▶ Tu das: Zwillinge, Teil 2 (4 Min)
 > Lass beide schreiben und miss K2.

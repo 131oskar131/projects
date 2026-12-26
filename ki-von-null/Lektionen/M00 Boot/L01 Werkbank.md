@@ -103,4 +103,4 @@ print("K9", a.max())       # so sieht eine Kontrollzeile aus
 > Leg schon jetzt eine leere Datei `ki.py` in `mein-code` an. Ab M2 sammelst du dort Funktionen, die du immer wieder brauchst. Die Lektionen holen sie mit `from ki import *`.
 
 ## Hier geht es weiter
-Werkbank steht, Prüfstand kennt dich. Jetzt der erste Bosskampf: [[B0 Zugangscode]]. Du prüfst, ob die Trainingsdaten echt sind.
+Werkbank steht, Prüfstand kennt dich. War im Selbsttest der [[KI Startseite]] etwas falsch? Dann ist jetzt die Nebenquest „Python in 20 Minuten“ dran. Danach der erste Bosskampf: [[B0 Zugangscode]]. Du prüfst, ob die Trainingsdaten echt sind.

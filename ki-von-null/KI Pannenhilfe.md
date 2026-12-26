@@ -23,7 +23,7 @@ Meldet es stattdessen `FEHLER: Ein Kurs-Server aus einem anderen Ordner läuft s
 Der Port bleibt immer 1337, denn der Prüfstand und alle Links der Notizen zeigen dorthin.
 
 ## python3 fehlt
-`Start.command` meldet `python3 wurde nicht gefunden`, oder macOS zeigt das Fenster „Befehlszeilen-Entwicklerwerkzeuge erforderlich“.
+`Start.command` meldet „python3 läuft auf diesem Mac noch nicht.“, oder macOS zeigt das Fenster „Befehlszeilen-Entwicklerwerkzeuge erforderlich“.
 1. Entweder im Fenster auf „Installieren“ klicken. Das sind Apples Entwicklerwerkzeuge, ein großer Download.
 2. Oder bei knapper SSD den Installer von python.org nehmen.
 3. Danach das Terminal schließen und neu öffnen, dann `python3 --version` testen.
@@ -73,6 +73,8 @@ So reparierst du es:
 2. Rück mit Leerzeichen neu ein: 4 pro Stufe, nie mit der Tab-Taste.
 3. Mach dasselbe mit den Nachbarzeilen im selben Block.
 
+Tabs sind in TextEdit unsichtbar. `grep -n $'\t' l01_werkbank.py` zeigt alle Zeilen mit Tab, mit deinem Dateinamen statt `l01_werkbank.py`. In IDLE geht es auf einmal: ⌘A, dann Menü Format → Untabify Region.
+
 Kommt der Fehler immer wieder, nimm den Editor IDLE aus der Nebenquest in [[L00 Systemstart]]. Er setzt die Leerzeichen selbst.
 
 ## Formen passen nicht
@@ -90,6 +92,7 @@ Kommt der Fehler immer wieder, nimm den Editor IDLE aus der Nebenquest in [[L00 
 - Schleifen über einzelne Pixel oder Zeichen sind langsam. Rechne mit ganzen Arrays, wie in [[L03 Rechnen ohne Schleifen]].
 - Training dauert: Das GPT-Training aus [[L39 Training]] lief in mehreren Testläufen etwa 2 bis 3 Minuten, auf einem Cloud-Rechner. Dein Mac kann schneller oder langsamer sein. Über 5 Minuten: abbrechen und 1000 Schritte nehmen, wie in der Pannenhilfe von L39.
 - Der Mac wird zäh: Ein riesiges Zwischenergebnis frisst den Speicher, etwa `X / 255` für alle Bilder auf einmal. Rechne in Paketen.
+- Viel langsamer als im Kurs angegeben? Starte mit einem Rechenkern: `OPENBLAS_NUM_THREADS=1 python3 datei.py`, mit deinem Dateinamen. Im Test unter Linux sank die Zeit für B6 damit von 210 auf 5 Sekunden. Nicht am Mac getestet: Nutzt dein NumPy Apples Accelerate statt OpenBLAS, ändert der Zusatz nichts.
 - Abbrechen kannst du jederzeit mit Ctrl+C im Terminal.
 
 ## Mein Fortschritt ist weg

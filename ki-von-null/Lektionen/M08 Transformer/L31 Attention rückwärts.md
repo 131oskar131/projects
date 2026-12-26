@@ -50,7 +50,7 @@ rückwärts:  dV = Aᵀ·dout      dA = dout·Vᵀ
 
 Rechenbeispiel mit A aus L30 und dout = lauter Einsen: dV[0, 0] ist die Summe der Spalte 0 von A.
 ```formel
-dV[0, 0] = 1 + 0.3302 + 0.2483 ≈ 1.5785
+dV[0, 0] = 1 + 0.33024 + 0.24826 ≈ 1.5785
 ```
 
 > [!todo] ▶ Tu das: Kopfrechnen (1 Min)

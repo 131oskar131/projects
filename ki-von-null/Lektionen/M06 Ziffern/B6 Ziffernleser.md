@@ -105,7 +105,7 @@ Dann speichern: alle vier Arrays als `float32` unter genau den Namen `W1`, `b1`,
 
 > [!bug]- Pannenhilfe
 > - **K4 stimmt nicht:** Seed 0 und `mlp_init` direkt davor? Und die ganze Validierung, nicht nur die ersten 1000 Bilder wie in L22?
-> - **Das Training dauert viel länger als eine Minute:** Schließ andere schwere Programme. Hilft das nicht, starte so: `OPENBLAS_NUM_THREADS=1 python b6_ziffernleser.py`. Im Test unter Linux sank die Zeit damit von 210 auf 5 Sekunden. Nicht am Mac getestet: Nutzt dein NumPy Apples Accelerate statt OpenBLAS, ändert der Zusatz nichts.
+> - **Das Training dauert viel länger als eine Minute:** Schließ andere schwere Programme. Hilft das nicht, starte so: `OPENBLAS_NUM_THREADS=1 python3 b6_ziffernleser.py`. Im Test unter Linux sank die Zeit damit von 210 auf 5 Sekunden. Nicht am Mac getestet: Nutzt dein NumPy Apples Accelerate statt OpenBLAS, ändert der Zusatz nichts.
 > - **K2 ist etwa 815:** Du hast `float64` gespeichert. `astype(np.float32)` vor dem Speichern.
 > - **Das Widget zeigt dein Modell nicht:** Die Datei muss in `KI von Null/modelle` liegen und „ziffer“ im Namen tragen. Läuft der Server (L00)?
 > - **Das Widget meldet „Keine Gewichte W1, b1, … gefunden“:** Die Namen in der Datei stimmen nicht. `list(np.load(pfad, allow_pickle=False).keys())` zeigt sie.

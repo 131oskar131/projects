@@ -99,8 +99,8 @@ Dein Rang hängt an den gewonnenen Bosskämpfen. Nach B10 läuft deine eigene KI
 - [ ] [[L37 Transformer-Block]] · 20 Min · bauen
 - [ ] [[B8 Transformer-Turm]] · 25 Min · fehler jagen · Bosskampf
 
-## M9 Mini-GPT · 132 Minuten
-- [ ] [[L38 Mini-GPT]] · 22 Min · bauen
+## M9 Mini-GPT · 135 Minuten
+- [ ] [[L38 Mini-GPT]] · 25 Min · bauen
 - [ ] [[L39 Training]] · 25 Min · vorhersagen
 - [ ] [[L40 Temperatur]] · 20 Min · kaputt machen
 - [ ] [[L41 Top-k]] · 20 Min · bauen

@@ -18,14 +18,14 @@ weiter: L46
 > Das Finale: Deine selbst trainierte KI läuft live auf der Website, geladen von der Archiv-Kopie auf der Time Capsule oder an deinem Plan-B-Ort. Du beweist, dass beide Kopien und dein Python exakt gleich antworten. Dann testest du den Ernstfall.
 
 > [!kurz]- ⚡ 5-Minuten-Version
-> Das Finale steht unten in dieser Lektion.
+> Voraussetzung: dein Archiv aus L45. Ohne es bleibt der Vergleichsknopf grau. Das Finale steht unten in dieser Lektion.
 > 1. In der Tabelle „Wo liegt deine KI?“: **K1** und **K2** sind die ersten 8 Zeichen unter SHA-256, Archiv und Mac.
 > 2. Klick „Beide laden und vergleichen“. **K3:** größte Abweichung der Logits. **K4:** 1, wenn dort „Texte gleich: ja“ steht.
 >
 > Python und Ausfall machst du beim nächsten Mal.
 
 ## Wozu?
-Hier läuft alles zusammen: deine Gewichte aus L39, die Datei aus L43, das Archiv aus L45. Die Website rechnet in JavaScript, dein Skript in Python, beide mit derselben Datei. Stimmen sie Zeichen für Zeichen überein, liest und rechnet die Website deine Datei genau wie dein Python. Und ein gutes System übersteht einen Ausfall.
+Hier läuft alles zusammen: deine Gewichte aus L39, die Datei aus L43, das Archiv aus L45. Die Website rechnet in JavaScript, dein Skript in Python, beide mit derselben Datei. Stimmen sie Zeichen für Zeichen überein, liest die Website deine Datei richtig und rechnet dasselbe Netz wie dein Python. Und ein gutes System übersteht einen Ausfall.
 
 > [!vorhersage] Vorhersage (1 Min)
 > Die Website lädt beide Kopien und vergleicht ihre Logits. Wie groß wird die größte Abweichung? Und welche Kopie nimmt das Finale, wenn die Time Capsule plötzlich weg ist?
@@ -52,11 +52,11 @@ Hier läuft alles zusammen: deine Gewichte aus L39, die Datei aus L43, das Archi
 > [!interaktiv] finale
 > Auf der Website läuft hier das Finale: http://127.0.0.1:1337/#/l/B10
 
-Jetzt dein Python. In `b10_finale.py` lädst du das Modell direkt von der Archiv-Kopie, also `/Volumes/Data/KI-Modelle/mini_gpt.npz` oder dein Plan-B-Ordner. Schreib den vollen Pfad, nie `~`. Erzeuge gierig 120 Zeichen nach „Habe nun, ach! “ mit Leerzeichen am Ende, wie im Duell aus B9.
+Jetzt dein Python. In `b10_finale.py` lädst du das Modell direkt von der Archiv-Kopie, also `/Volumes/Data/KI-Modelle/mini_gpt.npz` oder dein Plan-B-Ordner. Schreib den vollen Pfad, nie `~`. Erzeuge gierig (top_k = 1) wie im Duell aus B9, aber mit dem Anfang „Habe nun, ach! “ (Leerzeichen am Ende) und 120 Zeichen.
 - **K5:** 1, wenn dein Text genau dem Text der Website entspricht.
 
 > [!todo] ▶ Tu das: Python gegen Website (8 Min)
-> Bau das Skript und vergleiche Zeichen für Zeichen mit dem Text im Finale.
+> Bau das Skript und vergleiche Zeichen für Zeichen mit dem Text im Finale. Dann K5 eintragen.
 
 Der Ernstfall: Wirf die Time Capsule im Finder aus, mit dem Auswerfen-Symbol neben ihrem Namen, oder im Terminal mit `diskutil unmount /Volumes/Data`. Bei Plan B wirfst du den Stick aus. Bei iCloud gibt es nichts auszuwerfen: Benenn den Ordner kurz um, etwa in `KI-Modelle-weg`. Warte etwa 5 Sekunden.
 - **K6:** Welche Kopie nimmt das Finale jetzt? Antworte mit „Mac“ oder „Archiv“.
@@ -97,8 +97,8 @@ Der Ernstfall: Wirf die Time Capsule im Finder aus, mit dem Auswerfen-Symbol neb
 
 > [!bug]- Pannenhilfe
 > - **„Noch kein eigenes Mini-GPT gefunden“:** Die Datei muss in `KI von Null/modelle/` liegen und „gpt“ im Namen tragen. Am besten heißt sie `mini_gpt.npz`.
-> - **„Die Kopien unterscheiden sich“ oder „✗ kaputt“:** Die Website prüft jede Kopie. Kopiere immer die heile über die kaputte, wie in L45, nie einfach die neueste. Sind beide heil, aber verschieden, hast du neu trainiert: Dann kommt die Mac-Kopie ins Archiv.
-> - **Auswerfen klappt nicht, „wird verwendet“:** Ein Terminal steht noch im Archiv-Ordner. Dort `cd ~` tippen oder das Fenster schließen, dann nochmal auswerfen.
+> - **„Die Kopien unterscheiden sich“ oder „✗ kaputt“:** Die Website prüft jede Kopie. Kopiere immer die heile über die kaputte, wie in L45, nie einfach die neueste. Sind beide heil, aber verschieden, nennt das Finale die neuere. Kopier sie wie in L45 über den Hilfsnamen auf die ältere. Altes Modell behalten? Leg es vorher in einen Unterordner, etwa `modelle/alt/`. Unterordner liest die Website nicht.
+> - **Auswerfen klappt nicht, „wird verwendet“:** Ein Terminal steht noch im Archiv-Ordner. Schließ dieses Fenster, dann nochmal auswerfen. Für den Kurs öffnest du danach `Terminal hier.command` neu.
 > - **Der Knopf „Beide laden und vergleichen“ ist grau:** Eine Kopie fehlt. Er geht nur, wenn beide gefunden sind.
 > - **K6 zeigt weiter die Archiv-Kopie:** Die Website fragt das Netzlaufwerk nur etwa alle 5 Sekunden. Warte kurz oder lade die Seite neu.
 > - **K5 ist 0:** Prüf den Anfang „Habe nun, ach! “ mit Leerzeichen am Ende und top_k = 1.

@@ -56,7 +56,7 @@ np.argmax(np.array([[1, 9, 3], [7, 2, 0]]), axis=1)   # array([1, 0])
 > Schreib beide Funktionen in `ki.py`.
 
 > [!todo] ▶ Tu das: Trainieren (5 Min)
-> Starte das Training. Ruf dafür `trainiere` in einer Schleife zweimal mit `epochen=1` auf und drucke nach jedem Aufruf die Genauigkeit. Das ergibt dasselbe wie einmal 2 Epochen und dauert nur Sekunden.
+> Starte das Training. Ruf dafür `trainiere` in einer Schleife zweimal mit `epochen=1` auf und drucke nach jedem Aufruf die Genauigkeit. Die nach dem zweiten Aufruf ist K2. Das ergibt dasselbe wie einmal 2 Epochen und dauert nur Sekunden.
 
 ## Hinweise
 

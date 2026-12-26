@@ -42,7 +42,7 @@ In `b11_boss.py`, wie in L56: dein Ziffern-Modell, X = Xva[:1000], y = yva[:1000
 - **K1:** das kleinste ε aus 0.01, 0.02, …, 0.20, bei dem die Genauigkeit unter 0.5 fällt.
 
 > [!todo] ▶ Tu das: Aufwärmen (2 Min)
-> Lauf deinen Angriff aus L56 mit ε = 0.1 noch einmal. Erwartet: dieselbe Genauigkeit wie dein K3 aus L56.
+> Lauf deinen Angriff aus L56 mit ε = 0.1 noch einmal. Erwartet: dieselbe Genauigkeit wie in L56 bei ε = 0.1.
 
 > [!todo] ▶ Tu das: Angriff (4 Min)
 > Bau die Schleife und finde K1. Druck für jedes ε die Genauigkeit mit. Prüf K1 sofort im Prüfstand.
@@ -59,7 +59,7 @@ for i in range(1, 21):                        # i = 1, 2, …, 20;  break beende
 ```
 
 > [!todo] ▶ Tu das: Verteidigung (8 Min)
-> Bau `verteidige`. Drucke zuerst K4 und prüf ihn sofort, dann miss K2 und K3. Vergleich K3 mit K3 aus L56.
+> Bau `verteidige`. Drucke zuerst K4 und prüf ihn sofort, dann miss K2 und K3. Vergleich K3 mit deinem Wert aus L56 bei ε = 0.1.
 
 ## Hinweise
 

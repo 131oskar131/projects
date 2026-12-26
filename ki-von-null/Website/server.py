@@ -392,6 +392,10 @@ def beobachte():
     alt = {**schnappschuss(), **tc}
     gesehen = _einstellungen_stand[0]
     runde = 0
+    # Halb kopierte Modelle: Eine Datei, in die gerade noch geschrieben wird, ist noch kein heiles ZIP.
+    # Sie wird erst gemeldet, wenn sie eine Weile gleich bleibt: auf dem Mac 2 s, im Archiv 6 s,
+    # weil das Netzlaufwerk nur alle ~5 s gefragt wird. Heile Dateien kommen sofort.
+    warten = {}  # pfad -> [wie, ort, seit]
     while True:
         time.sleep(0.7)
         runde += 1
@@ -402,6 +406,8 @@ def beobachte():
                 gesehen = _einstellungen_stand[0]
                 tc = tc_stand()
                 alt = {**schnappschuss(), **tc}
+                for pfad in [p for p, w in warten.items() if w[1] == "tc"]:
+                    del warten[pfad]
                 continue
             if runde % 7 == 0:
                 tc = tc_stand()
@@ -425,11 +431,26 @@ def beobachte():
                 # heil mitsenden: Eine abgebrochene Kopie soll rot gemeldet werden, nicht grün
                 heil = None
                 if wie != "weg":
-                    heil = mit_zeitlimit(lambda: datei_heil(pfad), None, 2.0, merken=0)
-                sende_ereignis(art, os.path.basename(pfad), wie=wie, ort=ort, heil=heil)
+                    heil = mit_zeitlimit(lambda p=pfad: datei_heil(p), None, 2.0, merken=0)
+                if heil is False:
+                    # vielleicht noch mitten im Kopieren: später nachsehen, erstes „wie“ behalten
+                    w = warten.get(pfad)
+                    warten[pfad] = [w[0] if w else wie, ort, time.time()]
+                else:
+                    # Kam die Datei erst mit Verspätung heil an, zählt das erste „wie“ (meist „neu“).
+                    # Eine halbe Kopie, die wieder verschwindet, war nie da: nichts melden.
+                    w = warten.pop(pfad, None)
+                    if not (wie == "weg" and w and w[0] == "neu"):
+                        sende_ereignis(art, os.path.basename(pfad), wie=w[0] if w and wie != "weg" else wie, ort=ort, heil=heil)
             else:
                 sende_ereignis(art, os.path.basename(pfad))
             alt = neu
+        jetzt = time.time()
+        for pfad, (wie, ort, seit) in list(warten.items()):
+            if jetzt - seit >= (6.0 if ort == "tc" else 2.0):
+                del warten[pfad]
+                heil = mit_zeitlimit(lambda p=pfad: datei_heil(p), None, 2.0, merken=0)
+                sende_ereignis("modell", os.path.basename(pfad), wie=wie, ort=ort, heil=heil)
 
 
 # ------------------------------------------------------------ HTTP

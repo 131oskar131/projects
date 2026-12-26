@@ -57,7 +57,7 @@ print(len(open("x.npz", "rb").read()))                      # Dateigröße in By
 ```
 
 > [!todo] ▶ Tu das: Hineinschauen (8 Min)
-> Schreib das Skript. Vergleiche K2 mit K5 und mit deiner Vorhersage.
+> Schreib das Skript und drucke K1 bis K4. Vergleiche K2 mit K5 und mit deiner Vorhersage.
 
 ## Hinweise
 

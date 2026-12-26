@@ -67,7 +67,7 @@ np.frombuffer(bytes([0, 0, 1, 0]), dtype=">i4")       # die Zahl 256 als Array
 > Pack das in `lade_idx`: Kopf und Daten, Bilder als (Anzahl, 28, 28).
 
 > [!todo] ▶ Tu das: Bauen, Teil 2 (8 Min)
-> Drucke K3 bis K6. Schreib `ascii_bild` und dann `print(ascii_bild(bilder[0]))`. Stimmt die Ziffer mit K4 überein?
+> Drucke K3 und prüf ihn sofort. Dann K4 bis K6. Schreib `ascii_bild` und dann `print(ascii_bild(bilder[0]))`. Stimmt die Ziffer mit K4 überein?
 
 ## Hinweise
 
@@ -106,7 +106,7 @@ np.frombuffer(bytes([0, 0, 1, 0]), dtype=">i4")       # die Zahl 256 als Array
 > [!bug]- Pannenhilfe
 > - **K1 ist 50855936:** Du hast die Bytes falsch herum gelesen. Nimm `">i4"`, nicht `"i4"` oder `"<i4"`.
 > - **`cannot reshape array of size 47040016`:** Du hast den Kopf nicht abgeschnitten.
-> - **`FileNotFoundError`:** Aus `mein-code` heißt der Pfad `../daten/train-images-idx3-ubyte`, ohne `.gz`. Noch nicht entpackt? `gunzip` aus L10.
+> - **`FileNotFoundError`:** Aus `mein-code` heißt der Pfad `../daten/train-images-idx3-ubyte`, ohne `.gz`. Noch nicht entpackt oder schon gelöscht? Der Befehl aus L10 holt die Datei, `gunzip` entpackt sie.
 
 > [!nebenquest]- Nebenquest: Wie fair sind die Daten?
 > `np.bincount(labels)` zählt jede Ziffer. Kommen alle zehn etwa gleich oft vor? Eine KI, die fast nur Einsen sieht, lernt vor allem Einsen.

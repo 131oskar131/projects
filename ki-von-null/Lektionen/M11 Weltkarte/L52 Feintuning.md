@@ -37,7 +37,7 @@ Große Modelle trainiert niemand für jede Aufgabe neu. Man nimmt ein vortrainie
 ```
 
 ## Aufgabe
-In `l52_feintuning.py`: Lade dein Modell, nimm aber nur die Parameter, ohne die vier Bauplan-Arrays. Kodiere `../daten/tell.txt` mit deinem Faust-Tokenizer und teile 90 zu 10: `ttr`, `tva`. Schreib `verlust_auf(p, daten)` wie `val_verlust` aus L39, nur für beliebige Daten.
+In `l52_feintuning.py`: Lade dein Modell, nimm aber nur die Parameter, ohne die vier Bauplan-Arrays. Kodiere `../daten/tell.txt` mit deinem Faust-Tokenizer und teile 90 zu 10 bei `int(0.9 * len(…))` wie in L12: `ttr`, `tva`. Schreib `verlust_auf(p, daten)` wie `val_verlust` aus L39, nur für beliebige Daten: Fenster mit Start 0, 64, 128, …, solange Start + 65 ≤ `len(daten)`.
 - **K5:** die Länge von `ttr`. So prüfst du die Teilung, bevor du rechnest.
 - **K1:** Tell-Verlust auf `tva` vor dem Feintuning.
 
@@ -91,7 +91,7 @@ Feintuning: eine Kopie der Parameter, `rng = np.random.default_rng(0)`, Adam mit
 > Ausgabe in den Prüfstand. Tell wird deutlich besser, Faust etwas schlechter: Das Modell hat für Tell Platz gemacht. Darum mischt man beim Feintuning oft alte Daten unter.
 
 > [!bug]- Pannenhilfe
-> - **K5 weicht ab:** Teile mit `int(0.9 * len(tell))` wie bei Faust in L39. Kodiere den Text unverändert, ohne Zeilen oder Leerzeichen zu entfernen.
+> - **K5 weicht ab:** Teile mit `int(0.9 * len(tell))` wie bei Faust in L12. Kodiere den Text unverändert, ohne Zeilen oder Leerzeichen zu entfernen.
 > - **`KeyError: 'vocab'` in `adam_schritt`:** Die vier Bauplan-Arrays stecken noch in p. Nimm sie heraus.
 > - **K1 ist etwa 4.3:** Du misst ein frisches GPT aus `gpt_init` statt deines geladenen Modells.
 > - **K3 liegt unter 0.15 und K4 ist negativ:** Du trainierst mit `tr` statt `ttr`. Dann lernt dein Modell weiter Faust.

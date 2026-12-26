@@ -39,9 +39,9 @@ Rechenbeispiel für d = 8: 12 · 64 + 10 · 8 = 768 + 80 = 848 Parameter.
 
 ## Bild
 ```bild
-          x ──┬──▶ LN₁ ──▶ MHA ──▶(+)──▶ x₂
+          x ──┬──▶ LN₁ ──▶ MHA ──▶(+)──▶ a
               └────────────────────┘
-          x₂ ─┬──▶ LN₂ ──▶ W₁, b₁ ──▶ relu ──▶ W₂, b₂ ──▶(+)──▶ y
+          a ──┬──▶ LN₂ ──▶ W₁, b₁ ──▶ relu ──▶ W₂, b₂ ──▶(+)──▶ y
               └───────────────────────────────────────────┘
  MHA: Wq, Wk, Wv, Wo je d×d, dazu bo.   W₁: d×4d.   W₂: 4d×d.
  LN₁, LN₂: je γ und β mit d Zahlen
@@ -87,8 +87,8 @@ sum(v.size for v in q.values())                     # Anzahl aller Zahlen im dic
 > block_init:  für name, form in (Wq, d×d), (Wk, d×d), (Wv, d×d), (Wo, d×d), (W1, d×4d), (W2, 4d×d):
 >                  p[pre+name] = normal(0, std, form)
 >              dann ln1_g, ln2_g = einsen(d);  bo, ln1_b, ln2_b, b2 = nullen(d);  b1 = nullen(4d)
-> block_vor:   a = LN1(x);  a = mha(a);  x = x + a;   m = LN2(x);  m = W1-linear(m);  m = relu(m);  m = W2-linear(m)
->              gib x + m und alle sechs caches zurück
+> block_vor:   m = LN1(x);  m = mha(m);  a = x + m;   m = LN2(a);  m = W1-linear(m);  m = relu(m);  m = W2-linear(m)
+>              gib a + m und alle sechs caches zurück
 > ```
 
 > [!notausgang]- Notausgang
@@ -108,7 +108,7 @@ sum(v.size for v in q.values())                     # Anzahl aller Zahlen im dic
 > - **K2 ist 0.0:** Du normierst nach dem Plus (Post-LN). Wir nehmen Pre-LN: LayerNorm vor MHA und vor dem MLP.
 > - **K2 ist 0.664197:** Die beiden Pluszeichen fehlen.
 > - **K2 ist −18.848033:** Das relu fehlt.
-> - **K2 ist −14.090353:** LN₂ bekommt nur die Attention-Ausgabe statt der Summe x + a.
+> - **K2 ist −14.090353:** LN₂ bekommt nur die Attention-Ausgabe statt der Summe a = x + MHA(LN₁(x)).
 > - **`KeyError: 'b0_Wq'`:** Das Präfix fehlt in `block_init` oder in `mha_vor`.
 
 > [!nebenquest]- Nebenquest: GPT-3 nachzählen

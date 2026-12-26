@@ -36,11 +36,24 @@ const sanft = () => (ruhig() ? 'auto' : 'smooth');
 // ------------------------------------------------------------------ Hilfen
 export function toast(text, art = '', dauer = 3800) {
   const box = document.getElementById('toasts');
+  // Höchstens zwei Meldungen zugleich: Die älteste geht, bevor sie den Text verdecken
+  const alte = [...box.querySelectorAll('.toast:not(.weg)')];
+  alte.slice(0, Math.max(0, alte.length - 1)).forEach(a => a.weg());
   const t = document.createElement('div');
   t.className = 'toast ' + art;
-  t.textContent = text;
+  const satz = document.createElement('span');
+  satz.textContent = text;
+  const zu = document.createElement('button');
+  zu.type = 'button';
+  zu.className = 'toast-zu';
+  zu.setAttribute('aria-label', 'Meldung schließen');
+  zu.textContent = '×';
+  t.append(satz, zu);
+  let uhr = 0;
+  t.weg = () => { clearTimeout(uhr); if (t.classList.contains('weg')) return; t.classList.add('weg'); setTimeout(() => t.remove(), 300); };
+  zu.addEventListener('click', () => t.weg());
   box.appendChild(t);
-  setTimeout(() => { t.classList.add('weg'); setTimeout(() => t.remove(), 300); }, dauer);
+  uhr = setTimeout(() => t.weg(), dauer);
 }
 
 function strahl(boss = false) {
@@ -122,6 +135,14 @@ function kIdsIn(text) {
   return [...ids];
 }
 
+// Text eines Elements mit Leerzeichen zwischen den Textstücken. textContent klebt Absätze
+// aneinander („verschobenK2“), dann fände kIdsIn das K2 nicht.
+function textMitGrenzen(el) {
+  const teile = [], gang = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (gang.nextNode()) teile.push(gang.currentNode.nodeValue);
+  return teile.join(' ');
+}
+
 // Welche Kontrollwerte der offenen Lektion sind gerade grün? (null, wenn die Lektion nicht offen ist)
 function gruenKs(id) {
   if (!aktLektion || aktLektion.id !== id) return null;
@@ -135,24 +156,40 @@ function schrittInfo(box) {
   return { titel: m ? m[1] : t, min: m ? +m[2] : 0 };
 }
 
-// Nächster ▶-Schritt: der erste nach dem letzten erledigten. Erledigt ist ein Schritt, den du
-// abgehakt hast oder dessen Kontrollwerte alle grün sind. Ohne erledigten Schritt: null,
-// dann führt „Weiter, wo du warst“ zum zuletzt gelesenen Abschnitt.
+// Welche ▶-Kästen sind erledigt? Abgehakt, oder alle Kontrollwerte grün, die der Kasten nennt.
+// Ein Kasten ohne Kontrollwert gilt als erledigt, wenn der nächste Kasten mit neuen
+// Kontrollwerten erledigt ist: Meist bereitet er ihn vor. Ein Prüfen-Kasten, der nur schon
+// genannte Kontrollwerte wiederholt, zählt dafür nicht. Lieber einen Schritt zu viel zeigen
+// als einen offenen überspringen: Erledigtes hakst du in der Leiste ab. Gleiche Regel für
+// „Weiter, wo du warst“, die Leiste und den Plan nach der Kurzversion.
+function erledigteKaesten(boxen, fertig, gruen) {
+  const ks = boxen.map(b => (b.dataset.ks || '').split(',').filter(Boolean));
+  const erl = ks.map((k, i) => fertig.includes(i) || (!!gruen && k.length > 0 && k.every(x => gruen.has(x))));
+  const genannt = new Set(), neueKs = ks.map(k => {
+    const neu = k.filter(x => !genannt.has(x));
+    k.forEach(x => genannt.add(x));
+    return neu;
+  });
+  // folgt: Ist der nächste Kasten mit neuen Kontrollwerten erledigt?
+  let folgt = false;
+  for (let i = boxen.length - 1; i >= 0; i--) {
+    if (!ks[i].length) erl[i] = erl[i] || folgt;
+    else if (neueKs[i].length) folgt = erl[i];
+  }
+  return erl;
+}
+
+// Nächster ▶-Schritt: der erste, der nicht erledigt ist. Ohne erledigten Schritt und ohne
+// grünen Wert: null, dann führt „Weiter, wo du warst“ zum zuletzt gelesenen Abschnitt.
 function naechsterSchritt(id) {
   const boxen = [...document.querySelectorAll('#lektion-inhalt .callout-todo')];
   if (!boxen.length) return null;
-  const fertig = (fortschritt.status(id) || {}).schritte || [];
   const gruen = gruenKs(id);
-  let letzter = -1;
-  boxen.forEach((b, i) => {
-    const ks = (b.dataset.ks || '').split(',').filter(Boolean);
-    if (fertig.includes(i) || (gruen && ks.length && ks.every(k => gruen.has(k)))) letzter = i;
-  });
-  if (letzter < 0) return null;
-  let i = letzter + 1;
-  while (i < boxen.length && fertig.includes(i)) i++;
-  if (i >= boxen.length) return { id: 'pruefstand', nr: boxen.length, von: boxen.length, titel: '', min: null, rest: 0, allesErledigt: true };
-  const rest = boxen.slice(i).reduce((s, b, k) => s + (fertig.includes(i + k) ? 0 : schrittInfo(b).min), 0);
+  const erl = erledigteKaesten(boxen, (fortschritt.status(id) || {}).schritte || [], gruen);
+  if (!erl.some(Boolean) && !(gruen && gruen.size)) return null;
+  const i = erl.indexOf(false);
+  if (i < 0) return { id: 'pruefstand', nr: boxen.length, von: boxen.length, titel: '', min: null, rest: 0, allesErledigt: true };
+  const rest = boxen.reduce((s, b, k) => s + (erl[k] ? 0 : schrittInfo(b).min), 0);
   const x = schrittInfo(boxen[i]);
   return { id: 'schritt-' + (i + 1), nr: i + 1, von: boxen.length, titel: x.titel, min: x.min || null, rest };
 }
@@ -250,6 +287,15 @@ async function route(erzwingen = false, grund = 'navigation') {
       if (leisteJetzt) leisteJetzt.aktualisiere();
       return;
     }
+    // Wieder zurück nach Vor und Zurück: Die Stelle steht im Verlauf
+    const gemerkt = !abschnitt && history.state && history.state.rueck;
+    if (gemerkt) {
+      const boxen = [...document.querySelectorAll('#lektion-inhalt .callout-todo')];
+      rueckSprung = { y: gemerkt.y, nr: gemerkt.nr, hash: location.hash, anker: (gemerkt.nr && boxen[gemerkt.nr - 1]) || null, versatz: gemerkt.versatz || 0 };
+      springZurueck();
+      if (leisteJetzt) leisteJetzt.aktualisiere();
+      return;
+    }
     scrolleZu(abschnitt);
     return;
   }
@@ -271,6 +317,9 @@ async function route(erzwingen = false, grund = 'navigation') {
     nichtGefunden(e.message);
   }
   aktualisiereRang();
+  // Karte, Labor, Fortschritt, Finale und Einstellungen beginnen oben. Lektionen und Notizen
+  // scrollen selbst (zum Abschnitt oder nach oben), Live-Reload setzt die alte Stelle danach wieder.
+  if (grund === 'navigation' && art !== 'l' && art !== 'n') window.scrollTo({ top: 0, behavior: 'instant' });
   if (grund === 'navigation') haupt.focus({ preventScroll: true });
 }
 
@@ -281,6 +330,14 @@ function springZurueck() {
   if (!r) return;
   const top = r.anker && r.anker.isConnected ? window.scrollY + r.anker.getBoundingClientRect().top - r.versatz : r.y;
   window.scrollTo({ top: Math.max(0, top), behavior: sanft() });
+  // Fokus aus dem Prüfstand holen, sonst tippt die Leertaste ins Ausgabefeld statt zu scrollen
+  const aktiv = document.activeElement;
+  if (aktiv && aktiv.closest && aktiv.closest('#pruefstand')) {
+    if (r.anker && r.anker.isConnected) {
+      if (!r.anker.hasAttribute('tabindex')) r.anker.setAttribute('tabindex', '-1');
+      r.anker.focus({ preventScroll: true });
+    } else aktiv.blur();
+  }
 }
 
 function scrolleZu(abschnitt) {
@@ -602,7 +659,7 @@ function baueSchritte(inhalt, id, kontrollIds = new Set()) {
   boxen.forEach((box, i) => {
     box.id = 'schritt-' + (i + 1);
     // Diese Kontrollwerte nennt der Schritt. Sind alle grün, gilt er als erledigt.
-    box.dataset.ks = kIdsIn(box.textContent).filter(k => kontrollIds.has(k)).join(',');
+    box.dataset.ks = kIdsIn(textMitGrenzen(box)).filter(k => kontrollIds.has(k)).join(',');
     const knopf = document.createElement('button');
     knopf.type = 'button';
     knopf.className = 'knopf klein erledigt-knopf';
@@ -702,10 +759,9 @@ function baueWeiter(inhalt, l, naechsteL, aufgabe, kurzIds = []) {
   kurz.className = 'kurz-weiter';
   const ab = aufgabe ? `<a href="#/l/${l.id}/${encodeURIComponent(aufgabe.id)}">${esc(aufgabe.titel)}</a>` : 'Aufgabe';
   const boxen = [...inhalt.querySelectorAll('.callout-todo')];
-  // Erster Schritt nach dem letzten Kasten, der einen Kontrollwert der Kurzversion nennt
-  let nachKurz = -1;
-  boxen.forEach((b, i) => { if (kIdsIn(b.textContent).some(k => kurzIds.includes(k))) nachKurz = i; });
-  const erster = nachKurz + 1 < boxen.length ? nachKurz + 1 : -1;
+  // Erster offene Schritt, wenn die Kontrollwerte der Kurzversion grün sind: dieselbe Regel wie
+  // „Weiter, wo du warst“ auf der Karte, damit beide dasselbe sagen
+  const erster = erledigteKaesten(boxen, (fortschritt.status(l.id) || {}).schritte || [], new Set(kurzIds)).indexOf(false);
   const start = erster >= 0 ? `<a href="#/l/${l.id}/schritt-${erster + 1}">Schritt ${erster + 1}: ${esc(schrittInfo(boxen[erster]).titel)}</a>` : ab;
   kurz.innerHTML = `<p><b>Kurzversion: Das reicht für heute.</b> Nächstes Mal machst du den Rest von ${esc(l.id)}, ab ${start}. „Weiter, wo du warst“ auf der Karte bringt dich dorthin, und der Rest steht unter „Rest offen“.</p>
     <p><a class="knopf primaer" href="#/">Zur Karte</a>${naechsteL ? ` <a class="knopf" href="#/l/${naechsteL.id}">Trotzdem weiter: ${esc(naechsteL.id)}</a>` : ''}</p>`;
@@ -793,13 +849,8 @@ function platzierePruefstand(inhalt, id) {
     let nr = 0;
     // Schritt im Blick: letzter Kasten, der über der Leselinie (oberes Viertel) beginnt
     boxen.forEach((b, i) => { if (b.getBoundingClientRect().top < innerHeight * 0.25) nr = i + 1; });
-    const fertig = (fortschritt.status(id) || {}).schritte || [];
-    const gruen = gruenKs(id);
-    const erledigt = i => {
-      const ks = (boxen[i].dataset.ks || '').split(',').filter(Boolean);
-      return fertig.includes(i) || (!!gruen && ks.length > 0 && ks.every(k => gruen.has(k)));
-    };
-    const rest = boxen.reduce((s, b, i) => s + (i >= Math.max(0, nr - 1) && !erledigt(i) ? schrittInfo(b).min : 0), 0);
+    const erl = erledigteKaesten(boxen, (fortschritt.status(id) || {}).schritte || [], gruenKs(id));
+    const rest = boxen.reduce((s, b, i) => s + (i >= Math.max(0, nr - 1) && !erl[i] ? schrittInfo(b).min : 0), 0);
     schrittEl.textContent = boxen.length
       ? (nr ? `Schritt ${nr}/${boxen.length}` : `${boxen.length} Schritte`) + (rest ? ` · noch ≈ ${rest} Min` : ' · alle erledigt')
       : '';
@@ -814,7 +865,12 @@ function platzierePruefstand(inhalt, id) {
     leiste.hidden = !schmal.matches;
     document.documentElement.classList.toggle('mit-leiste', schmal.matches);
     aktualisiere();
+    hoehe();
   };
+  // Sprungziele und Fokus enden über der Leiste, auch wenn sie zweizeilig wird
+  const hoehe = () => document.documentElement.style.setProperty('--leiste-h', (leiste.hidden ? 0 : leiste.offsetHeight) + 'px');
+  const leisteBeob = 'ResizeObserver' in window ? new ResizeObserver(hoehe) : null;
+  if (leisteBeob) leisteBeob.observe(leiste);
   // Sprung zum Prüfstand: Stelle merken, damit „↩ zurück“ und die Zurück-Taste dorthin führen
   sprung.addEventListener('click', e => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -823,7 +879,10 @@ function platzierePruefstand(inhalt, id) {
     const boxen = [...inhalt.querySelectorAll('.callout-todo')];
     const anker = (nr && boxen[+nr - 1]) || [...inhalt.querySelectorAll(':scope > section')].find(sk => sk.getBoundingClientRect().bottom > 0) || null;
     rueckSprung = { y: window.scrollY, nr: nr ? +nr : 0, hash: location.hash, anker, versatz: anker ? anker.getBoundingClientRect().top : 0 };
-    if (!location.hash.endsWith('/pruefstand')) history.pushState(null, '', '#/l/' + id + '/pruefstand');
+    if (!location.hash.endsWith('/pruefstand')) {
+      history.replaceState(Object.assign({}, history.state, { rueck: { y: rueckSprung.y, nr: rueckSprung.nr, versatz: rueckSprung.versatz } }), '');
+      history.pushState(null, '', '#/l/' + id + '/pruefstand');
+    }
     scrolleZu('pruefstand');
     aktualisiere();
   });
@@ -856,6 +915,7 @@ function platzierePruefstand(inhalt, id) {
     cancelAnimationFrame(rahmen);
     document.documentElement.classList.remove('mit-leiste');
     if (beob) beob.disconnect();
+    if (leisteBeob) leisteBeob.disconnect();
   });
   return { aktualisiere };
 }
@@ -1058,16 +1118,31 @@ function bauePruefstand(box, l, kontrollen, kurzIds, { schritte, verdeck }) {
     if (zeile) fertigGetippt(zeile.dataset.k);
   });
   const einf = box.querySelector('#einfuegen');
-  if (einf) einf.addEventListener('input', () => {
-    const passend = Object.entries(leseAusgabe(einf.value)).filter(([k]) => box.querySelector('#in-' + k));
-    if (!passend.length) return;
-    fortschritt.aendere(d => {
+  // Eingefügt oder hineingezogen: sofort prüfen. Getippt: wie in den K-Feldern Grün sofort,
+  // Rot und Sollwert erst nach Enter oder beim Verlassen des Feldes.
+  const einfGetippt = new Set();
+  const einfFertig = () => { const ks = [...einfGetippt]; einfGetippt.clear(); ks.forEach(fertigGetippt); };
+  if (einf) {
+    einf.addEventListener('input', e => {
+      const passend = Object.entries(leseAusgabe(einf.value)).filter(([k]) => box.querySelector('#in-' + k));
+      if (!passend.length) return;
+      const eingefuegt = e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop';
       const s = fortschritt.lektion(id);
-      for (const [k, v] of passend) { s.eingaben[k] = v; (s.eingabenT = s.eingabenT || {})[k] = Date.now(); box.querySelector('#in-' + k).value = v; bestaetigt.add(k); }
-      merkeArbeit(d, id);
-    }, true);
-    pruefeAlle();
-  });
+      const neu = passend.filter(([k, v]) => s.eingaben[k] !== v);
+      if (!neu.length) return;
+      fortschritt.aendere(d => {
+        for (const [k, v] of neu) {
+          s.eingaben[k] = v; (s.eingabenT = s.eingabenT || {})[k] = Date.now();
+          box.querySelector('#in-' + k).value = v;
+          if (eingefuegt) { bestaetigt.add(k); einfGetippt.delete(k); } else { tippen(k); einfGetippt.add(k); }
+        }
+        merkeArbeit(d, id);
+      }, true);
+      pruefeAlle();
+    });
+    einf.addEventListener('keydown', e => { if (e.key === 'Enter') einfFertig(); });
+    einf.addEventListener('blur', einfFertig);
+  }
   box.querySelector('#manuell').addEventListener('click', () => {
     const s = fortschritt.lektion(id);
     if (s.fertig) {
@@ -1257,8 +1332,8 @@ function zeigeAbschluss() {
     '$ ki-von-null --abschluss',
     zeiten.length ? 'erste Lektion geschafft:  ' + tag(zeiten[0]) : '',
     zeiten.length ? 'letzte Lektion geschafft: ' + tag(zeiten[zeiten.length - 1]) : '',
-    'ohne jeden Hinweis:       ' + ohneHinweis + ' Lektionen',
-    'Pseudocode (Stufe 3):     ' + stufe3 + '-mal geöffnet',
+    'ohne jeden Hinweis:       ' + ohneHinweis + (ohneHinweis === 1 ? ' Lektion' : ' Lektionen'),
+    'Pseudocode (Stufe 3):     ' + (stufe3 === 1 ? 'einmal' : stufe3 + '-mal') + ' geöffnet',
     'Rang:                     ' + b.rang
   ].filter(Boolean).join('\n');
   haupt.innerHTML = `<div class="ansicht notiz inhalt abschluss">
@@ -1412,7 +1487,7 @@ async function start() {
     },
     beiModell: (datei, d = {}) => {
       const wo = d.ort === 'tc' ? 'Archiv-Kopie' : 'Kopie auf dem Mac';
-      if (d.heil === false) toast(wo + ' ' + datei + ' ist kaputt, etwa eine abgebrochene Kopie. Kopiere die heile Kopie darüber, nie andersherum (L45, Pannenhilfe).', 'fehler', 9000);
+      if (d.heil === false) toast(wo + ' ' + datei + ' ist kaputt, etwa eine abgebrochene Kopie. Läuft die Kopie noch, warte. Sonst kopiere die heile Kopie darüber, nie andersherum (L45, Pannenhilfe).', 'fehler', 9000);
       else if (d.ort === 'tc' && d.wie === 'weg') toast('Archiv-Kopie ' + datei + ' nicht mehr erreichbar. Ist die Time Capsule weg? Das Finale nimmt die Kopie auf dem Mac, siehe Plan B in L45.', 'fehler', 8000);
       else if (d.ort === 'tc' && d.wie === 'neu') toast('Archiv-Kopie wieder da: ' + datei, 'gut');
       else if (d.wie === 'weg') toast('Modell nicht mehr da: ' + datei, 'fehler', 6000);

@@ -60,7 +60,7 @@ rel_fehler([1.0, 2.0], [1.1, 2.0]) = max(0.1 / 2.1 , 0 / 4.0) = 0.047619
 ## Aufgabe
 Daten: `x = np.array([2.0, -1.0])`, `w = np.array([0.5, 0.25])`, `b = 0.1`.
 
-Schreib `rel_fehler(a, n)` in deine `ki.py`. Dann in `b2_jagd.py`:
+In `b2_jagd.py`:
 - **K1:** Verlust L, 6 Stellen.
 
 Syntax (nicht die Lösung):
@@ -81,7 +81,7 @@ np.maximum(1e-8, np.array([0.0, 3.0]))   # array([1.e-08, 3.e+00])
 > Rechne deine drei Ableitungen K2 bis K4 und prüf sie sofort.
 
 > [!todo] ▶ Tu das: Jagd, Runde 3 (7 Min)
-> Schreib `rel_fehler` und vergleiche beide Varianten mit `num_gradient`: K5 und K6. Ist K5 winzig und K6 groß, hast du alle Fehler gefunden.
+> Schreib `rel_fehler(a, n)` in deine `ki.py` und vergleiche beide Varianten mit `num_gradient`: K5 und K6. Ist K5 winzig und K6 groß, hast du alle Fehler gefunden.
 
 ## Hinweise
 
@@ -89,7 +89,7 @@ np.maximum(1e-8, np.array([0.0, 3.0]))   # array([1.e-08, 3.e+00])
 > Beim Multiplizieren von dL/dp und dp/dz kürzt sich das p teilweise weg. Übrig bleibt ein kurzer Ausdruck mit σ(z).
 
 > [!example]- Stufe 2 · Ansatz
-> dL/dz = σ(z) − 1. Jede gesuchte Ableitung ist dL/dz mal das passende dz-Glied. Für `num_gradient` schreibst du eine Funktion, die aus q die Werte w = q[:2] und b = q[2] nimmt und L zurückgibt.
+> dL/dz = σ(z) − 1. Jede gesuchte Ableitung ist dL/dz mal das passende Glied ∂z/∂w₁, ∂z/∂w₂ oder ∂z/∂b. Für `num_gradient` schreibst du eine Funktion, die aus q die Werte w = q[:2] und b = q[2] nimmt und L zurückgibt.
 
 > [!abstract]- Stufe 3 · Pseudocode
 > ```text
@@ -119,7 +119,7 @@ np.maximum(1e-8, np.array([0.0, 3.0]))   # array([1.e-08, 3.e+00])
 
 > [!bug]- Pannenhilfe
 > - **K5 ist 1.0:** Ein Vorzeichen ist falsch, oder in ∂L/∂w₁ steht noch x₀. Drucke deine drei Werte und `num_gradient` untereinander und vergleiche Eintrag für Eintrag.
-> - **K5 ist etwa 0.08:** In ∂L/∂b steckt noch das z. Das Glied dz/db ist 1.
+> - **K5 ist etwa 0.08:** In ∂L/∂b steckt noch das z. Das Glied ∂z/∂b ist 1.
 > - **`num_gradient` gibt lauter Nullen:** Deine Verlust-Funktion nutzt w und b von außen statt q.
 
 > [!nebenquest]- Nebenquest: Alarmstufen

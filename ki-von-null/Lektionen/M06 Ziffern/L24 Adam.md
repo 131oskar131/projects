@@ -68,14 +68,10 @@ z["t"] += 1
 ```
 
 > [!todo] ▶ Tu das: Bauen, Teil 1 (4 Min)
-> Schreib beide Funktionen in `ki.py`. Sobald `adam_schritt` läuft, drucke K1 und K2 (Liste darunter) und prüf sie sofort im Prüfstand. Stimmte deine Vorhersage?
+> Schreib beide Funktionen in `ki.py`. Dann in `l24_adam.py`: die Schüssel aus [[L15 Gradientenabstieg]], f(w₁, w₂) = (w₁ − 3)² + 10·(w₂ + 1)², Start (0, 0), lr = 0.1, Gewichte als `p = {"w": np.array([0.0, 0.0])}`. **K1, K2:** w nach dem ersten Schritt. Prüf sie sofort im Prüfstand. Stimmte deine Vorhersage?
 
 > [!todo] ▶ Tu das: Bauen, Teil 2 (4 Min)
-> Lass Adam 200 Schritte auf der Schüssel laufen: K3 und K4. Landet er im Tal bei (3, −1)?
-
-In `l24_adam.py`:
-- Schüssel aus L15, Start (0, 0), lr = 0.1, Gewichte als `p = {"w": np.array([0.0, 0.0])}`. **K1, K2:** w nach dem ersten Schritt. **K3, K4:** w nach 200 Schritten, 4 Stellen.
-- Ziffern: `rng = np.random.default_rng(0)`, `p = mlp_init(rng, [784, 128, 10])` wie in L22, 1 Epoche mit Adam, lr = 0.001. **K5:** Genauigkeit auf der Validierung.
+> Lass Adam 200 Schritte auf der Schüssel laufen. **K3, K4:** w danach, 4 Stellen. Landet er im Tal bei (3, −1)?
 
 > [!interaktiv] gebirge
 > Auf der Website lässt du hier Gradientenabstieg und Adam gegeneinander rollen: http://127.0.0.1:1337/#/l/L24
@@ -87,7 +83,7 @@ In `l24_adam.py`:
 > Runde 1: Gradientenabstieg liegt vorn, nach 300 Schritten etwa Verlust 3.3 gegen 5.8. Adam macht nur Schritte von etwa η = 0.0015 und kriecht. Runde 2: Gradientenabstieg explodiert nach 4 Schritten, weil die Gradienten am steilen Hang riesig sind. Adam bleibt stabil und ist nach 1000 Schritten fast im Minimum (1, 1). Adam verträgt riesige Gradienten, braucht aber ein passendes η.
 
 > [!todo] ▶ Tu das: Testen (6 Min)
-> Gib `trainiere` einen Schalter `adam=False`. Drucke K1 bis K5.
+> Gib `trainiere` einen Schalter `adam=False`. Dann die Ziffern: `rng = np.random.default_rng(0)`, `p = mlp_init(rng, [784, 128, 10])` wie in L22, 1 Epoche mit Adam, lr = 0.001. **K5:** Genauigkeit auf der Validierung. Drucke K1 bis K5.
 
 ## Hinweise
 

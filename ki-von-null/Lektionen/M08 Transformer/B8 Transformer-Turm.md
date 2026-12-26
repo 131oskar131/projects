@@ -54,7 +54,7 @@ d = block_rueck(R, c2, g, "b1_")        # rückwärts: zuerst der obere Block
 Dann der Rückweg: Schreib in `ki.py` die Funktion `block_rueck(dy, cache, g, pre)`. Die Gradienten kommen in g unter `pre + name`, zurück gibt sie dx.
 
 > [!todo] ▶ Tu das: Rückweg, Teil 1: MLP-Zweig (3 Min)
-> Schreib in `block_rueck` zuerst den MLP-Zweig rückwärts, also den zweiten Teil des Blocks. Prüf ihn in einer neuen Datei `b8_block.py`, damit sich die Ausgaben nicht mit K1 bis K3 aus L37 mischen. Kopier die Datenzeilen aus `l37_block.py` hinein (rng, p, x und R). Dann `block_vor` und `block_rueck` mit dy = R und `pre = "b0_"`. **K7:** `np.abs(g["b0_W1"]).sum()`. Prüf ihn sofort.
+> Schreib in `block_rueck` zuerst den MLP-Zweig rückwärts, also den zweiten Teil des Blocks. Prüf ihn in einer neuen Datei `b8_block.py`, damit sich die Ausgaben nicht mit denen aus L37 mischen. Kopier die Datenzeilen aus `l37_block.py` hinein (rng, p, x und R, wie in [[L37 Transformer-Block]]). Dann `block_vor` und `block_rueck` mit dy = R und `pre = "b0_"`. **K7:** `np.abs(g["b0_W1"]).sum()`. Prüf ihn sofort.
 
 > [!todo] ▶ Tu das: Rückweg, Teil 2: Attention-Zweig (4 Min)
 > Ergänze den Attention-Zweig und gib dx zurück, dann `g["x"] = dx`. Testfunktion f = Summe von `block_vor(t["x"], t, "b0_", 2)[0] * R` mit `t = dict(p, x=x)`. **K1:** `grad_check(f, t, g)`.
@@ -65,14 +65,20 @@ Dann der Rückweg: Schreib in `ki.py` die Funktion `block_rueck(dy, cache, g, pr
 > [!vorhersage] Vorhersage (1 Min)
 > Gleich baust du Fehler B ein: Ein Plus fehlt vorwärts und rückwärts gleichzeitig. Wird der Gradientencheck dann rot oder grün?
 
-Kopiere `block_rueck` als `block_rueck_kaputt`. Lass dort im ersten Teil (schauen) die Umgehung weg: Zurück gibst du nur den Gradienten über den MHA-Zweig, ohne den Anteil, der über das Plus direkt nach x fließt. Am Ende des ersten Teils fehlt also genau ein Summand: der Gradient, der unverändert über die Umgehung kommt.
-- **K4 (Fehler A):** Gradientencheck mit richtigem `block_vor`, aber `block_rueck_kaputt`.
+Kopiere `block_rueck` als `block_rueck_kaputt`. Lass dort im ersten Teil (schauen) die Umgehung weg: Zurück gibst du nur den Gradienten über den MHA-Zweig. Es fehlt genau der Summand, der unverändert über das Plus kommt.
+- **K4 (Fehler A):** Gradientencheck am Turm mit richtigem `block_vor`, aber `block_rueck_kaputt`.
+
+> [!todo] ▶ Tu das: Fehler A (3 Min)
+> Bau `block_rueck_kaputt` und miss K4. Prüf ihn sofort.
 
 Kopiere `block_vor` als `block_vor_kaputt`. Lass dort im ersten Plus das x weg: Statt a = x + MHA(LN₁(x)) rechnest du nur a = MHA(LN₁(x)).
-- **K5 (Fehler B):** Gradientencheck mit beiden kaputten Kopien. **K6:** `y.sum()` mit `block_vor_kaputt`.
+- **K5 (Fehler B):** Gradientencheck am Turm mit beiden kaputten Kopien. **K6:** `y.sum()` des Turms mit `block_vor_kaputt`.
 
-> [!todo] ▶ Tu das: Fehler jagen (7 Min)
-> K4, K5 und K6 messen. Vergleiche K6 mit K2.
+> [!todo] ▶ Tu das: Fehler B (4 Min)
+> Miss K5 und K6 und prüf sie. Stimmte deine Vorhersage? Vergleiche K6 mit K2.
+
+> [!success]- Auflösung
+> K5 ist grün, obwohl der Turm falsch rechnet. Nur K6 verrät den Fehler. Merke: Gradientencheck plus Kontrollwert der Ausgabe, immer beides.
 
 > [!interaktiv] schalter
 > Dein Turm im Großen: das fertige Demo-GPT, einmal komplett und einmal ohne ein Bauteil deiner Wahl. Auf der Website: http://127.0.0.1:1337/#/l/B8
@@ -110,10 +116,10 @@ Kopiere `block_vor` als `block_vor_kaputt`. Lass dort im ersten Plus das x weg: 
 | K7 | MLP-Zweig rückwärts: Beträge von `g["b0_W1"]` summiert | 238.528895 | ± 0.0001 |
 
 > [!todo] ▶ Prüfen (1 Min)
-> Ausgabe in den Prüfstand. K5 ist grün, obwohl der Turm falsch rechnet. Nur K6 verrät den Fehler. Merke: Gradientencheck plus Kontrollwert der Ausgabe, immer beides.
+> Ausgabe in den Prüfstand. Alles grün? Dein Turm rechnet vorwärts und rückwärts richtig, und du erkennst beide Fehlerarten.
 
 > [!bug]- Pannenhilfe
-> - **K7 stimmt nicht:** Der Fehler sitzt im MLP-Zweig: die ReLU-Maske, W₂ vor W₁ rückwärts, oder LN₂ rückwärts. Zum Vergleich: `np.abs(g["b0_W2"]).sum()` ist 214.113692. Stimmt der, liegt es an ReLU, W₁ oder b₁.
+> - **K7 stimmt nicht:** Der Fehler sitzt zwischen R und dW₁. Druck zuerst `np.abs(g["b0_W2"]).sum()`: Ist das 214.113692, kommt R richtig an. Dann bleiben drei Stellen: R · W₂ᵀ (K7 = 262.194272 heißt W₁ statt W₂ᵀ, beide sind d × 4d), die ReLU-Maske (K7 = 346.249633 heißt: Maske vergessen) und der Eingang von W₁, also LN₂(a) aus dem Cache. LN₂ rückwärts kommt erst danach und ändert K7 nicht.
 > - **K1 ist etwa 1:** Im Rückweg fehlt ein Plus, meistens das letzte `dx + da`. Oder ein Zweig bekommt den falschen Cache, zum Beispiel LN₁ und LN₂ vertauscht. Das läuft ohne Fehlermeldung, weil beide Caches gleich geformt sind.
 > - **K2 weicht ab, L37 stimmte:** Prüf die Reihenfolge: erst beide `block_init`, dann x, dann R.
 > - **K4 ist klein:** Dein f benutzt nicht `t["x"]`, oder die kaputte Kopie wird gar nicht aufgerufen.

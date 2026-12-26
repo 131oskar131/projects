@@ -59,7 +59,7 @@ np.sum(a * b)                # elementweise mal, dann alles addieren
 ```
 
 > [!todo] ▶ Tu das: Faltung bauen (8 Min)
-> Schreib die Doppelschleife und drucke `aus`. Wo leuchtet die Kante?
+> Schreib die Doppelschleife und drucke `aus`, dazu K2 und K3. Wo leuchtet die Kante?
 
 ## Hinweise
 

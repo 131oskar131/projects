@@ -57,7 +57,7 @@ export function mount(el, { toast } = {}) {
   const R = {};
   for (const [k, f] of [['x1', f0], ['x2', f0], ['x3', f0]]) R[k] = verbindeRegler(el, u + '-' + k, f, zeichne);
   for (const [k, f, j] of [['w1', f2, 0], ['w2', f2, 1], ['w3', f2, 2], ['b', f1, -1]]) {
-    R[k] = verbindeRegler(el, u + '-' + k, f, v => { if (j < 0) g.b = v; else g.w[j] = v; zeichne(); });
+    R[k] = verbindeRegler(el, u + '-' + k, f, v => { if (j < 0) g.b = v; else g.w[j] = v; vonNull = false; zeichne(); });
   }
   function setzeGewichte(w, b) {
     g.w = w.slice(); g.b = b;
@@ -66,7 +66,8 @@ export function mount(el, { toast } = {}) {
       el.querySelector('#' + u + '-' + k + '-wert').textContent = f(v);
     });
   }
-  let lernt = false, schritte = 0, verlauf = [], anim = 0;
+  // vonNull: Lauf begann bei „Alles auf 0“ wie in L16. Nur dann passt der Verlust nach 1000 Schritten zu K2.
+  let lernt = false, schritte = 0, verlauf = [], anim = 0, vonNull = false;
 
   function zustand() {
     const w = g.w.slice(), b = g.b, x = [R.x1.wert, R.x2.wert, R.x3.wert];
@@ -189,7 +190,10 @@ export function mount(el, { toast } = {}) {
     // Bei 1000 Schritten kurz anhalten: Der Verlust lässt sich dann mit L16 vergleichen
     if (schritte === 1000) {
       setzeLernen(false);
-      if (toast) toast('1000 Lernschritte: Verlust ' + fmt(datensatz(g.w, g.b).verlust, 6) + '. „Lernen lassen“ macht weiter.', 'gut', 5000);
+      const v = fmt(datensatz(g.w, g.b).verlust, 6);
+      if (toast) toast(vonNull
+        ? '1000 Lernschritte von 0 aus: Verlust ' + v + ', wie in L16. „Lernen lassen“ macht weiter.'
+        : '1000 Lernschritte: Verlust ' + v + '. L16 startet bei 0: Für den Vergleich erst „Alles auf 0“ drücken.', 'gut', 6000);
       return;
     }
     if (lernt) anim = requestAnimationFrame(lernSchritt);
@@ -209,10 +213,10 @@ export function mount(el, { toast } = {}) {
     R.x1.wert = m[0]; R.x2.wert = m[1]; R.x3.wert = m[2]; zeichne();
   }));
   el.querySelector('#' + u + '-start').addEventListener('click', () => {
-    setzeGewichte([0.8, 1.2, 2.0], -6); schritte = 0; verlauf = []; zeichne();
+    setzeGewichte([0.8, 1.2, 2.0], -6); schritte = 0; verlauf = []; vonNull = false; zeichne();
   });
   el.querySelector('#' + u + '-null').addEventListener('click', () => {
-    setzeGewichte([0, 0, 0], 0); schritte = 0; verlauf = []; zeichne();
+    setzeGewichte([0, 0, 0], 0); schritte = 0; verlauf = []; vonNull = true; zeichne();
   });
   zeichne();
   const beobachter = new ResizeObserver(() => { if (passe()) zeichne(); });

@@ -44,8 +44,11 @@ S[1] = [0·1 + 1·0, 0·0 + 1·1] / √2 = [0, 0.7071]
 A[1] = softmax([0, 0.7071]) = [0.3302, 0.6698]
 ```
 
-> [!todo] ▶ Tu das: Kopfrechnen (2 Min)
-> Rechne S[2] und A[2] für Zeichen 2 = [1, 1] mit dem Taschenrechner. Den letzten Eintrag von A[2] prüfst du gleich als K2.
+> [!todo] ▶ Tu das: Nachrechnen (2 Min)
+> Rechne S[2] und A[2] für Zeichen 2 = [1, 1] mit dem Taschenrechner. Den letzten Eintrag von A[2] prüfst du später noch als K2.
+
+> [!success]- Sofort-Kontrolle
+> S[2] = [1, 1, 2] / √2 = [0.7071, 0.7071, 1.4142]. A[2] = [0.2483, 0.2483, 0.5035].
 
 ## Bild
 ```bild
@@ -67,7 +70,7 @@ kT = np.swapaxes(k, -1, -2)                          # nur die letzten zwei Achs
 ```
 
 > [!todo] ▶ Tu das: Bauen (8 Min)
-> Schreib `attention_vor`. In `l30_attention.py`: X wie im Rechenbeispiel, dann `out, cache = attention_vor(X, X, X)` und `A = cache[3]`. Drucke K1 bis K5.
+> Schreib `attention_vor`. In `l30_attention.py`: X wie im Rechenbeispiel, dann `out, cache = attention_vor(X, X, X)` und `A = cache[3]`. Drucke K1 und prüf ihn sofort. Dann K2 bis K5.
 
 - **K1:** `A[1, 1]` · **K2:** `A[2, 2]` · **K3:** `out[2, 0]` · **K4:** `A[0, 1]` · **K5:** `A.sum()`
 

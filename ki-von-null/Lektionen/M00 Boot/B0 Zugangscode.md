@@ -51,7 +51,7 @@ for zeile in text.split("\n"):      # Zeile für Zeile durchgehen
 ```
 
 > [!todo] ▶ Tu das: Bauen und stoppen (8 Min)
-> Starte dein Programm mit Stoppuhr: `time python3 b0_zugang.py`. Am Ende der letzten Zeile steht zum Beispiel `0.080 total`. Die Zahl vor `total` ist K6 in Sekunden.
+> Bau `b0_zugang.py`, bis es K3 bis K5 druckt. Starte es mit Stoppuhr: `time python3 b0_zugang.py`. Am Ende der letzten Zeile steht zum Beispiel `0.080 total`. Die Zahl vor `total` ist K6 in Sekunden.
 
 Ein Kollege zählt die Faust-Reden mit `text.count("FAUST")` und meldet 352. Zwei zu viel. Als Faust-Rede zählt jede Zeile, die auf `FAUST:` endet, auch die gemeinsame `HELENA UND FAUST:`. Zweimal steht „FAUST“ aber in einer Zeile ohne `FAUST:`.
 

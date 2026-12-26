@@ -28,7 +28,9 @@ Jede KI in diesem Kurs schreibst du selbst in Python. Das Terminal startet deine
 > [!todo] ▶ Tu das: Schritt 1 (1 Min)
 > Drück ⌘ + Leertaste, tippe `Terminal`, drück Enter. Tippe dann `python3 --version` und Enter.
 > Siehst du `Python 3.…`? Merk dir die Zahl vor dem ersten Punkt als K1 und die Zahl danach als K2.
-> Kommt stattdessen das Fenster „Befehlszeilen-Entwicklerwerkzeuge erforderlich“, fehlt Python. Bei fast voller SSD: „Abbrechen“ und den kleineren Installer von python.org nehmen, siehe Pannenhilfe unten. Sonst „Installieren“. Das ist ein großer Download, je nach Internet grob 10 bis 30 Minuten (geschätzt, nicht gemessen). Mach in der Zeit Pause oder lies die [[KI Startseite]]. Danach Terminal neu öffnen und Schritt 1 wiederholen.
+
+> [!bug]- Statt der Version kommt das Fenster „Befehlszeilen-Entwicklerwerkzeuge erforderlich“?
+> Dann fehlt Python. Bei fast voller SSD: „Abbrechen“ und den kleineren Installer von python.org nehmen, siehe Pannenhilfe unten. Sonst „Installieren“. Das ist ein großer Download, je nach Internet grob 10 bis 30 Minuten (geschätzt, nicht gemessen). Mach in der Zeit Pause oder lies die [[KI Startseite]]. Danach Terminal neu öffnen und Schritt 1 wiederholen.
 
 ## Bild
 ```bild
@@ -38,10 +40,12 @@ Jede KI in diesem Kurs schreibst du selbst in Python. Das Terminal startet deine
 ```
 
 > [!todo] ▶ Tu das: Schritt 2 (2 Min)
-> Erst die Download-Sperre für den ganzen Kursordner lösen, dann fragt macOS bei keiner Kursdatei nach: Tippe im Terminal `xattr -dr com.apple.quarantine ` mit Leerzeichen am Ende. Zieh den Ordner `KI von Null` aus dem Finder ins Terminal-Fenster, drück Enter. Kommt keine Meldung, ist alles gut.
-> Dann im Finder `KI von Null` → `Website` → Doppelklick auf `Start.command`. Ein Terminal-Fenster geht auf, dann der Browser mit der Level-Karte. Lass das Terminal-Fenster offen, solange du lernst.
-> - **macOS meldet trotzdem „nicht geöffnet“?** „Fertig“ klicken, nicht „In den Papierkorb legen“. Systemeinstellungen → Datenschutz & Sicherheit → ganz nach unten → „Dennoch öffnen“ → Passwort. Nochmal doppelklicken, „Dennoch öffnen“.
-> - **macOS fragt nach dem Ordner „Schreibtisch“?** „Erlauben“ klicken. Sonst kann das Terminal den Kursordner nicht lesen.
+> Erst die Download-Sperre für den ganzen Kursordner lösen, dann fragt macOS bei keiner Kursdatei nach: Tippe im Terminal `xattr -dr com.apple.quarantine ` mit Leerzeichen am Ende. Zieh den Ordner `KI von Null` aus dem Finder ins Terminal-Fenster, drück Enter. Keine Meldung heißt: alles gut.
+> Dann im Finder `KI von Null` → `Website` → Doppelklick auf `Start.command`. Ein Terminal-Fenster geht auf, dann der Browser mit der Level-Karte. Lass das Terminal-Fenster offen, solange du lernst. Gleich trägst du dort K1 und K2 ein.
+
+> [!bug]- macOS meldet „nicht geöffnet“ oder fragt nach dem Schreibtisch?
+> - **„nicht geöffnet“:** „Fertig“ klicken, nicht „In den Papierkorb legen“. Systemeinstellungen → Datenschutz & Sicherheit → ganz nach unten → „Dennoch öffnen“ → Passwort. Nochmal doppelklicken, „Dennoch öffnen“.
+> - **Frage nach dem Ordner „Schreibtisch“:** „Erlauben“ klicken. Sonst kann das Terminal den Kursordner nicht lesen.
 
 Klemmt es trotzdem, hilft die Pannenhilfe unten. Der Server läuft nur auf deinem Mac (127.0.0.1), niemand sonst sieht ihn.
 
@@ -67,12 +71,12 @@ Leg eine eigene Python-Umgebung für den Kurs an und installiere NumPy hinein. S
 > Teste die Kurs-Umgebung: `~/.ki-venv/bin/python -c "import numpy; print(numpy.__version__)"`. Du siehst `2.0.2` oder eine neuere 2.x. Die Zahl vor dem ersten Punkt ist K4.
 
 > [!todo] ▶ Tu das: Schritt 5: Editor einstellen (2 Min)
-> Deinen Code schreibst du in TextEdit. Es ist schon auf deinem Mac, setzt aber ohne diese Einstellung schöne Anführungszeichen, und die versteht Python nicht.
+> Deinen Code schreibst du in TextEdit. Ohne diese Einstellung setzt es schöne Anführungszeichen, und die versteht Python nicht.
 > 1. ⌘ + Leertaste, `TextEdit`, Enter. Oben im Menü: TextEdit → Einstellungen.
 > 2. Reiter „Neues Dokument“: „Reiner Text“ wählen. Häkchen weg bei allem mit „intelligent“, bei „Textersetzung“ und bei „Rechtschreibung automatisch korrigieren“. Fenster schließen, TextEdit mit ⌘Q beenden.
 > 3. Merk dir für später: Einrücken immer mit 4 Leerzeichen, nie mit der Tab-Taste. TextEdit rückt nicht von selbst ein.
 >
-> Hast du schon einen Code-Editor mit Zeilennummern, nimm ihn. Bei fast voller SSD reicht TextEdit.
+> Eigener Code-Editor mit Zeilennummern? Nimm ihn ruhig.
 
 ## Hinweise
 
@@ -121,11 +125,11 @@ Leg eine eigene Python-Umgebung für den Kurs an und installiere NumPy hinein. S
 
 > [!nebenquest]- Nebenquest: Ein Editor mit Zeilennummern, ohne Download
 > Python bringt den Editor IDLE mit. Er rückt nach `:` von selbst 4 Leerzeichen ein, und die Tab-Taste setzt Leerzeichen statt Tabs. Quelle: die IDLE-Doku auf docs.python.org.
-> 1. Im Kurs-Terminal: `python -m idlelib`.
+> 1. Im Terminal: `~/.ki-venv/bin/python -m idlelib`. So kennt IDLE dein NumPy.
 > 2. Menü File → Open, deine `.py`-Datei wählen.
 > 3. Menü Options → Show Line Numbers.
 >
-> Hast du Python von python.org, liegt IDLE auch im Ordner Programme unter „Python 3.…“. Nicht am Mac getestet: Mit Apples Python fehlt IDLE manchmal die Fensterbibliothek Tk, dann kommt ein Fehler. Bleib dann einfach bei TextEdit.
+> Hast du Python von python.org, liegt IDLE auch im Ordner Programme unter „Python 3.…“. Diese IDLE nimmt aber nicht deine Kurs-Umgebung: Mit F5 gestartet, meldet dein Programm `ModuleNotFoundError: No module named 'numpy'`. Öffne IDLE darum wie in Schritt 1. Nicht am Mac getestet: Mit Apples Python fehlt IDLE manchmal die Fensterbibliothek Tk, dann kommt ein Fehler. Bleib dann einfach bei TextEdit.
 
 ## Hier geht es weiter
 Deine Werkbank steht. In [[L01 Werkbank]] schreibst du dein erstes Programm und lässt den Prüfstand grün leuchten.

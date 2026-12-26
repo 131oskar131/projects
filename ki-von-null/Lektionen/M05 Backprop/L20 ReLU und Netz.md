@@ -65,7 +65,7 @@ Schreib in deine `ki.py`:
 Kontrollen: **K1** Verlust, **K2** `dW1[0, 0]`, **K3** `dW2[2, 0]`, **K4** `db1[1]`, **K5** Nullen in h für Beispiel 0.
 
 > [!todo] ▶ Tu das: Vorwärts (5 Min)
-> Schreib `relu_vor` und in `mlp_verlust` erst den Weg vorwärts bis zum Verlust. Gib vorerst `L, {}` zurück. Drucke K1 und prüf ihn sofort.
+> Schreib `relu_vor` und in `mlp_verlust` erst den Weg vorwärts bis zum Verlust. Gib vorerst `L, {}` zurück. Drucke K1 und prüf ihn sofort, dann K5.
 
 > [!todo] ▶ Tu das: Rückwärts (7 Min)
 > Schreib `relu_rueck` und ergänze den Rückweg in `mlp_verlust`. Drucke K2 bis K4.

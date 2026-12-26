@@ -64,7 +64,7 @@ Schreib in deine `ki.py`:
 Dann rückwärts mit dout = lauter Einsen (3 × 3):
 - **K2:** `dE[1, 0]` aus deinem `embedding_rueck`.
 - **K3 (Fehler jagen):** Rechne dE einmal falsch mit `dE[idx] += dout`. Was steht dann in `dE[1, 0]`?
-- **K4:** Gradientencheck für E mit Zufallsdaten, idx dabei 2D, zum Beispiel `[[0, 2, 2], [4, 0, 2]]`.
+- **K4:** Gradientencheck für ein Zufalls-E mit 5 Zeilen und 3 Spalten, idx dabei 2D, zum Beispiel `[[0, 2, 2], [4, 0, 2]]`.
 
 Syntax (nicht die Lösung):
 ```python
@@ -110,7 +110,8 @@ b = np.zeros(3); np.add.at(b, [0, 0], 1)   # b = [2, 0, 0]: zählt richtig
 
 > [!bug]- Pannenhilfe
 > - **K2 ist 1.0:** Das ist der Fehler aus K3 in deiner richtigen Version. Nimm `np.add.at`.
-> - **`IndexError` bei 2D-idx:** Prüf, ob du idx irgendwo flach machst. `E[idx]` und `np.add.at` können 2D direkt.
+> - **`IndexError: index 4 is out of bounds for axis 0 with size 4`:** idx nennt eine Zeile, die E nicht hat. Enthält idx eine 4, braucht E mindestens 5 Zeilen.
+> - **Anderer `IndexError` bei 2D-idx:** Prüf, ob du idx irgendwo flach machst. `E[idx]` und `np.add.at` können 2D direkt.
 > - **K4 ist etwa 1:** Dein `embedding_rueck` nutzt `+=` statt `np.add.at`.
 
 > [!nebenquest]- Nebenquest: Ähnliche Zeichen

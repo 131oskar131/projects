@@ -6,7 +6,7 @@ modul: 9
 modulname: Mini-GPT
 art: lektion
 aufgabe: bauen
-minuten: 22
+minuten: 25
 kurzversion: K1
 mathe: ja
 weiter: L39
@@ -63,7 +63,7 @@ a.update({"x": np.zeros(2)})                # dict um Einträge erweitern
 lg.reshape(-1, lg.shape[-1])                # (B, t, V) wird (B·t, V)
 ```
 
-> [!todo] ▶ Tu das: Erstes Raten (5 Min)
+> [!todo] ▶ Tu das: Erstes Raten (7 Min)
 > Schreib `gpt_vor`. Daten in `l38_gpt.py`:
 > 1. p aus K1, dazu n_layer = 2 und h = 4
 > 2. `va` aus L27, davon 32 Fenster mit Start 0, 64, 128, …, 1984, je 64 Zeichen
@@ -71,7 +71,7 @@ lg.reshape(-1, lg.shape[-1])                # (B, t, V) wird (B·t, V)
 >
 > **K2:** Verlust, also `kreuzentropie` der Logits gegen die Ziele. Prüf ihn sofort.
 
-> [!todo] ▶ Tu das: Rückweg (5 Min)
+> [!todo] ▶ Tu das: Rückweg (7 Min)
 > Schreib `gpt_verlust`: derselbe Verlust wie K2, dazu alle Gradienten. **K3:** `np.abs(g["tok_emb"]).sum()` für dieselben Daten. Stimmt K3, kommt der Gradient durch alle Teile bis ganz unten an. Den vollen Gradientencheck machst du zu Beginn von L39.
 
 ## Hinweise
@@ -86,9 +86,9 @@ lg.reshape(-1, lg.shape[-1])                # (B, t, V) wird (B·t, V)
 > ```text
 > gpt_vor:     x, ce = embedding_vor(idx, p["tok_emb"]);  x = x + p["pos_emb"][:t]
 >              für i in 0 … n−1: x, c_i = block_vor(x, p, "b"+i+"_", h);   x, cf = LN_f(x);  logits, co = linear_vor(x, W_out, b_out)
-> gpt_verlust: L, d = kreuzentropie(logits flach, ziel flach);  d wieder 3D
->              d = linear_rueck → layernorm_rueck → block_rueck für i von n−1 bis 0
->              g["pos_emb"] = nullen; g["pos_emb"][:t] = summe von d über achse 0;  g["tok_emb"] = embedding_rueck(d, ce)
+> gpt_verlust: L, dout = kreuzentropie(logits flach, ziel flach);  dout wieder 3D
+>              dout = linear_rueck → layernorm_rueck → block_rueck für i von n−1 bis 0
+>              g["pos_emb"] = nullen; g["pos_emb"][:t] = summe von dout über achse 0;  g["tok_emb"] = embedding_rueck(dout, ce)
 > ```
 
 > [!notausgang]- Notausgang

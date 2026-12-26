@@ -77,7 +77,7 @@ d = p.copy(); d[0, 1] -= 1.0            # Kopie ändern, Original bleibt
 ```
 
 > [!todo] ▶ Tu das: Bauen, Teil 1 (3 Min)
-> Erst nur der Verlust: Drucke K1 und K4 und prüf sie sofort im Prüfstand. Stimmt deine Vorhersage?
+> Erst nur der Verlust, die Ableitung kommt in Teil 2: Drucke K1 und K4 und prüf sie sofort im Prüfstand. Stimmt deine Vorhersage?
 
 > [!todo] ▶ Tu das: Bauen, Teil 2 (7 Min)
 > Jetzt die Ableitung: K2 und K3. Stimmt dein Vorzeichen?

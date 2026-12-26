@@ -114,7 +114,8 @@ np.unravel_index(5, (3, 3))                   # (1, 2): Zeile und Spalte der fla
 > Ausgabe in den Prüfstand. Notier dir K3 = 2.4234: Das ist die Messlatte für dein GPT. Perplexität 11 heißt: Das Bigramm schwankt im Schnitt zwischen etwa 11 Zeichen.
 
 > [!bug]- Pannenhilfe
-> - **K2 ist 1:** Du hast `N[a, b] += 1` mit Arrays geschrieben. Doppelte Paare zählen so nur einmal. Nimm `np.add.at`.
+> - **Deine Matrix zeigt bei „ch“ 1 statt K2:** Du hast `N[a, b] += 1` mit Arrays geschrieben. Doppelte Paare zählen so nur einmal. Nimm `np.add.at`.
+> - **K2 ist 13895:** Du hast im ganzen Text gezählt. Nimm nur den Trainingsteil `text[:n]`.
 > - **K3 ist `inf`:** Das +1 fehlt. Ein Paar aus der Validierung kam im Training nie vor, ln(0) ist minus unendlich.
 > - **K1 ist `'e '` oder ähnlich:** Du zählst nicht im Training, oder i und j sind vertauscht.
 

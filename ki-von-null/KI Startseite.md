@@ -28,10 +28,10 @@ Python-Grundlagen reichen: Variablen, Listen, `for`, `if` und eigene Funktionen 
 > **C:** `def f(a, b=2): return a * b`, danach `print(f(3), f(3, 5))`
 
 > [!success]- Auflösung
-> **A:** `0`, `1`, `4`, `9`, jede Zahl in einer eigenen Zeile · **B:** `bb` und `ccc`, je in einer Zeile · **C:** `6 15`. Alles richtig? Dann los mit L00. Eins falsch? Mach vorher die Nebenquest.
+> **A:** `0`, `1`, `4`, `9`, jede Zahl in einer eigenen Zeile · **B:** `bb` und `ccc`, je in einer Zeile · **C:** `6 15`. Alles richtig? Dann los mit L00. Eins falsch? Fang trotzdem mit L00 an und mach die Nebenquest direkt nach L01. Dort lernst du, eine `.py`-Datei zu schreiben und zu starten.
 
 > [!nebenquest]- Nebenquest: Python in 20 Minuten
-> Schreib in eine Datei `aufwaermen.py`, Schritt für Schritt:
+> Erst nach L01: Leg `aufwaermen.py` in `mein-code` an wie in L01 und starte sie mit `python3 aufwaermen.py`. Schritt für Schritt:
 > 1. `zahlen = [3, 1, 4, 1, 5]`. Drucke Länge und Summe. Erwartet: `5 14`.
 > 2. Drucke mit `for` und `if` nur die Zahlen größer als 2. Erwartet: 3, 4 und 5.
 > 3. Schreib `def mittel(liste):`, die den Mittelwert zurückgibt. Erwartet für `zahlen`: `2.8`.

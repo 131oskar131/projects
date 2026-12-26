@@ -91,6 +91,7 @@ Gleicher Seed und gleiche Reihenfolge der Züge geben dieselben Zahlen. Jeder zu
 | N(0, 1) | Normalverteilung mit Mittelwert 0 und Streuung 1, in NumPy `rng.normal(0, 1, form)` | [[L23 Initialisierung]] |
 | P(b \| a) | „P von b, wenn a davorsteht“, Schule: P_a(b) | [[L09 Wahrscheinlichkeit]] |
 | T | Kontextlänge: Zeichen im Fenster, bei dir 64 | [[L30 Attention]] |
+| d | Länge der Vektoren, bei dir 64. Im Pseudocode von L20 und L36 heißt auch der Gradient von hinten d, ab L38 `dout` | [[L30 Attention]] |
 | B | Anzahl der Fenster in einem Stapel | [[L30 Attention]] |
 | τ (tau) | Temperatur beim Erzeugen | [[L17 Softmax]] |
 | E[x²], Var | Erwartungswert (praktisch der Mittelwert), Varianz Var(X) = E[X²] − E[X]². Schule: E(X), V(X) | [[L23 Initialisierung]] |

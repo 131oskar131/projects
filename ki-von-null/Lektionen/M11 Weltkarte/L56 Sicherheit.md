@@ -20,7 +20,7 @@ weiter: B11
 > [!kurz]- ⚡ 5-Minuten-Version
 > 1. In `l56_sicherheit.py`: Ziffern-Modell aus B6 laden. **K1:** Genauigkeit auf den ersten 1000 Validierungsbildern.
 > 2. Erweitere `mlp_verlust` um `mit_dx`, beschrieben unter „Aufgabe“.
-> 3. Test am kleinen Netz: X, y und P aus deinem `l20_netz.py`, dann `mlp_verlust(P, X, y, mit_dx=True)`. **K4:** `dx[0, 0]`.
+> 3. Test am kleinen Netz: X, y und P aus deinem `l20_netz.py` ([[L20 ReLU und Netz]]), dann `mlp_verlust(P, X, y, mit_dx=True)`. **K4:** `dx[0, 0]`.
 >
 > Den Angriff machst du beim nächsten Mal.
 
@@ -48,13 +48,13 @@ Rechenbeispiel mit ε = 0.1: Pixel 0.3 mit Gradient −2.5 wird 0.3 − 0.1 = 0.
 Erweitere in deiner `ki.py` die Funktion zu `mlp_verlust(p, X, y, mit_dx=False)`. Bisher wirfst du beim `linear_rueck` der ersten Schicht das erste Ergebnis mit `_` weg. Genau das ist dx, der Gradient nach dem Bild. Mit `mit_dx=True` gibt die Funktion `(verlust, g, dx)` zurück, sonst wie bisher `(verlust, g)`. So laufen deine alten Skripte weiter.
 
 > [!todo] ▶ Tu das: Erstes Grün (2 Min)
-> K1 (Liste darunter) braucht die Erweiterung noch nicht: Miss ihn und prüf ihn sofort im Prüfstand.
+> Lade in `l56_sicherheit.py` dein Ziffern-Modell aus B6, nimm X = Xva[:1000] und y = yva[:1000]. **K1:** Genauigkeit auf X. Dafür brauchst du die Erweiterung noch nicht. Prüf ihn sofort im Prüfstand.
 
 > [!todo] ▶ Tu das: Erweitern (3 Min)
-> Bau die Erweiterung. Test am kleinen Netz aus L20: X, y und P aus deinem `l20_netz.py`, dann `mlp_verlust(P, X, y, mit_dx=True)`. dx hat dieselbe Form wie X. **K4:** `dx[0, 0]`, gleich prüfen.
+> Bau die Erweiterung. Test am kleinen Netz aus L20: X, y und P aus deinem `l20_netz.py` ([[L20 ReLU und Netz]]), dann `mlp_verlust(P, X, y, mit_dx=True)`. dx hat dieselbe Form wie X. **K4:** `dx[0, 0]`, gleich prüfen.
 
-In `l56_sicherheit.py`: Lade dein Ziffern-Modell aus B6, nimm X = Xva[:1000] und y = yva[:1000]. Rechne dx einmal für diese Bilder.
-- **K1:** Genauigkeit auf X. **K2:** auf den Angriffsbildern mit ε = 0.05. **K3:** mit ε = 0.1.
+Dann in `l56_sicherheit.py`: Rechne dx einmal für diese 1000 Bilder.
+- **K2:** Genauigkeit auf den Angriffsbildern mit ε = 0.05. **K3:** mit ε = 0.1.
 
 Syntax (nicht die Lösung):
 ```python
@@ -95,7 +95,7 @@ np.clip(np.array([1.05, -0.1]), 0, 1)     # array([1., 0.])
 > Ausgabe in den Prüfstand. Bei ε = 0.1 erkennt dein Netz nur noch etwa 11 von 100 Ziffern. Blindes Raten trifft 10 von 100. Dabei hat sich kein Pixel um mehr als 0.1 geändert. Der Angriff nutzt genau die Gradienten, mit denen das Netz gelernt hat.
 
 > [!bug]- Pannenhilfe
-> - **K4 stimmt nicht:** dx ist das erste Ergebnis von `linear_rueck` in der *ersten* Schicht, also nach dem letzten Schritt rückwärts. Nimmst du es eine Schicht früher, hat dx die falsche Form.
+> - **K4 stimmt nicht:** dx ist das erste Ergebnis von `linear_rueck` in der *ersten* Schicht, also nach dem letzten Schritt rückwärts. Nimmst du das dx der zweiten Schicht, hat es die falsche Form.
 > - **`ValueError: too many values to unpack`:** Deine alten Skripte bekommen jetzt drei Werte. Gib dx nur mit `mit_dx=True` zurück.
 > - **K2 und K3 sind größer als K1:** Du rechnest minus statt plus. Dann hilfst du dem Netz, statt es anzugreifen.
 > - **K2 und K3 sind gleich K1:** `np.sign` fehlt. Der Gradient selbst ist winzig, höchstens etwa 0.002.

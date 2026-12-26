@@ -67,7 +67,7 @@ np.savez("../modelle/mini_gpt.npz", **p, vocab=np.array(zeichen),
 ```
 
 > [!todo] ▶ Tu das: Training starten (4 Min)
-> Starte im Terminal mit `time python3 l39_training.py`. Während es läuft: Bei Schritt 500 erscheint **K4**. Wie geht es weiter? Sag den Wert bei Schritt 1000 vorher.
+> Starte im Terminal mit `time python3 l39_training.py`. Während es läuft: Bei Schritt 500 erscheint **K4**. Wie geht es weiter? Sag den Wert bei Schritt 1000 vorher. Am Ende stehen K1 bis K3.
 
 zsh zeigt am Ende `… total`, zum Beispiel `2:13.450 total`, also 133 Sekunden.
 - **K1:** Validierungsverlust nach 1500 Schritten. **K2:** 2.4234 minus K1. **K3:** Laufzeit in Sekunden.

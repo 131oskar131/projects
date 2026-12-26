@@ -21,7 +21,10 @@ weiter: L43
 > Nur `b9_fortsetzen.py` bauen, einen Satz eingeben und K1 prüfen.
 
 ## Wozu?
-Das ist das Ziel des ganzen Kurses: Eine KI, die du selbst gebaut und trainiert hast, schreibt deinen Text weiter. Die Website rechnet dabei mit deinen gespeicherten Gewichten, in JavaScript statt Python. Stimmen beide Zeichen für Zeichen überein, rechnen zwei ganz verschiedene Programme mit deiner Datei exakt gleich.
+Das ist das Ziel des ganzen Kurses: Eine KI, die du selbst gebaut und trainiert hast, schreibt deinen Text weiter. Die Website rechnet mit deinen gespeicherten Gewichten, in JavaScript statt Python. Stimmen beide Texte Zeichen für Zeichen überein, liest sie deine Datei richtig und rechnet dasselbe Netz wie dein Python.
+
+> [!warum]- Warum der Text und nicht die Logits?
+> JavaScript rechnet in anderer Reihenfolge als NumPy. Die Logits können sich darum um winzige Rundungsreste unterscheiden. Für den Text zählt nur, welches Zeichen an jeder Stelle gewinnt.
 
 > [!warum]- Und wenn mein Modell genauso schreibt wie das Demo-Modell?
 > Gleicher Seed, gleiche Daten, gleicher Code: Deine Gewichte können Zahl für Zahl denen des Demo-Modells gleichen. Das ist kein Fehler, sondern Determinismus. Dass die Website wirklich deine Datei nimmt, zeigt die Modellauswahl: „Mein Modell auf dem Mac: mini_gpt.npz“.
@@ -44,7 +47,7 @@ Schreib `b9_fortsetzen.py`. Zuerst der Echtheitsbeweis: Lade dein Modell wie in 
 - **K2:** Validierungsverlust des geladenen Modells.
 
 > [!todo] ▶ Tu das: Echtheitsbeweis (3 Min)
-> Miss K2 und prüf ihn sofort im Prüfstand. Er muss zu K1 aus L39 passen, sonst hast du ein anderes Modell geladen.
+> Miss K2 und prüf ihn sofort im Prüfstand. Er muss zum Validierungsverlust aus L39 passen, sonst hast du ein anderes Modell geladen.
 
 > [!vorhersage] Vorhersage (1 Min)
 > Du gibst „Der Hacker öffnete das Terminal und“ ein. Dein GPT kennt nur Faust. Wie schreibt es weiter?
@@ -64,7 +67,7 @@ Jetzt das Duell. In Python: 40 Zeichen nach „FAUST:“ plus Zeilenumbruch, mit
 - **K3:** 1, wenn beide Texte gleich sind, sonst 0.
 
 > [!todo] ▶ Tu das: Duell (6 Min)
-> Vergleich die 40 neuen Zeichen beider Texte, Zeichen für Zeichen.
+> Vergleich die 40 neuen Zeichen beider Texte, Zeichen für Zeichen, und trag K3 ein.
 
 > [!interaktiv] textgen
 > Auf der Website trittst du hier gegen dein Python an: http://127.0.0.1:1337/#/l/B9

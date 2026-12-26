@@ -65,7 +65,7 @@ m[2, 5]                        # Zeile 2, Spalte 5
 > K1 und K2 ausrechnen, drucken und sofort im Prüfstand prüfen.
 
 > [!todo] ▶ Tu das: Rechnen, Runde 2 (8 Min)
-> K3 bis K5 ausrechnen und drucken. Für K6 alle drei Rechnungen einzeln probieren.
+> K3 ausrechnen, drucken und sofort prüfen. Dann K4 und K5. Für K6 alle drei Rechnungen einzeln probieren.
 
 ## Hinweise
 
